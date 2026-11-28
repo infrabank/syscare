@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "customer": "샘플 주식회사",
+    "report_period": "2026.06.01 ~ 2026.06.30",
+    "period_label": "2026년 6월",
+    "report_number": "SC-MR-2026-06-SAMPLE",
+    "author": "SYSCARE 책임 엔지니어",
+    "issue_date": "2026.07.03",
+    "document_class": "고객사 내부용",
+    "document_version": "v1.0",
+    "inspection_basis": "점검 기준: 2026.06.30 17:00 / 수치는 최근 30일 최대값",
+    "is_sample": true
+  },
+  "overall": [
+    {
+      "area": "서버",
+      "status": "warn",
+      "note": "시스템 디스크 여유 공간 부족"
+    },
+    {
+      "area": "네트워크",
+      "status": "ok",
+      "note": "장애 및 오류 증가 없음"
+    },
+    {
+      "area": "백업",
+      "status": "warn",
+      "note": "NAS 백업 1회 실패 후 정상화"
+    },
+    {
+      "area": "계정·보안",
+      "status": "ok",
+      "note": "퇴사자 계정 정리 완료"
+    },
+    {
+      "area": "수명·만료",
+      "status": "action",
+      "note": "VPN 인증서 45일 후 만료"
+    }
+  ],
+  "highlights": [
+    "백업 실패 원인 조치",
+    "퇴사자 계정 3개 비활성화",
+    "공유폴더 권한 정리",
+    "방화벽 관리자 계정 변경"
+  ],
+  "risks": [
+    {
+      "severity": "높음",
+      "subject": "서버 디스크 18% 잔여",
+      "impact": "ERP 중단 가능성",
+      "recommendation": "30일 이내 정리·증설"
+    },
+    {
+      "severity": "높음",
+      "subject": "VPN 인증서 만료 예정",
+      "impact": "외부접속 중단",
+      "recommendation": "만료 30일 전 갱신"
+    },
+    {
+      "severity": "중간",
+      "subject": "노후 스위치 보증 만료",
+      "impact": "장애 시 복구 지연",
+      "recommendation": "교체 예산 검토"
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "서버 디스크 증설",
+      "due_date": "2026.07.15",
+      "options": "데이터 정리 / 디스크 증설"
+    },
+    {
+      "subject": "백업 보존기간",
+      "due_date": "2026.07.20",
+      "options": "30일 / 90일 / 1년"
+    },
+    {
+      "subject": "노후 스위치 교체",
+      "due_date": "2026.07.31",
+      "options": "유지 / 예비장비 / 교체"
+    }
+  ],
+  "activity_summary": [
+    {
+      "category": "사용자 요청",
+      "count": 7,
+      "done": 7,
+      "open": 0,
+      "note": "PC·프린터·계정"
+    },
+    {
+      "category": "장애 처리",
+      "count": 3,
+      "done": 3,
+      "open": 0,
+      "note": "서버·NAS·네트워크"
+    },
+    {
+      "category": "정기 점검",
+      "count": 12,
+      "done": 12,
+      "open": 0,
+      "note": "계획 대비 100%"
+    },
+    {
+      "category": "변경 작업",
+      "count": 4,
+      "done": 4,
+      "open": 0,
+      "note": "권한·계정·방화벽"
+    },
+    {
+      "category": "미결 과제",
+      "count": 3,
+      "done": 0,
+      "open": 3,
+      "note": "고객 결정 대기"
+    }
+  ],
+  "tickets": [
+    {
+      "date": "06.05",
+      "target": "직원 PC",
+      "subject": "ERP 실행 오류",
+      "cause": "로컬 캐시 손상",
+      "action": "캐시 초기화",
+      "status": "완료"
+    },
+    {
+      "date": "06.12",
+      "target": "NAS 백업",
+      "subject": "백업 실패",
+      "cause": "네트워크 지연",
+      "action": "재연결·재실행",
+      "status": "완료"
+    },
+    {
+      "date": "06.18",
+      "target": "파일서버",
+      "subject": "권한 요청",
+      "cause": "조직 변경",
+      "action": "그룹 권한 수정",
+      "status": "완료"
+    },
+    {
+      "date": "06.24",
+      "target": "방화벽",
+      "subject": "관리자 변경",
+      "cause": "담당자 퇴사",
+      "action": "계정 변경",
+      "status": "완료"
+    }
+  ],
+  "assets": [
+    {
+      "type": "업무용 PC",
+      "count": 28,
+      "inspected": 28,
+      "note": "Windows 11"
+    },
+    {
+      "type": "물리 서버",
+      "count": 2,
+      "inspected": 2,
+      "note": "ERP·파일서버"
+    },
+    {
+      "type": "가상머신",
+      "count": 5,
+      "inspected": 5,
+      "note": "VMware"
+    },
+    {
+      "type": "NAS",
+      "count": 1,
+      "inspected": 1,
+      "note": "백업 저장소"
+    },
+    {
+      "type": "방화벽",
+      "count": 1,
+      "inspected": 1,
+      "note": "VPN 포함"
+    },
+    {
+      "type": "스위치",
+      "count": 3,
+      "inspected": 3,
+      "note": "1대 보증 만료"
+    }
+  ],
+  "asset_changes": [
+    {
+      "item": "사용자 계정",
+      "before": "42",
+      "after": "39",
+      "reason": "퇴사자 3명 정리"
+    },
+    {
+      "item": "업무용 PC",
+      "before": "27",
+      "after": "28",
+      "reason": "신규 입사자"
+    },
+    {
+      "item": "백업 대상 VM",
+      "before": "4",
+      "after": "5",
+      "reason": "신규 서비스 추가"
+    }
+  ],
+  "servers": [
+    {
+      "host": "ERP-SRV01",
+      "status": "warn",
+      "cpu": "32%",
+      "mem": "68%",
+      "disk": "18% 잔여",
+      "note": "디스크 증설 검토"
+    },
+    {
+      "host": "FILE-SRV01",
+      "status": "ok",
+      "cpu": "14%",
+      "mem": "42%",
+      "disk": "53% 잔여",
+      "note": "이상 없음"
+    },
+    {
+      "host": "VMHOST01",
+      "status": "ok",
+      "cpu": "38%",
+      "mem": "61%",
+      "disk": "46% 잔여",
+      "note": "경고 없음"
+    }
+  ],
+  "network": [
+    {
+      "item": "인터넷 회선",
+      "status": "ok",
+      "result": "주요 단절 없음",
+      "action": "없음"
+    },
+    {
+      "item": "스위치 포트 오류",
+      "status": "ok",
+      "result": "오류 증가 없음",
+      "action": "없음"
+    },
+    {
+      "item": "VPN",
+      "status": "warn",
+      "result": "인증서 만료 45일",
+      "action": "갱신 예정"
+    },
+    {
+      "item": "방화벽 관리자",
+      "status": "ok",
+      "result": "퇴사자 계정 제거",
+      "action": "완료"
+    },
+    {
+      "item": "외부 노출",
+      "status": "watch",
+      "result": "불필요 포트 없음",
+      "action": "유지"
+    }
+  ],
+  "security": [
+    {
+      "item": "퇴사자 계정",
+      "status": "ok",
+      "result": "3개 비활성화"
+    },
+    {
+      "item": "관리자 계정",
+      "status": "warn",
+      "result": "MFA 미적용 — 7월 적용 계획"
+    },
+    {
+      "item": "공유폴더 권한",
+      "status": "ok",
+      "result": "부서 변경 반영"
+    },
+    {
+      "item": "보안 업데이트",
+      "status": "ok",
+      "result": "중요 업데이트 완료"
+    },
+    {
+      "item": "백신",
+      "status": "ok",
+      "result": "미적용 단말 없음"
+    }
+  ],
+  "backup_jobs": [
+    {
+      "job": "ERP 일일백업",
+      "target": "ERP-SRV01",
+      "schedule": "매일",
+      "success": 30,
+      "failure": 0,
+      "last_success": "06.30 23:10",
+      "status": "ok"
+    },
+    {
+      "job": "파일서버 백업",
+      "target": "FILE-SRV01",
+      "schedule": "매일",
+      "success": 29,
+      "failure": 1,
+      "last_success": "06.30 23:40",
+      "status": "watch"
+    },
+    {
+      "job": "VM 전체백업",
+      "target": "VM 5대",
+      "schedule": "주간",
+      "success": 4,
+      "failure": 0,
+      "last_success": "06.28 02:00",
+      "status": "ok"
+    }
+  ],
+  "backup_failures": [
+    {
+      "when": "06.12",
+      "job": "파일서버 백업",
+      "cause": "NAS 연결 지연",
+      "retry": "06.12 08:30",
+      "result": "성공",
+      "prevention": "네트워크 시간초과 조정"
+    }
+  ],
+  "restore_tests": [
+    {
+      "date": "06.21",
+      "target": "파일 3건",
+      "type": "파일 복구",
+      "goal": "30분 이내",
+      "actual": "8분",
+      "result": "정상"
+    },
+    {
+      "date": "06.21",
+      "target": "ERP DB",
+      "type": "샘플 DB 복구",
+      "goal": "무결성 확인",
+      "actual": "22분",
+      "result": "정상"
+    }
+  ],
+  "restore_verdict": [
+    "파일 단위 복구는 정상 확인.",
+    "전체 서버 재해복구는 이번 달 미실시.",
+    "분기 복구훈련 예정일: 2026.09.20."
+  ],
+  "lifecycle": [
+    {
+      "item": "인증서",
+      "target": "VPN",
+      "due": "2026.08.15",
+      "impact": "외부접속 중단",
+      "when": "07.15 이전",
+      "plan": "갱신 (즉시)"
+    },
+    {
+      "item": "보증기간",
+      "target": "SW-03",
+      "due": "2026.07.31",
+      "impact": "장애 복구 지연",
+      "when": "07월",
+      "plan": "교체 검토 (3개월 이내 · 견적 필요)"
+    },
+    {
+      "item": "라이선스",
+      "target": "백업 SW",
+      "due": "2026.10.30",
+      "impact": "백업 중단",
+      "when": "09월",
+      "plan": "갱신 (6개월 이내)"
+    },
+    {
+      "item": "OS 지원 종료",
+      "target": "SRV-02",
+      "due": "2027.01",
+      "impact": "보안·지원 제한",
+      "when": "2026 Q4",
+      "plan": "업그레이드 (차년도 계획)"
+    }
+  ],
+  "open_items": [
+    {
+      "id": "A-01",
+      "subject": "ERP 디스크 정리",
+      "severity": "높음",
+      "owner": "SYSCARE",
+      "due_date": "07.10",
+      "status": "진행",
+      "blocker": "없음"
+    },
+    {
+      "id": "A-02",
+      "subject": "디스크 증설 승인",
+      "severity": "높음",
+      "owner": "고객사",
+      "due_date": "07.15",
+      "status": "결정 대기",
+      "blocker": "예산 승인"
+    },
+    {
+      "id": "A-03",
+      "subject": "MFA 적용",
+      "severity": "중간",
+      "owner": "공동",
+      "due_date": "07.31",
+      "status": "계획",
+      "blocker": "사용자 공지"
+    }
+  ],
+  "next_plans": [
+    "VPN 인증서 갱신",
+    "서버 디스크 정리",
+    "관리자 MFA 적용",
+    "노후 스위치 견적",
+    "분기 복구훈련 준비"
+  ],
+  "confirmations": [
+    {
+      "item": "백업 보존기간",
+      "options": "30일 / 90일 / 별도"
+    },
+    {
+      "item": "서버 디스크 증설",
+      "options": "승인 / 보류"
+    },
+    {
+      "item": "스위치 교체",
+      "options": "견적 요청 / 유지"
+    },
+    {
+      "item": "MFA 적용 일정",
+      "options": "즉시 / 다음 달"
+    }
+  ]
+}

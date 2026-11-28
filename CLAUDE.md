@@ -37,6 +37,17 @@ npx serve .
 # Then open http://localhost:8000
 ```
 
+### Operator Tools
+루트에서 실행한다. 스크립트는 `tools/`에 있고 Chrome이 필요한 것은 `puppeteer-core`와 시스템 Chrome(경로는 환경변수 `CHROME_PATH`로 지정 가능)을 쓴다.
+```bash
+npm run build:report   # sample.json을 샘플 페이지에 반영하고 샘플 PDF(9쪽)와 랜딩 쪽 그림 재생성
+npm run report -- --data <json> --out <폴더>   # 실제 고객 보고서 report.html + report.pdf (저장소 밖 경로만)
+npm run check:site     # 전화번호, 사업자 정보, 상담 버튼, 링크, 사이트맵, 이미지 속성 점검(jest)
+npm run build:sitemap  # sitemap.xml의 lastmod를 git 마지막 수정일로 갱신
+npm run shots [-- 쪽이름]   # 공개 페이지 1440px, 390px 전체 캡처 (.impeccable/review/shots/)
+npm run check:deploy [-- --wait 초]   # 운영 사이트와 HEAD 파일 비교
+```
+
 ### Building CSS
 Run from the repo root whenever HTML markup or JS template classes change:
 ```bash
@@ -70,9 +81,9 @@ The `calculateScore()` function evaluates IT infrastructure across 9 dimensions:
 - IT manager availability (full-time > part-time > external > none)
 
 **Risk Levels:**
-- Low: score ≥ 70
-- Medium: 40 ≤ score < 70
-- High: score < 40
+- Low: score ≥ 80
+- Medium: 60 ≤ score < 80
+- High: score < 60
 
 ## Code Conventions
 

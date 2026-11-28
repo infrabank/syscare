@@ -19,6 +19,11 @@
 .option input[aria-invalid="true"], .consent input[aria-invalid="true"] { border-color: var(--seal); }
 .group .error { margin-top: 10px; }
 
+/* 자가진단 결과 선택 칸: 전송 내용 한 줄 요약 */
+.attach-part[hidden] { display: none; }
+.attach-part .option { border-bottom: 0; }
+.attach-part > .hint { margin: 0 0 0 42px; font-size: 0.9375rem; color: var(--ink-soft); }
+
 /* 동의 칸 */
 .consent-part { display: grid; gap: 10px; }
 .consent-part .error { margin-top: 0; }

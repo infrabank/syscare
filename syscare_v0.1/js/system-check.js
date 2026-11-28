@@ -153,7 +153,87 @@ function processAssessment() {
         });
     }
 
+    saveAssessmentSummary(buildAssessmentSummary(data, results, new Date()));
+
     displayResults(results, data);
+}
+
+// 상담 신청(diagnosis.html)에 함께 보낼 수 있도록 결과 요약을 이 탭의 sessionStorage에만 둔다.
+// 연락처 칸(회사명, 담당자명, 연락처, 이메일)은 요약에 넣지 않는다.
+const ASSESSMENT_STORAGE_KEY = 'syscare.assessment.v1';
+
+const RISK_LABELS = { low: '양호', medium: '주의', high: '위험' };
+
+const ANSWER_LABELS = {
+    employees: { title: '직원 수', values: { '1-10': '1-10명', '11-50': '11-50명', '51-100': '51-100명', '100+': '100명 이상' } },
+    industry: { title: '업종', values: { manufacturing: '제조업', retail: '유통/소매', service: '서비스업', finance: '금융업', healthcare: '의료업', education: '교육업', other: '기타' } },
+    os: { title: '사용 중인 운영체제', values: { windows: 'Windows', linux: 'Linux', mac: 'macOS' } },
+    server: { title: '서버 보유 현황', values: { none: '서버 없음 (클라우드만 사용)', '1': '1대', '2-5': '2-5대', '6-10': '6-10대', '10+': '10대 이상' } },
+    network: { title: '네트워크 구성', values: { basic: '기본 공유기 사용', managed: '관리형 스위치 사용', enterprise: '엔터프라이즈급 네트워크', unsure: '잘 모르겠음' } },
+    backup: { title: '백업 주기', values: { none: '백업하지 않음', manual: '수동으로 가끔', weekly: '주 1회', daily: '매일', realtime: '실시간' } },
+    security: { title: '보안 솔루션', values: { none: '특별한 보안 솔루션 없음', basic: '기본 백신만 사용', firewall: '방화벽 사용', enterprise: '엔터프라이즈 보안 솔루션' } },
+    updates: { title: '업데이트 관리', values: { none: '업데이트 안 함', manual: '필요할 때만 수동으로', scheduled: '정기적으로 관리', automated: '자동 업데이트' } },
+    issues: { title: '현재 겪고 있는 문제', values: { slow: '시스템이 느려짐', crash: '자주 다운되거나 오류 발생', security: '보안이 걱정됨', data: '데이터 손실 우려', management: '관리하기 어려움', none: '특별한 문제 없음' } },
+    manager: { title: '전산 관리 담당자', values: { none: '전담 담당자 없음', 'part-time': '겸임 담당자', 'full-time': '전담 담당자 있음', external: '외부 업체 의존' } }
+};
+
+// 한국 시간(KST) 기준 "YYYY-MM-DD HH:MM"
+function formatKoreanTime(date) {
+    const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${kst.getUTCFullYear()}-${pad(kst.getUTCMonth() + 1)}-${pad(kst.getUTCDate())} ${pad(kst.getUTCHours())}:${pad(kst.getUTCMinutes())}`;
+}
+
+// 답과 계산 결과로 전송용 요약을 만든다. 점수와 등급은 calculateScore의 값을 그대로 쓴다.
+function buildAssessmentSummary(data, results, now) {
+    const answers = [];
+    Object.keys(ANSWER_LABELS).forEach((key) => {
+        const raw = data ? data[key] : undefined;
+        const picked = (Array.isArray(raw) ? raw : [raw]).filter((v) => v !== undefined && v !== '');
+        if (picked.length === 0) return;
+        const def = ANSWER_LABELS[key];
+        answers.push({
+            label: def.title,
+            value: picked.map((v) => def.values[v] || String(v)).join(', ')
+        });
+    });
+
+    const riskLabel = RISK_LABELS[results.riskLevel] || results.riskLevel;
+    const savedAt = (now instanceof Date ? now : new Date()).toISOString();
+    const recommendations = (results.recommendations || []).map((r) => String(r).replace(/^\u26A0\uFE0F?\s*/, ''));
+
+    const lines = [
+        '[자가진단 결과]',
+        `진단 시각: ${formatKoreanTime(new Date(savedAt))}`,
+        `점수: ${results.score}점 / 100점`,
+        `위험 등급: ${riskLabel}`,
+        '',
+        `답한 항목 (${answers.length}개)`
+    ];
+    answers.forEach((a) => lines.push(`- ${a.label}: ${a.value}`));
+    if (recommendations.length > 0) {
+        lines.push('', '권고 사항');
+        recommendations.forEach((r) => lines.push(`- ${r}`));
+    }
+
+    return {
+        version: 1,
+        savedAt: savedAt,
+        score: results.score,
+        riskLevel: results.riskLevel,
+        riskLabel: riskLabel,
+        answeredCount: answers.length,
+        text: lines.join('\n')
+    };
+}
+
+function saveAssessmentSummary(summary) {
+    try {
+        if (typeof sessionStorage === 'undefined') return;
+        sessionStorage.setItem(ASSESSMENT_STORAGE_KEY, JSON.stringify(summary));
+    } catch (e) {
+        // 저장소를 쓸 수 없으면 건너뛴다(상담 신청은 결과 없이도 동작한다).
+    }
 }
 
 function calculateScore(data) {
@@ -460,7 +540,8 @@ function closeModal() {
 
 if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
     module.exports = {
-        calculateScore
+        calculateScore,
+        buildAssessmentSummary
     };
 }
 

@@ -5,10 +5,17 @@
   "scripts": {
     "test": "jest",
     "build:css": "tailwindcss -c tailwind.config.js -i syscare_v0.1/css/tailwind.src.css -o syscare_v0.1/css/tailwind.css --minify",
-    "watch:css": "tailwindcss -c tailwind.config.js -i syscare_v0.1/css/tailwind.src.css -o syscare_v0.1/css/tailwind.css --watch"
+    "watch:css": "tailwindcss -c tailwind.config.js -i syscare_v0.1/css/tailwind.src.css -o syscare_v0.1/css/tailwind.css --watch",
+    "build:report": "node tools/build_report_pdf.js && python tools/report_pages.py",
+    "report": "node tools/build_report.js",
+    "check:site": "jest __tests__/siteConsistency.test.js",
+    "build:sitemap": "node tools/build_sitemap.js",
+    "shots": "node tools/shots.js",
+    "check:deploy": "node tools/check_deploy.js"
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "puppeteer-core": "^25.19.0",
     "tailwindcss": "^3.4.19"
   }
 }
