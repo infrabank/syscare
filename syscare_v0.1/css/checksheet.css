@@ -275,7 +275,8 @@ img.pg { position: absolute; display: block; width: 58%; height: auto; }
 .faq-item summary svg { flex: none; font-size: 1.0625rem; transition: transform 0.25s var(--ease-out); }
 .faq-item[open] summary svg { transform: rotate(45deg); }
 .faq-item summary:hover { background-color: var(--paper-shade); }
-.faq-item p { padding: 0 2px 18px; max-width: 62ch; font-size: 1.0625rem; color: var(--ink-soft); }
+/* 답변은 폭을 제한하지 않는다(중간에서 줄이 꺾여 보이지 않게) */
+.faq-item p { padding: 0 2px 18px; font-size: 1.0625rem; color: var(--ink-soft); }
 
 /* ── 6. 마지막 칸: 종이 안쪽에 놓인 잉크 칸(서명란 자리) ─── */
 .closing { border-top: 1px solid var(--ink); padding-top: 28px; padding-bottom: 32px; }
