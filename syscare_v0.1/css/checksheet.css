@@ -67,15 +67,13 @@ section, h2[id] { scroll-margin-top: 84px; }
     height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 0 var(--pad);
 }
-/* 로고: 체크된 점검 칸 + 낱말. 체크는 칸의 오른쪽 위 모서리를 넘어 나간다 */
-.header-logo, .site-footer .name { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; }
+/* 로고: 체크된 점검 칸과 직접 그린 글자를 한 그림으로 그린다(tools/logo.py가 만든다).
+   칸과 글자는 같은 굵기의 잉크색 선, 체크만 녹색이고 칸의 오른쪽 위 모서리를 넘어 나간다 */
+.header-logo, .site-footer .name { display: inline-flex; align-items: center; text-decoration: none; }
 .header-logo { font-size: min(1.125rem, 20px); min-height: 44px; }
-.logo-mark { flex: none; width: 1.45em; height: 1.45em; fill: none; stroke-linecap: square; stroke-linejoin: miter; overflow: visible; }
-.logo-mark rect { stroke: currentColor; stroke-width: 2; }
-.logo-mark path { stroke: var(--ok); stroke-width: 3; }
-/* 낱말은 글꼴이 아니라 선으로 그린 글자다(tools/logo.py가 만든다) */
-.logo-word { flex: none; height: 0.9em; width: auto; fill: none; stroke: currentColor; stroke-linecap: butt; stroke-linejoin: miter; overflow: visible; }
-.site-footer .logo-mark path { stroke: #6FCF9A; }
+.logo { display: block; flex: none; height: 1.3em; width: auto; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; overflow: visible; }
+.logo-check { stroke: var(--ok); stroke-width: 3.4; }
+.site-footer .logo-check { stroke: #6FCF9A; }
 .site-nav { display: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .header-phone {
