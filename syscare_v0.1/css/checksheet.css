@@ -139,6 +139,13 @@ section, h2[id] { scroll-margin-top: 84px; }
 .headbox dd { padding: 11px 14px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; line-height: 1.35; }
 .hero-cta { margin-top: 22px; display: grid; gap: 10px; }
 .hero .note { margin-top: 14px; }
+/* 상담 버튼 아래의 보고서 샘플 링크: 버튼보다 한 단계 낮은 글자 링크 */
+.hero-more { margin-top: 6px; }
+.hero-more a { display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; font-weight: 600; }
+.hero-more svg { flex: none; font-size: 1.15em; }
+a.seal { text-decoration: none; }
+a.seal:hover { background-color: rgba(200, 16, 46, 0.06); }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.5em; text-decoration-thickness: 1px; }
 
 /* 머리칸의 구성도: 문서에 그려 넣은 선 그림. 관리 범위에 있는 항목만 그리고, 관리 대상에는 체크를 붙인다 */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -338,9 +345,12 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
 
     .site-header .bar { height: 68px; }
     .header-logo { font-size: 1.1875rem; }
-    .site-nav { display: flex; gap: 4px; font-weight: 500; font-size: 1.0625rem; }
-    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; }
+    /* 메뉴는 860px부터 보인다(그보다 좁으면 다섯 항목이 한 줄에 들어가지 않는다). FAQ는 1024px부터 */
+    .site-nav { gap: 2px; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; }
     .site-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .site-nav .nav-wide { display: none; }
+    .hero-more { grid-column: 1 / -1; margin-top: 10px; }
     .header-cta { padding: 0 20px; font-size: 1.0625rem; }
 
     .hero { padding-top: 72px; padding-bottom: 64px; }
@@ -407,7 +417,14 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
     .site-footer { padding-top: 44px; }
 }
 
+@media (min-width: 860px) {
+    .site-nav { display: flex; }
+}
+
 @media (min-width: 1024px) {
+    .site-nav { gap: 4px; font-size: 1.0625rem; }
+    .site-nav a { padding: 0 12px; }
+    .site-nav .nav-wide { display: inline-flex; }
     .quote { display: grid; grid-template-columns: 17em 1fr auto; }
     .q-label { padding: 22px 20px; border-bottom: 0; border-right: var(--rule-thin) solid var(--line); }
     .q-label h3 { font-size: 1.1875rem; }
