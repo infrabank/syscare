@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-28T00:48:19.240Z",
+        "reason": "agent decided: the flagged border is a ruled divider between table cells on a label form in a throwaway decision sketch, not a card accent"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-28T00:48:19.652Z",
+        "reason": "agent decided: the flagged borders are form cell dividers and a CSS-drawn check mark in a throwaway decision sketch, not card accents"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/index.html"
+        ],
+        "createdAt": "2026-11-28T06:18:42.552Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/diagnosis.html"
+        ],
+        "createdAt": "2026-11-28T06:18:43.031Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/diagnosis_success.html"
+        ],
+        "createdAt": "2026-11-28T06:18:43.672Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/regular-checkup.html"
+        ],
+        "createdAt": "2026-11-28T06:18:44.207Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/system-check.html"
+        ],
+        "createdAt": "2026-11-28T06:18:44.622Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/privacy.html"
+        ],
+        "createdAt": "2026-11-28T06:18:45.130Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/admin-bookings.html"
+        ],
+        "createdAt": "2026-11-28T06:18:45.637Z",
+        "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      }
+    ]
+  }
+}

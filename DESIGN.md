@@ -1,317 +1,496 @@
 ---
 name: SYSCARE
-description: 세종·대전·충청권 중소기업 전산 유지보수 서비스의 신뢰 중심 랜딩 시스템
+description: 세종·대전·충청권 중소기업 전산 유지보수 서비스의 월간 점검표 시각 체계
 colors:
-  brand-blue: "#2563eb"
-  brand-blue-hover: "#1d4ed8"
-  brand-blue-soft: "#eff6ff"
-  brand-blue-tint: "#dbeafe"
-  brand-blue-deep: "#1e3a8a"
-  neutral-canvas: "#f9fafb"
-  neutral-surface: "#ffffff"
-  neutral-border-soft: "#f3f4f6"
-  neutral-border: "#e5e7eb"
-  neutral-border-strong: "#d1d5db"
-  neutral-icon-muted: "#9ca3af"
-  neutral-text-muted: "#6b7280"
-  neutral-text-secondary: "#374151"
-  neutral-text-primary: "#111827"
+  ink: "#14213D"
+  ink-deep: "#0B1529"
+  ink-soft: "#46506A"
+  paper: "#FBFAF6"
+  paper-shade: "#F1EFE7"
+  desk: "#D9D5CA"
+  field-white: "#FFFFFF"
+  ok: "#1F6F4A"
+  seal: "#C8102E"
+  on-ink-soft: "#C9CFDC"
+  on-ink-deep-soft: "#B9C0CF"
+  placeholder: "#68718A"
   report-navy: "#1e293b"
   report-navy-line: "#334155"
+  report-ink: "#111827"
+  report-muted: "#6b7280"
+  report-line: "#e5e7eb"
+  report-bg: "#f3f4f6"
+  report-blue: "#2563eb"
   status-ok: "#15803d"
   status-watch: "#475569"
   status-warn: "#a16207"
   status-action: "#c2410c"
   status-crit: "#b91c1c"
 typography:
-  headline:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif"
-    fontSize: "clamp(2rem, 9vw, 3rem)"
-    fontWeight: 800
-    lineHeight: 1.15
+  display:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif"
+    fontSize: "clamp(2.375rem, 11.2vw, 3.5rem)"
+    fontWeight: 900
+    lineHeight: 1.04
     letterSpacing: "-0.04em"
+  display-wide:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "clamp(4rem, 9.4vw, 6rem)"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.04em"
+  page-title:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "clamp(2.125rem, 9.6vw, 4rem)"
+    fontWeight: 900
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "clamp(1.875rem, 8.4vw, 2.75rem)"
+    fontWeight: 900
+    lineHeight: 1.12
+    letterSpacing: "-0.035em"
   title:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
+    fontSize: "1.25rem"
+    fontWeight: 900
     lineHeight: 1.3
-    letterSpacing: "-0.025em"
+    letterSpacing: "-0.02em"
+  title-wide:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 900
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  subhead:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 800
+    lineHeight: 1.6
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 500
-    lineHeight: 1.5
+    lineHeight: 1.6
+  legal:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  button:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 900
+    letterSpacing: "-0.01em"
 rounded:
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
-  full: "9999px"
-  document: "4px"
+  none: "0"
+  round: "50%"
+  report-document: "4px"
+  report-button: "10px"
+  report-badge: "999px"
 spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
-  section: "48px"
-  section-lg: "64px"
+  rule: "3px"
+  rule-wide: "4px"
+  rule-thin: "1.5px"
+  pad: "20px"
+  pad-wide: "44px"
+  cell: "14px"
+  cell-wide: "20px"
+  stack: "22px"
+  block-top: "44px"
+  block-bottom: "48px"
+  block-top-wide: "54px"
+  block-bottom-wide: "72px"
+  touch: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand-blue}"
-    textColor: "{colors.neutral-surface}"
-    rounded: "{rounded.md}"
-    height: "48px"
-    padding: "0 32px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    height: "56px"
+    padding: "0 28px"
   button-primary-hover:
-    backgroundColor: "{colors.brand-blue-hover}"
-  button-secondary:
+    backgroundColor: "{colors.ink-deep}"
+    textColor: "{colors.paper}"
+  button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.brand-blue}"
-    rounded: "{rounded.md}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    height: "56px"
+    padding: "0 28px"
+  button-ghost-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+  button-primary-on-ink:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+  button-primary-on-ink-hover:
+    backgroundColor: "{colors.field-white}"
+    textColor: "{colors.ink}"
+  header-cta:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
     height: "44px"
-    padding: "0 24px"
-  card:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.neutral-text-primary}"
-    rounded: "{rounded.md}"
-    padding: "16px"
+    padding: "0 14px"
+  header-phone:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    size: "44px"
   input:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.neutral-text-secondary}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.field-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    height: "52px"
+    padding: "12px 14px"
+  option-box:
+    backgroundColor: "{colors.field-white}"
+    rounded: "{rounded.none}"
+    size: "30px"
+  option-radio:
+    backgroundColor: "{colors.field-white}"
+    rounded: "{rounded.round}"
+    size: "30px"
+  notice:
+    backgroundColor: "{colors.paper-shade}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "14px 16px"
+  cell-label:
+    backgroundColor: "{colors.paper-shade}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "12px 14px"
+  signoff:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+    padding: "34px 20px 28px"
+  footer:
+    backgroundColor: "{colors.ink-deep}"
+    textColor: "{colors.on-ink-deep-soft}"
+    typography: "{typography.label}"
+  mobile-bar-button:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
     height: "48px"
-    padding: "0 16px"
+  mobile-bar-button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+    height: "48px"
 ---
 
 # Design System: SYSCARE
 
 ## Overview
 
-**Creative North Star: "증빙 서류함(The Verifiable Ledger)"**
+**Creative North Star: "월간 점검표(The Monthly Inspection Sheet)"**
 
-SYSCARE는 세종·대전·충청권 중소기업을 상대로 전산 유지보수를 판매하는 서비스다. 2026년 7월 신뢰성 개편 이후, 이 사이트의 시각 언어는 설득의 화려함이 아니라 확인 가능성을 앞세운다. 가짜 실시간 카운터, 남은 슬롯 게이지, 검증 불가능한 만족도 수치, 가상 후기를 걷어낸 자리에 남은 것은 짧은 명사형 카드, 44px 터치 타겟, 옅은 그림자 한 겹뿐인 표면이다. 화면은 조용하고, 색은 절제되어 있으며, 장식은 기능을 설명하는 선에서 멈춘다.
+SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표의 형식을 그대로 화면에 올린다. 방문자는 서비스 설명을 읽기 전에 문서의 생김새를 먼저 본다. 백상지 바탕에 청흑색 잉크로 그은 굵은 괘선, 칸, 체크 칸, 결재란, 도장이 화면의 재료다. 가운데 정렬 제목 아래 같은 크기의 카드를 늘어놓는 업종 기본 배치는 쓰지 않는다.
 
-이 시스템은 하나의 표면 안에서도 세 가지 모드로 갈라진다. index.html과 regular-checkup.html은 설득(Persuade) 모드로 신뢰 근거와 CTA를 배치하고, diagnosis.html과 system-check.html은 운영(Operate) 모드로 입력과 진행에 집중하며, privacy.html과 security-report-sample.html은 읽기(Read) 모드로 밀도 높은 문서를 그대로 화면에 올린다. 세 모드는 같은 파란색과 같은 회색조를 공유하지만, Read 모드만 유일하게 CSS 커스텀 프로퍼티(`--navy`, `--ink`, `--muted`, `--line`, `--blue`)로 토큰을 명시한다. 이 프로퍼티의 값은 우연이 아니라 Tailwind 유틸리티 값과 정확히 일치한다: `--ink`는 gray-900(#111827)과, `--muted`는 gray-500(#6b7280)과, `--line`은 gray-200(#e5e7eb)과, `--bg`는 gray-100(#f3f4f6)과, `--blue`는 blue-600(#2563eb)과 같다. 즉 두 문법(Tailwind 클래스, CSS 변수) 아래에 하나의 팔레트만 존재한다.
+이 체계는 2026년 11월에 랜딩(index.html)에서 시작해 공개 페이지 전체로 넓혔다. index.html, diagnosis.html, diagnosis_success.html, regular-checkup.html, system-check.html, privacy.html, admin-bookings.html이 같은 토큰과 같은 양식 부품을 쓴다. 공용 스타일은 `css/checksheet.css`(토큰, 헤더, 버튼, 구역, 체크 칸, 표, 절차, FAQ, 마지막 칸, 푸터, 하단 바, 모션)와 `css/sheet-pages.css`(서브페이지 양식 부품)에 있고, 페이지마다 필요한 보강 규칙만 `css/page-*.css`에 둔다. Tailwind 유틸리티 클래스는 이 페이지들에서 쓰지 않는다.
 
-다크 모드는 의도적으로 지원하지 않는다. `:root { color-scheme: light; }`가 명시적으로 고정되어 있으며, 이는 문서형 콘텐츠(월간 보고서, 개인정보처리방침)의 대비와 인쇄 가독성을 지키기 위한 결정이지 미구현이 아니다.
+월간 보고서 샘플(security-report-sample.html)은 이 체계에 속하지 않는다. 인쇄 문서로서 자체 `<style>` 블록과 자체 CSS 변수를 유지하며, 아래 "보고서 문서" 절에서 따로 다룬다. 2026년 7월 신뢰성 개편 때의 파란색 Tailwind 체계는 "이전 파란색 체계" 절에 기록으로만 남긴다.
+
+라이트 모드만 지원한다. `:root { color-scheme: light; }`로 고정했고, 종이와 잉크라는 재료 자체가 밝은 바탕을 전제로 한다.
 
 **Key Characteristics:**
-- 신뢰는 장식이 아니라 절제로 표현한다: 그림자는 `shadow-sm` 한 단계, 색은 파란색 하나에 회색조
-- 44px 이상의 터치 타겟과 `keep-all` 줄바꿈으로 모바일 우선을 지킨다
-- 같은 파란색(#2563eb)이 버튼 문법(Tailwind)과 문서 문법(CSS 변수) 모두의 앵커다
-- Read 모드(보고서, 약관)만 예외적으로 밀도 높은 문서 레이아웃과 상태 배지 색을 쓴다
-- 라이트 모드 고정은 결함이 아니라 문서 가독성을 위한 결정이다
+- 화면은 책상(desk) 위에 놓인 종이(sheet) 한 장이다. 768px 이상에서는 종이가 최대 1120px 폭으로 가운데 놓이고, 그 미만에서는 종이가 화면을 가득 채운다
+- 내용은 카드가 아니라 괘선으로 나눈 양식 부품에 담는다: 머리칸, 체크 칸, 구분과 내용의 표, 이어 붙은 칸, 결재란 같은 절차 칸, 서명란 자리의 잉크 칸
+- 색은 잉크 한 가지가 거의 전부를 맡는다. 녹색은 확인, 붉은색은 도장과 경고에만 쓴다
+- 모서리는 각지고 그림자와 그라디언트가 없다. 위계는 괘선의 굵기(굵은 선과 가는 선)와 글자 굵기로 만든다
+- 제목은 Pretendard의 가장 굵은 굵기(900)로 왼쪽 정렬한다
+- 모든 조작 요소는 44px 이상의 터치 영역을 갖는다
 
 ## Colors
 
-파란색 하나와 회색조 하나, 그리고 Read 모드에만 존재하는 5색 상태 배지가 팔레트의 전부다. 강조색을 늘리는 대신 절제된 회색 단계로 위계를 만든다.
+종이색 바탕에 잉크색 하나로 글자, 선, 채운 면을 모두 그린다. 녹색과 붉은색은 뜻이 정해진 자리에만 나온다.
 
 ### Primary
-- **Brand Blue** (#2563eb): 모든 주요 CTA 배경, 링크, 아이콘 강조색. Tailwind blue-600이자 보고서 문서의 `--blue`와 동일한 값이다. 화면당 등장 빈도는 낮게 유지한다.
-- **Brand Blue Hover** (#1d4ed8): 버튼 hover 상태(blue-700). 채도를 올리지 않고 명도만 낮춘다.
-- **Brand Blue Deep** (#1e3a8a): 히어로 그라디언트의 시작색과 최종 CTA 그라디언트의 종료색(indigo-800 #3730a3과 짝을 이루는 유일한 그라디언트 사용처)에 쓰인다. 단독 배경색으로는 쓰지 않는다.
-- **Brand Blue Soft** (#eff6ff) / **Brand Blue Tint** (#dbeafe): 안내 배지, 단계 번호 원, 동의 안내 박스처럼 "정보성"을 표시하는 옅은 배경.
+
+| 이름 | 토큰 | 값 | 쓰는 곳 |
+|---|---|---|---|
+| 청흑 잉크 | `ink` | #14213D | 본문 글자, 모든 괘선, 주 버튼과 헤더 버튼의 바탕, 마지막 잉크 칸의 바탕, 초점 테두리, 글자 선택 영역 |
+| 짙은 잉크 | `ink-deep` | #0B1529 | 주 버튼의 hover 바탕, 푸터 바탕 |
+| 옅은 잉크 | `ink-soft` | #46506A | 칸 안의 설명, 안내 문구, 도움말 같은 2차 글자. `prefers-contrast: more`에서는 `ink`로 바뀐다 |
+
+### Secondary
+
+| 이름 | 토큰 | 값 | 쓰는 곳 |
+|---|---|---|---|
+| 확인 녹색 | `ok` | #1F6F4A | 체크 칸의 체크 표시, 선택한 체크박스와 라디오의 표시, 진행 막대의 채움과 완료 수, 자가진단의 "양호" 등급 |
+| 인주 붉은색 | `seal` | #C8102E | 랜딩 머리칸의 원형 도장, 필수 표시(*), 오류 문구와 오류 난 입력칸의 테두리, 자가진단의 "위험" 등급 |
 
 ### Neutral
-- **Canvas** (#f9fafb): 섹션 배경(#scope, #support)의 기본 회색. 흰 카드와 명도 차이로 섹션을 구분한다.
-- **Surface** (#ffffff): 카드, 폼, 헤더의 기본 배경.
-- **Border Soft** (#f3f4f6): `#trust` 구역의 근거 리스트 테두리처럼 거의 보이지 않는 경계선.
-- **Border** (#e5e7eb): FAQ 아코디언, 체크박스 행, 입력창 테두리의 기본 경계선. 보고서 문서의 `--line`과 동일한 값이다.
-- **Border Strong** (#d1d5db): 입력 필드 기본 테두리.
-- **Icon Muted** (#9ca3af): FAQ 화살표 아이콘처럼 존재감을 낮춰야 하는 아이콘.
-- **Text Muted** (#6b7280): 카드 설명, 메타 정보 등 2차 텍스트. 사이트에서 가장 많이 쓰이는 회색이며 보고서의 `--muted`와 동일하다.
-- **Text Secondary** (#374151): 폼 라벨.
-- **Text Primary** (#111827): 본문 기본 색(`body` 태그에 직접 지정). 보고서의 `--ink`와 동일하다.
 
-### 보고서 전용 뉴트럴(Read 모드)
-- **Report Navy** (#1e293b): 보고서 섹션 제목, 표지 타이틀, 웹 전용 푸터 배경. 앱 화면 어디에도 쓰이지 않는, 문서 등록(register)만의 색이다.
-- **Report Navy Line** (#334155): 표 상단의 강조 테두리.
+| 이름 | 토큰 | 값 | 쓰는 곳 |
+|---|---|---|---|
+| 백상지 | `paper` | #FBFAF6 | 종이 바탕, 헤더와 하단 바의 바탕, 잉크 위 글자색 |
+| 종이 음영 | `paper-shade` | #F1EFE7 | 칸의 제목 자리(머리칸 dt, 절차 번호, 표 머리, 안내 칸, 접힌 항목의 summary), 행 hover |
+| 책상 | `desk` | #D9D5CA | 768px 이상에서 종이 바깥의 바탕 |
+| 입력칸 흰색 | `field-white` | #FFFFFF | 입력칸, 체크박스와 라디오의 속, 진행 막대의 빈 부분, 랜딩의 보고서 미리보기 종이 |
+| 잉크 위 보조 글자 | `on-ink-soft` | #C9CFDC | 마지막 잉크 칸의 보조 문구 |
+| 푸터 보조 글자 | `on-ink-deep-soft` | #B9C0CF | 푸터 본문 |
+| 자리 표시 글자 | `placeholder` | #68718A | 입력칸의 placeholder |
 
-### 상태 배지(Read 모드 전용)
-월간 보고서에서만 쓰는 5단계 상태색이다. "관찰(watch)"은 경고처럼 보이지 않도록 의도적으로 슬레이트 계열을 쓴다.
-- **OK** (#15803d): 정상.
-- **Watch** (#475569): 관찰 필요. 경고색이 아니라 중립 회색-남색을 써서 실제 위험과 구분한다.
-- **Warn** (#a16207): 주의.
-- **Action** (#c2410c): 조치 필요.
-- **Crit** (#b91c1c): 긴급.
+자가진단 결과의 점수 도넛은 채운 부분에 `ok`, `ink`, `seal` 세 색을 쓰고 빈 부분에 #E4E0D4를 쓴다. 결과 창의 뒤 배경은 `ink-deep`을 62% 불투명도로 깐다.
 
 ### Named Rules
-**The One Blue Rule.** 강조색은 brand-blue 하나다. 새 화면에 두 번째 강조색을 추가하지 않는다. 색으로 위계를 더 만들고 싶으면 회색 명도를 옮긴다.
 
-**The Color-Plus-Glyph Rule.** 상태를 색으로만 구분하지 않는다. 보고서 배지는 색, 아이콘 글리프(✓ ◎ ! ▲ ✕), 텍스트 라벨을 항상 함께 쓴다. 색만으로 의미를 전달하는 컴포넌트를 새로 만들지 않는다.
+**The Seal Red Rule.** 붉은색(`seal`)은 네 자리에만 쓴다: 도장, 필수 표시, 오류 문구와 오류 난 입력칸 테두리, "위험" 등급. 강조하고 싶다는 이유로 제목, 버튼, 링크, 가격에 붉은색을 쓰지 않는다.
+
+**The Check Green Rule.** 녹색(`ok`)은 확인됐다는 뜻으로만 쓴다: 체크 표시, 진행 막대의 채움과 완료 수, "양호" 등급. 버튼 바탕이나 장식 면으로 쓰지 않는다.
+
+**The One Ink Rule.** 그 밖의 모든 글자, 선, 채운 면은 잉크 계열이다. 위계가 더 필요하면 색을 늘리지 않고 괘선 굵기, 글자 굵기, `paper-shade` 음영으로 만든다.
+
+**The Navy False-Positive Note.** 마지막 잉크 칸과 푸터에서 자동 검출기가 내는 저대비 지적은 빌드 중 확인한 오탐이다. 실제 조합은 잉크 바탕 위의 `paper`(15.3:1), `on-ink-soft`(10.2:1)와 짙은 잉크 바탕 위의 `on-ink-deep-soft`(10.0:1)다. 이 지적을 근거로 색을 바꾸지 않는다.
 
 ## Typography
 
-**Body Font:** Pretendard Variable(with Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif). 2026년 9월 최적화 이후 CDN 정적 서체(`pretendard.min.css`) 대신 가변 다이나믹 서브셋(`pretendardvariable-dynamic-subset.min.css`)을 쓴다.
+**Display Font:** Pretendard Variable(대체: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif)
+**Body Font:** 같은 서체. jsDelivr의 가변 다이나믹 서브셋(`pretendardvariable-dynamic-subset.min.css`, v1.3.9)으로 불러온다.
 
-**Character:** 하나의 한글 최적화 서체가 표지 제목부터 폼 라벨까지 전부를 담당한다. 별도의 디스플레이 서체나 세리프는 없다. 위계는 서체 교체가 아니라 굵기와 크기 단계, 그리고 `letter-spacing`을 좁히는 방식으로 만든다.
+**Character:** 서체 하나가 표제부터 법적 표기까지 전부 맡는다. 위계는 서체를 바꾸지 않고 굵기(500, 600, 700, 800, 900)와 크기, 좁힌 자간으로 만든다. 숫자는 `font-variant-numeric: tabular-nums`로 폭을 맞춘다.
 
 ### Hierarchy
-- **Headline** (fontWeight 800, `clamp(2rem, 9vw, 3rem)`, line-height 1.15, letter-spacing -0.04em): 히어로 H1 전용. 768px 미만에서는 이 clamp 값이 desktop의 `text-4xl md:text-5xl`을 대체해 한 줄 개행이 부자연스러워지지 않게 한다.
-- **Title** (fontWeight 700, 1.5rem~1.875rem 반응형(`text-2xl md:text-3xl`), letter-spacing -0.025em): 섹션 H2. 항상 중앙 정렬로 각 구역을 연다.
-- **Body** (fontWeight 400, 1rem, line-height 1.6): 기본 본문.
-- **Label** (fontWeight 500~600, 0.875rem): 카드 설명, 폼 라벨, 메타 정보. 실제로 가장 많이 등장하는 텍스트 스타일이다.
+
+| 역할 | 토큰 | 굵기와 크기 | 쓰는 곳 |
+|---|---|---|---|
+| Display | `display`, `display-wide` | 900, 768px 미만 clamp(2.375rem, 11.2vw, 3.5rem), 그 이상 clamp(4rem, 9.4vw, 6rem), 자간 -0.04em | 랜딩 H1 한 곳. 최대 폭을 9em(넓은 화면 8.2em)으로 묶어 두 줄로 끊는다 |
+| Page Title | `page-title` | 900, clamp(2.125rem, 9.6vw, 4rem), 줄 간격 1.08 | 서브페이지 H1 |
+| Headline | `headline` | 900, clamp(1.875rem, 8.4vw, 2.75rem), 줄 간격 1.12, 자간 -0.035em | 구역 H2. 마지막 잉크 칸의 H2는 clamp(2rem, 9.4vw, 3.25rem)로 한 단계 크다 |
+| Title | `title`, `title-wide` | 900, 1.25rem(768px 이상 1.375rem), 자간 -0.02em | 칸 안의 제목: 체크 항목, 표의 구분, 지원 방식, 절차, 서비스 유형, 점검 구역 제목 |
+| Subhead | `subhead` | 800, 1.0625rem, 자간 -0.01em | 목록 위 소제목, 입력칸 라벨과 legend, FAQ 질문, 지역 표기 |
+| Body | `body` | 400, 1.0625rem, 줄 간격 1.6 | 본문, FAQ 답변, 약관 본문. 답변은 62ch, 약관은 70ch에서 줄을 끊는다 |
+| Label | `label` | 500, 0.9375rem, `ink-soft` | 칸 안의 설명, 안내 문구, 도움말, 오류 문구(오류는 800, `seal`) |
+| Legal | `legal` | 400, 0.8125rem, 줄 간격 1.7 | 푸터의 사업자 표기 |
+| Button | `button` | 900, 1.25rem(넓은 화면의 큰 버튼 1.375rem), 자간 -0.01em | 본문 버튼 |
+
+가격처럼 칸 안에서 가장 크게 읽혀야 하는 값은 900에 1.75rem(서비스 유형)이나 clamp(1.625rem, 7.4vw, 2.5rem)(랜딩 비용 기준)을 쓴다. 자가진단 점수는 clamp(2.5rem, 12vw, 4rem)이다.
 
 ### Named Rules
-**The Keep-All Rule.** `body, h1~h6 { word-break: keep-all; overflow-wrap: break-word; }`가 전역에 걸려 있다. 한글 문장이 어절 중간에서 끊기지 않는다. 새 컴포넌트에서 이 규칙을 개별적으로 덮어쓰지 않는다.
 
-**The Noun-Phrase Rule.** 카드 설명은 "관리합니다/제공합니다" 같은 서술형 문장이 아니라 짧은 명사구로 쓴다("PC · 계정 · 프린터"처럼). 이는 `syscare_v0.1/CLAUDE.md`에 명시된 카피 규칙이며 타이포그래피 밀도에도 그대로 반영된다.
+**The Keep-All Rule.** `body`에 `word-break: keep-all; overflow-wrap: break-word;`가 걸려 있어 한글 문장이 어절 중간에서 끊기지 않는다. 제목에는 `text-wrap: balance`를 더한다. 새 부품에서 이 규칙을 덮어쓰지 않는다.
+
+**The No-Kicker Rule.** 제목 위에 작은 문구를 얹지 않는다. 랜딩의 지역 표기도 H1 아래에 둔다. 칸 안에서 항목 이름을 적는 라벨(머리칸의 "관리 대상", "담당", "경력")은 양식 고유의 부품이므로 이 금지에 해당하지 않는다.
+
+**The Noun-Phrase Rule.** 칸 안의 설명은 "관리합니다/제공합니다" 같은 서술형이 아니라 가운뎃점으로 이은 짧은 명사구로 쓴다("PC · 계정 · 프린터"). 이전 체계에서 이어받은 문구 규칙이다.
+
+**The Capped-Size Rule.** 글자 확대 125~200% 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만의 로고, 헤더 버튼, 하단 바 글자에 `font-size: min(...)` 상한을 건다(로고 `min(1.25rem, 22px)`, 헤더 버튼 `min(0.9375rem, 16px)`, 하단 바 `min(1rem, 17px)`).
 
 ## Layout
 
-컨테이너는 목적에 따라 세 단계 폭을 쓴다: 헤더 내부는 `max-w-6xl`(1152px)로 넓게, 본문 섹션은 `max-w-3xl`(768px)로 좁게, 폼 페이지(diagnosis.html)는 `max-w-2xl`(672px)로 더 좁게 잡는다. 최종 CTA 같은 단일 행동 유도 구역은 `max-w-md`(448px)까지 줄인다. 폭을 넓히는 것이 아니라 목적에 맞게 계속 좁혀나가는 방향이 이 시스템의 그리드 원칙이다.
+화면은 종이 한 장(`.sheet`)이다. 768px 미만에서는 종이가 화면을 가득 채우고 좌우 여백은 20px(`pad`)이다. 768px 이상에서는 바깥이 `desk` 색이 되고 종이가 최대 1120px 폭으로 가운데 놓이며 좌우 여백이 44px(`pad-wide`)로 늘어난다. 1160px 이상에서는 종이 위쪽에 28px의 책상이 보인다. 중단점은 768px, 1024px, 1160px 세 개다.
 
-섹션 리듬은 `py-12 md:py-16`(48px/64px)로 균일하다. 가로 여백은 항상 `px-4`(16px). 카드 그리드는 2열 고정(`grid-cols-2`)이며 3열 이상으로 넓히지 않는다. 리스트 항목 사이 간격은 `gap-2.5`~`gap-3`(10~12px)로 촘촘하다.
+구역(`.block`)은 위쪽에 굵은 괘선을 긋고 시작한다. 안쪽 여백은 위 44px, 아래 48px이고 768px 이상에서 위 54px, 아래 72px다. 구역 제목과 첫 내용 사이는 24px(넓은 화면 28px)이다. 제목과 내용은 모두 왼쪽 정렬이다.
 
-헤더는 `position: sticky`로 고정한다. `position: fixed`로 되돌리면 히어로 섹션을 가리는 회귀 버그가 재발하므로 sticky를 유지해야 한다. 헤더 높이는 `h-14 md:h-16`(56px/64px). 모바일에서는 화면 하단에 `.mobile-cta-bar`가 `position: fixed`로 추가되며, 이 바가 있는 페이지는 `body.has-cta-bar`가 `main`과 `footer`에 `padding-bottom: calc(80px + env(safe-area-inset-bottom))`을 더해 콘텐츠가 바에 가리지 않게 한다. 헤더와 하단 바 모두 `env(safe-area-inset-*)`로 노치·홈 인디케이터 영역을 피한다.
+내용은 격자가 아니라 표의 칸으로 나눈다. 모바일에서 세로로 쌓이던 칸이 768px 이상에서 가로로 이어 붙는다: 머리칸은 세 칸, 지원 방식은 2×2에서 네 칸, 절차는 세 칸, 서비스 유형은 세 칸, 산정 항목은 두 칸에서 네 칸. 칸 사이에는 간격을 두지 않고 가는 괘선 하나만 둔다. 랜딩의 비용 기준 줄은 1024px 이상에서 구분, 값, 버튼의 세 칸으로 펼쳐진다.
 
-접근성 대형 글꼴(125~200%) 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만에서는 로고·전화 버튼·CTA 버튼·하단 바 텍스트에 `font-size: min(...)` 상한을 별도로 건다(예: 로고 `min(1.25rem, 22px)`). 이는 우연한 값이 아니라 명시적으로 작성된 방어 규칙이다.
+양식과 약관은 읽기 편하도록 폭을 더 줄인다. 양식은 760px(`.narrow`), 약관 본문은 70ch(`.prose`), 서브페이지 머리의 안내 문장은 46ch다. 입력칸 사이 간격은 22px(`stack`)이다.
+
+헤더는 `position: sticky`다. 높이는 58px(768px 이상 68px)이고 아래쪽에 굵은 괘선이 있다. `position: fixed`로 바꾸면 첫 화면을 가리는 문제가 다시 생기므로 sticky를 유지한다. 앵커로 이동할 때 헤더에 가리지 않도록 구역에 `scroll-margin-top: 84px`를 둔다. 헤더와 하단 바는 `env(safe-area-inset-*)`로 노치와 홈 인디케이터 영역을 피한다.
+
+모바일 하단 고정 바는 index.html과 regular-checkup.html에 있다. 이 바가 있는 페이지는 `body.has-cta-bar`가 푸터 아래 여백을 `calc(96px + env(safe-area-inset-bottom))`으로 늘려 내용이 가리지 않게 한다.
 
 ## Elevation & Depth
 
-이 시스템은 그림자를 거의 쓰지 않는다. 카드는 `shadow-sm`(옅은 1단계) 정도까지만 올라가고, `shadow-lg`나 `shadow-md`는 라이브 화면 어디에도 없다. 깊이는 그림자가 아니라 배경 명도 차이(흰 카드 위 회색 섹션 배경)와 얇은 테두리로 표현한다. `css/style.css`의 16~75행, 88~230행에 남아 있는 `hover:scale`, `stat-card`류의 강한 그림자·상승 애니메이션은 폐기된 이전 디자인의 잔재이며 새 화면에 재사용하지 않는다.
+그림자를 쓰지 않는다. `box-shadow`는 공용 스타일과 페이지 스타일 어디에도 없다. 그라디언트와 반투명 흐림 배경도 없다. 깊이는 세 가지 수단으로만 표현한다: 책상 위의 종이라는 바탕색 차이, 굵은 괘선과 가는 괘선의 대비, 칸의 제목 자리에 까는 `paper-shade` 음영.
 
-Read 모드(보고서)는 그림자 대신 종이 질감의 얇은 테두리(`border: 1px solid var(--line)`)로 "문서 한 장"이라는 인상을 만든다. 인쇄 시에는 이 테두리조차 제거되고 `break-after: page`로 실제 페이지 경계를 대신한다.
+가장 강한 강조는 종이 안쪽에 놓인 잉크 칸(`.signoff`)이다. 떠 있는 면이 아니라 잉크로 채운 칸이며, 그 안의 버튼은 색이 뒤집힌다.
+
+결과 창(`dialog`)도 그림자 없이 굵은 괘선의 테두리와 어두운 뒤 배경으로 구분한다.
 
 ### Named Rules
-**The Flat-By-Default Rule.** 표면은 그림자 없이 시작한다. `shadow-sm`은 화이트 카드가 회색 배경과 구분돼야 할 때만 쓰고, 그 이상의 그림자 단계는 시스템에 존재하지 않는다.
+
+**The Ruled-Not-Raised Rule.** 면을 띄우지 않고 선으로 나눈다. 구분이 필요하면 괘선을 긋거나 `paper-shade`를 깐다. 그림자, 그라디언트, 흐림 배경을 더하지 않는다.
 
 ## Shapes
 
-모서리 반경은 용도에 따라 네 단계로 나뉜다.
-- **8px**(`rounded-lg`): 입력창, 전화 아이콘 버튼처럼 작은 컨트롤.
-- **12px**(`rounded-xl`): 카드, 버튼, FAQ 아코디언 등 가장 널리 쓰는 기본 반경.
-- **16px**(`rounded-2xl`): 신뢰 구역 CTA 패널, 진단 폼 카드처럼 더 큰 promo 영역.
-- **9999px**(`rounded-full`): 배지 pill, 단계 번호 원(1·2·3).
+모서리는 모두 직각이다(`border-radius: 0`). 입력칸과 버튼은 브라우저 기본 모양을 지우고 직각으로 다시 그린다. 둥근 모양은 두 곳뿐이다: 원형 도장과 라디오 버튼(둘 다 50%).
 
-Read 모드는 이 반경 체계를 따르지 않는다. 보고서 문서(`.report-page`)는 4px, 버튼은 10px로 훨씬 각진 값을 쓴다. 이는 실수가 아니라 "인쇄 문서"라는 다른 등록(register)임을 시각적으로 표시하기 위한 의도적 이탈이다.
+선은 두 굵기다. 굵은 괘선(`rule`, 3px, 768px 이상 4px)은 종이의 큰 구획에 쓴다: 헤더 아래, 구역 위, 표와 칸 묶음의 바깥 테두리, 본문 버튼의 테두리, 하단 바 위. 가는 괘선(`rule-thin`, 1.5px)은 묶음 안에서 칸과 행을 나눈다. 헤더의 전화 버튼, 하단 바 버튼, 입력칸, 창 닫기 버튼처럼 작은 조작 요소는 2px 테두리를 쓰고, 체크박스와 라디오, 등급 표시는 3px 테두리를 쓴다.
 
-테두리는 항상 1px 실선이며, 색은 `neutral-border`(#e5e7eb) 또는 그보다 옅은 `neutral-border-soft`(#f3f4f6)다. 점선(dashed)은 보고서의 "상세 펼치기" 토글 버튼처럼 "본문이 아닌 보조 동작"을 표시할 때만 예외적으로 쓴다.
+점선은 한 곳에서만 쓴다: 랜딩의 보고서 미리보기 안에서 목차 항목을 나누는 1px 점선이다. 작은 종이 안의 목차라는 뜻이며 다른 곳으로 넓히지 않는다.
+
+체크 칸은 34×34 viewBox의 정사각형(선 굵기 3)과 그 밖으로 살짝 삐져나오는 체크(선 굵기 5, 끝이 각진 선)다. 체크가 칸을 벗어나 그려지는 것이 손으로 표시한 느낌을 만든다. 아이콘은 모두 인라인 SVG이며 아이콘 폰트를 쓰지 않는다.
+
+도장은 붉은 이중 원이다. 바깥 굵은 원과 안쪽 가는 원 사이에 두 줄 글자가 들어가고, -11도 기울어 있으며 `mix-blend-mode: multiply`로 아래 괘선이 비친다. 바탕을 칠하지 않는다.
 
 ## Components
 
 ### Buttons
-- **Shape:** 12px 반경, 높이 44~48px(터치 타겟 하한 44px 준수).
-- **Primary:** 배경 brand-blue(#2563eb), 텍스트 흰색, `font-bold`. hover 시 brand-blue-hover(#1d4ed8)로 명도만 낮춤. 히어로처럼 어두운 배경 위에서는 흰 배경에 파란 텍스트로 반전한다.
-- **Secondary(전화 상담류):** 테두리만 있는 형태(`border border-blue-600 text-blue-700`) 또는 반투명 흰 배경(`bg-white/15 border-white/40`, 어두운 배경 위). 배경을 채우지 않아 Primary보다 한 단계 낮은 우선순위임을 표시한다.
-- **아이콘 버튼(전화):** 정사각형 44×44px, `rounded-lg`, 테두리만.
-- 모든 카드 안에 개별 CTA를 넣지 않는다. CTA는 히어로, 신뢰 구역 이후 1회, 최종 구역, 모바일 하단 바에만 배치한다.
 
-### Cards / Containers
-- **Corner Style:** 12px(`rounded-xl`) 기본, 큰 패널은 16px.
-- **Background:** 흰색, 회색 섹션 배경 위에 놓인다.
-- **Shadow Strategy:** `shadow-sm` 한 단계 또는 무그림자 + 얇은 테두리(border-gray-100/200). 두 방식을 섞어 쓰지 않는다: 그림자가 있으면 테두리를 빼고, 테두리가 있으면 그림자를 뺀다.
-- **Internal Padding:** 16px(`p-4`) 기본, 24px(`p-6`) promo 패널.
+각지고 굵은 블록이다. 높이 56px, 좌우 여백 28px, 굵은 괘선 테두리, 글자 굵기 900. 768px 이상에서 머리칸, 상담 칸, 마지막 칸의 버튼은 높이 66px, 좌우 여백 46px, 글자 1.375rem으로 커진다.
+
+주 버튼은 잉크 바탕에 종이색 글자이고 hover에서 바탕과 테두리가 `ink-deep`으로 짙어진다. 보조 버튼은 바탕 없이 테두리만 있고 hover에서 잉크로 채운다. 눌렀을 때 1px 내려간다. 전환은 0.18초이며 색과 위치만 바뀐다.
+
+잉크 칸 안에서는 색이 뒤집힌다: 주 버튼은 종이색 바탕에 잉크 글자(hover는 흰색), 보조 버튼은 종이색 테두리와 글자(hover는 종이색으로 채움).
+
+전환 CTA의 이름은 "15분 상담 신청"(diagnosis.html)과 "전화 상담"(tel:010-3861-8079) 두 가지뿐이다. 다른 이름으로 바꿔 부르지 않는다. 다른 페이지로 보내는 버튼은 "서비스 유형 확인", "산정 기준 보기"처럼 도착지를 이름으로 쓴다. 랜딩에서 전환 CTA는 머리칸, 신뢰 구역 뒤 상담 칸, 마지막 잉크 칸, 모바일 하단 바에만 둔다.
+
+비활성 버튼은 불투명도 0.55다.
+
+### Navigation
+
+헤더는 종이색 바탕에 아래쪽 굵은 괘선을 둔 띠다. 왼쪽에 로고(900, 자간 0.02em, 잉크색), 가운데에 앵커 네 개(관리 범위, 신뢰 근거, 지원·비용, FAQ), 오른쪽에 전화 버튼(44×44px, 2px 테두리)과 채운 버튼(높이 44px)이 놓인다. 768px 미만에서는 앵커를 숨긴다. 앵커의 hover는 3px 굵기의 밑줄이다.
+
+서브페이지에서는 로고가 `index.html`로, 앵커가 `index.html#scope`처럼 페이지 경로를 붙여 간다. 상담 신청 페이지 자신의 헤더에서는 채운 버튼 자리가 "홈으로"가 된다.
+
+푸터는 `ink-deep` 바탕이다. 서비스 이름, 페이지 링크 다섯 개(각 44px 높이), 연락처, 주소, 운영사 안내, 가는 선 위의 사업자 표기 순서로 왼쪽 정렬한다.
+
+헤더와 푸터의 정본은 index.html이다.
+
+### 머리칸과 도장(Signature Component)
+
+랜딩 첫 화면의 세 칸짜리 정의 목록이다. 굵은 테두리 안에 "관리 대상", "담당", "경력"이 라벨과 값으로 들어간다. 모바일에서는 라벨이 왼쪽 음영 칸, 값이 오른쪽에 오는 세 줄이고, 768px 이상에서는 세 칸이 가로로 이어진다.
+
+도장은 머리칸의 오른쪽 위 모서리에 걸쳐 찍힌다(모바일에서는 제목 오른쪽). 첫 화면에서 한 번 찍히는 모션이 있다: 0.25초 뒤에 1.5배 크기에서 내려앉으며 0.55초 동안 선명해진다. 도장은 사이트 전체에서 이 한 곳에만 쓴다.
+
+### 체크 칸
+
+정사각형 칸과 제목, 한 줄 설명으로 된 행이다. 행 위아래에 가는 괘선이 있다. 빈 칸은 관리되지 않는 항목을, 녹색 체크가 든 칸은 관리 범위에 드는 항목을 뜻한다. `data-draw`가 붙은 목록은 화면에 들어올 때 체크가 140ms 간격으로 차례로 그려진다(0.5초). 스크립트가 없거나 모션을 줄인 환경에서는 처음부터 다 그려져 있다.
+
+서비스 유형 칸, 자가진단 결과의 권장 조치처럼 좁은 자리에서는 칸을 24px로 줄여 쓴다. 접수 완료 페이지는 큰 체크 칸(44px, 넓은 화면 64px)을 제목 옆에 둔다.
+
+### 표와 칸 묶음
+
+모두 굵은 바깥 테두리 안에서 가는 괘선으로 나뉜다.
+
+구분과 내용의 표(`.ledger`)는 굵은 구분과 옅은 내용이 한 줄을 이룬다. 768px 이상에서는 구분 칸이 11em 폭으로 고정된다.
+
+이어 붙은 칸(`.cells`, `.chips`, `.plans`)은 같은 종류의 항목을 나란히 놓는다. 칸마다 제목과 한 줄 설명이 들어간다. 서비스 유형 칸은 제목, 가격, 기준, 체크 칸 목록의 순서다.
+
+절차 칸(`.steps`)은 결재란처럼 이어 붙은 칸이다. 번호가 음영 칸에 들어가고, 모바일에서는 번호가 왼쪽에, 768px 이상에서는 위에 온다. 네 칸 이상은 넓은 화면에서도 세로로 쌓는 변형(`.stacked`)을 쓴다.
+
+비용 기준 줄(`.quote`)은 음영 칸의 구분, 큰 값, 버튼의 세 부분이다.
+
+데이터 표(`.sheet-table`)는 머리 칸에 음영을 깔고, 좁은 화면에서는 테두리 안에서 가로로 스크롤한다.
+
+상담 칸(`.ask`)과 안내 칸(`.notice`)은 `paper-shade` 바탕의 테두리 칸이다. 상담 칸은 굵은 테두리, 안내 칸은 가는 테두리다.
 
 ### Inputs / Fields
-- **Style:** 흰 배경, `border border-gray-300`, 8px 반경, 높이 48px(`h-12`), 좌우 패딩 16px.
-- **Label:** `<label for>`와 `id`를 항상 짝짓는다(암묵적 레이블 금지). 라벨은 `text-sm font-semibold text-gray-700`.
-- **Focus:** `focus:ring-2 focus:ring-blue-500 focus:border-transparent`. 링 색은 brand-blue 계열 하나만 쓴다.
-- **그룹 구조:** 다중 선택 항목은 `<fieldset>`+`<legend>`로 묶는다(diagnosis.html의 "가장 불편한 문제" 체크박스 그룹).
-- **선택 정보 접기:** 필수가 아닌 필드 묶음은 `<details>/<summary>` 아코디언으로 기본 접어 폼의 체감 길이를 줄인다.
-- **Error:** `text-sm text-red-600`, 기본 숨김(`hidden`) 후 검증 실패 시에만 노출.
 
-### Navigation(Header)
-- 데스크톱: 로고(파란색, 굵게) + 가운데 텍스트 내비게이션(4개 앵커) + 전화 아이콘 버튼 + Primary CTA 버튼.
-- 모바일: 텍스트 내비게이션은 숨기고 로고 + 아이콘 버튼 + CTA만 남긴다.
-- `position: sticky`, 반투명 흰 배경(`bg-white/95 backdrop-blur-sm`), 하단 1px 테두리.
-- hover는 링크 색만 brand-blue로 바꾸는 정도로 절제한다.
+입력칸은 흰 바탕에 2px 잉크 테두리, 높이 52px 이상, 글자 굵기 600이다. select는 기본 화살표를 지우고 각진 SVG 화살표를 그린다. 초점은 3px 잉크 외곽선(간격 2px)이다. 오류가 난 칸(`aria-invalid="true"`)은 테두리가 3px `seal`로 바뀌고 아래에 굵기 800의 붉은 오류 문구가 나온다.
 
-### FAQ / Accordion
-- 네이티브 `<details>/<summary>` 사용. `summary::-webkit-details-marker`를 숨기고 대신 Font Awesome 셰브론 아이콘을 `group-open:rotate-180`으로 회전시켜 열림 상태를 표시한다.
-- 테두리만 있는 카드(`border border-gray-200 rounded-xl`), 그림자 없음.
+라벨은 `<label for>`와 `id`를 명시적으로 짝짓고, 필수 표시는 붉은 `*`다. 다중 선택은 `<fieldset>`과 `<legend>`로 묶는다.
 
-### 모바일 하단 CTA 바(Signature Component)
-페이지 하단에 고정되는 2버튼 바(`전화 상담` 아웃라인 + Primary CTA)로, `.hero`/`.faq-item`과 함께 이 시스템에서 가장 특징적인 컴포넌트다. `md:hidden`으로 데스크톱에서는 사라지고, `body.has-cta-bar`가 페이지 하단 여백을 자동으로 확보한다. 이 바가 있는 페이지에서 최종 섹션의 CTA와 내용이 겹치지 않는지 항상 확인한다.
+선택지는 점검표의 체크 칸으로 그린다. 행마다 가는 괘선이 있고(높이 52px 이상), 30px 정사각형 칸(라디오는 원)에 3px 테두리를 두며, 선택하면 녹색 체크가 들어간다. 행 hover는 `paper-shade`다.
 
-### 상태 배지(Read 모드 Signature Component)
-Read 모드(보고서)에서만 쓰는 pill 배지. 배경은 상태색의 10% 미만 채도 tint, 테두리는 같은 색의 옅은 버전, 텍스트와 글리프는 진한 버전을 쓴다. 5단계(OK/Watch/Warn/Action/Crit) 외에 새 상태를 임의로 추가하지 않는다.
+동의 칸은 굵은 테두리 칸 안에 체크 칸과 문장을 둔다. 필수가 아닌 항목 묶음은 `<details>`로 접어 두며, 음영 깔린 summary와 45도 돌아가는 더하기 표시를 쓴다.
+
+상담 신청서는 신청서 한 장(`.form-sheet`)으로 묶는다: 굵은 바깥 테두리 안에서 입력칸마다 가는 괘선으로 칸을 나눈다. 버튼은 높이 60px이고 모바일에서 폭을 가득 채운다.
+
+### FAQ
+
+네이티브 `<details>/<summary>`다. 위쪽 굵은 괘선으로 시작해 질문마다 가는 괘선으로 나뉜다. 질문은 높이 60px 이상(넓은 화면 68px), 굵기 800이다. 오른쪽의 더하기 표시가 열릴 때 45도 돌아 가위표가 된다(0.25초). 질문 hover는 `paper-shade`다.
+
+### 마지막 잉크 칸(Signature Component)
+
+페이지 끝의 서명란 자리다. 종이 안쪽에 여백을 두고 놓인 잉크색 칸이며, 큰 제목, 한 줄 안내, 색이 뒤집힌 버튼 두 개가 들어간다. index.html과 regular-checkup.html의 마지막 구역이다. 인쇄할 때는 흰 바탕으로 바뀐다.
+
+### 모바일 하단 바
+
+768px 미만에서 화면 아래에 고정되는 두 버튼 바다. 종이색 바탕에 위쪽 굵은 괘선, 왼쪽은 테두리만 있는 "전화 상담", 오른쪽은 잉크로 채운 "15분 상담 신청"이다. 버튼 높이는 48px이다.
+
+본문의 CTA 묶음(머리칸의 버튼, 마지막 잉크 칸의 버튼)이 화면에 절반 이상 보이는 동안에는 바가 아래로 내려가 숨는다(`is-tucked`, 0.3초). 같은 버튼이 화면에 두 번 보이지 않게 하기 위해서다. `js/main.js`의 `initCtaBarTuck()`이 맡으며, 스크립트가 없으면 바는 항상 보인다.
+
+### 자가진단의 점검 구역과 결과
+
+점검 구역(`.part`)은 굵은 테두리 칸이다. 음영 깔린 제목 칸(아이콘과 제목)과 본문 칸으로 나뉜다. 맨 위 구역은 진행 상황을 보여 준다: 가는 테두리의 흰 막대(높이 18px)를 녹색이 채우고 오른쪽에 녹색 완료 수가 나온다.
+
+결과는 창(`dialog`, 최대 720px)으로 뜬다. 행마다 가는 괘선으로 나뉜 칸에 점수 도넛, 위험도 등급, 권장 사항, 다음 단계가 들어간다. 등급 표시(`.grade`)는 3px 테두리의 각진 칸이며 테두리와 글자가 같은 색이다: 양호는 `ok`, 주의는 `ink`, 위험은 `seal`. 등급은 색과 낱말을 함께 쓴다.
+
+### 모션
+
+모션은 두 가지 뜻만 갖는다: 체크가 그려진다, 도장이 찍힌다. 그 밖에는 색 전환(0.18초), 더하기 표시의 회전(0.25초), 하단 바의 이동(0.3초), 진행 막대의 폭 변화(0.3초)뿐이다. 감속 곡선은 `cubic-bezier(0.16, 1, 0.3, 1)` 하나다. `prefers-reduced-motion: reduce`에서는 체크와 도장이 처음부터 완성된 상태이고 부드러운 스크롤도 꺼진다.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** 강조색은 brand-blue(#2563eb) 하나로 유지한다. 새 색을 더할 때는 회색 명도 단계를 옮기는 것으로 먼저 해결을 시도한다.
-- **Do** 모든 인터랙티브 요소를 44px 이상의 터치 타겟으로 만든다.
-- **Do** 카드 설명은 짧은 명사구로 쓰고, 카드마다 개별 CTA를 넣지 않는다.
+- **Do** 새 내용을 괘선으로 나눈 양식 부품(표, 이어 붙은 칸, 체크 칸, 절차 칸)에 담는다.
+- **Do** 굵은 괘선은 바깥 테두리와 구역 경계에, 가는 괘선은 안쪽 구분에 쓴다.
+- **Do** 제목은 굵기 900으로 왼쪽 정렬한다.
 - **Do** 헤더는 `position: sticky`를 유지한다.
-- **Do** Read 모드(보고서, 약관류) 새 화면에서는 CSS 커스텀 프로퍼티(`--navy`, `--ink`, `--muted`, `--line`, 상태색)를 그대로 재사용한다.
-- **Do** 상태 표시는 색 + 아이콘 글리프 + 텍스트 세 가지를 항상 함께 쓴다.
+- **Do** 전환 CTA는 "15분 상담 신청"과 "전화 상담" 두 이름만 쓴다.
+- **Do** 모든 조작 요소를 44px 이상의 터치 영역으로 만든다.
+- **Do** 상태는 색과 낱말(또는 아이콘)을 함께 써서 알린다.
+- **Do** 새 페이지는 `css/checksheet.css`, `css/sheet-pages.css`를 차례로 불러오고 페이지 전용 규칙만 `css/page-*.css`에 둔다. 헤더와 푸터는 index.html에서 옮긴다.
+- **Do** 모션을 넣을 때 `prefers-reduced-motion`과 스크립트 없는 환경에서 완성된 상태가 보이게 한다.
 
 ### Don't:
-- **Don't** 실시간 카운터, 남은 슬롯 게이지, 이탈 의도 팝업 등 긴급성을 조작하는 컴포넌트를 만들지 않는다.
-- **Don't** 검증 불가능한 수치·후기·인증 배지를 새 화면에 넣지 않는다.
-- **Don't** `shadow-lg`, `shadow-md` 같은 강한 그림자나 hover 시 큰 상승·확대 애니메이션(`css/style.css` 16~75행, 88~230행의 폐기된 `stat-card`/`value-card` 패턴)을 재사용하지 않는다.
-- **Don't** 다크 모드를 추가하지 않는다. `color-scheme: light`는 문서 가독성을 위한 결정이다.
-- **Don't** 헤더를 `position: fixed`로 바꾸지 않는다. 히어로를 가리는 회귀 버그가 재발한다.
-- **Don't** 강조색을 두 개 이상 쓰지 않는다. indigo-800은 최종 CTA 그라디언트 한 곳의 예외이며 새 규칙의 근거로 삼지 않는다.
+- **Don't** 그림자, 그라디언트, 흐림 배경을 쓰지 않는다.
+- **Don't** 모서리를 둥글리지 않는다. 예외는 원형 도장과 라디오 버튼뿐이다.
+- **Don't** 떠 있는 카드나 같은 크기 카드의 격자를 만들지 않는다. 칸은 괘선으로 이어 붙인다.
+- **Don't** 제목 위에 작은 문구를 얹지 않는다.
+- **Don't** 붉은색을 도장, 필수 표시, 오류, "위험" 등급 밖에서 쓰지 않는다.
+- **Don't** 녹색을 체크, 진행 표시, "양호" 등급 밖에서 쓰지 않는다.
+- **Don't** 도장을 두 번째 자리에 찍지 않는다.
+- **Don't** 헤더를 `position: fixed`로 바꾸지 않는다.
+- **Don't** 다크 모드를 추가하지 않는다.
+- **Don't** 이 페이지들에 Tailwind 유틸리티 클래스나 `css/style.css`의 옛 부품을 다시 들이지 않는다.
+- **Don't** 실시간 카운터, 남은 슬롯 게이지, 이탈 방지 팝업처럼 긴급성을 조작하는 부품을 만들지 않는다.
+- **Don't** 검증할 수 없는 수치, 후기, 인증 배지를 넣지 않는다.
 
-## 마이그레이션 대상
+## 보고서 문서(별도 문법)
 
-아래 4개 페이지는 2026년 7월 신뢰성 개편 이전의 구세대 헤더·레이아웃(`position: fixed` 내비게이션, `container` 클래스, `shadow-lg`, `text-5xl` 히어로)을 그대로 쓰고 있다. 이 문서가 서술하는 시스템의 일부가 아니라 "이관 대기 중"인 화면으로 취급한다.
+security-report-sample.html은 점검표 체계로 옮기지 않았다. 고객에게 실제로 전달하는 A4 인쇄 문서의 견본이므로 자체 `<style>` 블록과 자체 CSS 변수를 유지한다. 이 절의 내용은 이전 DESIGN.md의 서술을 이어받은 것이다.
 
-- `system-check.html`
-- `regular-checkup.html`
-- `privacy.html`
-- `diagnosis_success.html`
+변수 이름이 점검표 체계와 일부 겹치지만(`--ink`, `--paper`, `--ok`) 값이 다르다. 두 문법은 파일이 달라 서로 영향을 주지 않으며, 한 페이지에 두 스타일을 함께 불러오지 않는다.
 
-이관 시 아래 index.html의 헤더·푸터를 정본으로 그대로 옮기되, 서브페이지이므로 로고는 `href="index.html"`로 바꾼다. 내비게이션 앵커(`#scope`, `#trust`, `#support`, `#faq`)는 index.html에만 존재하는 구역이므로 서브페이지에서는 `index.html#scope`처럼 페이지 경로를 붙인다.
+| 변수 | 토큰 | 값 | 쓰는 곳 |
+|---|---|---|---|
+| `--navy` | `report-navy` | #1e293b | 장 제목, 표지 제목, 웹 전용 영역의 채운 칸 |
+| `--navy-line` | `report-navy-line` | #334155 | 표 위쪽의 강조 선 |
+| `--ink` | `report-ink` | #111827 | 본문 |
+| `--muted` | `report-muted` | #6b7280 | 캡션, 메타 정보 |
+| `--line` | `report-line` | #e5e7eb | 종이 테두리, 표 선 |
+| `--bg` | `report-bg` | #f3f4f6 | 종이 바깥 바탕 |
+| `--blue` | `report-blue` | #2563eb | 링크, 웹 전용 헤더의 로고와 버튼 |
 
-### 정본 헤더(서브페이지용)
+상태 배지는 다섯 단계다: 정상(`status-ok`), 관찰(`status-watch`), 주의(`status-warn`), 조치 필요(`status-action`), 긴급(`status-crit`). "관찰"은 경고처럼 보이지 않도록 슬레이트 계열을 쓴다. 배지는 알약 모양(999px)이고 상태색의 옅은 바탕, 옅은 테두리, 진한 글자를 쓴다. 다섯 단계 밖의 상태를 새로 만들지 않는다.
 
-```html
-<header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-    <div class="max-w-6xl mx-auto px-4 h-14 md:h-16 flex items-center justify-between gap-2">
-        <a href="index.html" class="header-logo text-xl md:text-2xl font-bold text-blue-600 shrink-0">SYSCARE</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm text-gray-700" aria-label="주요 메뉴">
-            <a href="index.html#scope" class="hover:text-blue-600 transition-colors">관리 범위</a>
-            <a href="index.html#trust" class="hover:text-blue-600 transition-colors">신뢰 근거</a>
-            <a href="index.html#support" class="hover:text-blue-600 transition-colors">지원·비용</a>
-            <a href="index.html#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
-        </nav>
-        <div class="flex items-center gap-2">
-            <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079"
-               class="header-phone flex items-center justify-center w-11 h-11 rounded-lg border border-gray-200 text-blue-600 hover:bg-blue-50 transition-colors">
-                <i class="fas fa-phone" aria-hidden="true"></i>
-            </a>
-            <a href="diagnosis.html"
-               class="header-cta flex items-center h-11 px-4 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap">
-                15분 상담 신청
-            </a>
-        </div>
-    </div>
-</header>
-```
+**The Color-Plus-Mark Rule.** 상태를 색만으로 구분하지 않는다. 배지는 색, 표시, 낱말을 항상 함께 쓴다.
 
-### 정본 푸터
+모양도 따로다. 종이(`.report-page`)는 4px, 웹 전용 버튼은 10px 반경에 1px 테두리를 쓴다. 웹에서 보이는 헤더는 반투명 흰 바탕의 이전 헤더 그대로다. 종이는 그림자 없이 1px 테두리로 한 장임을 나타내고, 인쇄할 때는 테두리를 없애고 `break-after: page`로 쪽을 나눈다. 견본에는 SAMPLE 워터마크와 가상 데이터 고지를 유지한다.
 
-```html
-<footer class="bg-gray-900 text-gray-400 py-10 text-sm">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-        <div class="text-xl font-bold text-blue-400 mb-3">SYSCARE</div>
-        <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6">
-            <li><a href="diagnosis.html" class="hover:text-white transition-colors">상담 신청</a></li>
-            <li><a href="regular-checkup.html" class="hover:text-white transition-colors">서비스 비용</a></li>
-            <li><a href="security-report-sample.html" class="hover:text-white transition-colors">보고서 샘플</a></li>
-            <li><a href="system-check.html" class="hover:text-white transition-colors">자가진단</a></li>
-            <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a></li>
-        </ul>
-        <p class="mb-1">010-3861-8079 (평일 09:00~18:00) · jhw@mlkit.co.kr</p>
-        <p class="mb-4">세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
-        <p class="mb-1">SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener" class="text-gray-300 hover:text-white underline">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
-        <p class="text-xs text-gray-400 mb-1">
-            상호: (주)마이로켓 | 대표자: 제현우 | 사업자등록번호: 216-88-00409 | 통신판매업신고: 2018-세종아름-0019
-        </p>
-        <p class="text-xs text-gray-400 mb-4">
-            주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | 전화: 010-3861-8079 | 개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)
-        </p>
-        <p class="text-xs text-gray-400">&copy; 2025 SYSCARE. All rights reserved.</p>
-    </div>
-</footer>
-```
+랜딩의 "보고서 미리보기"(점검표 체계 안의 작은 종이)는 이 문서를 가리키는 그림일 뿐이고 이 문법을 따르지 않는다.
 
-4개 페이지 모두 홈페이지가 아니므로 index.html처럼 `<nav>` 전체를 데스크톱에만 보이게 두되, 로고 href만 다르다는 점(`index.html` vs index.html 자신의 `#`)을 놓치지 않는다. 또한 `regular-checkup.html`, `privacy.html`, `diagnosis_success.html`은 모바일 하단 CTA 바(`.mobile-cta-bar`)와 `body.has-cta-bar` 여백 처리도 함께 이식해야 헤더 회귀 버그와 동일한 종류의 "콘텐츠 가림" 문제를 반복하지 않는다.
-</content>
+## 이전 파란색 체계(기록)
+
+2026년 7월 신뢰성 개편부터 2026년 11월까지 쓴 체계다. North Star는 "증빙 서류함(The Verifiable Ledger)"이었고, Tailwind 유틸리티 클래스로 작성했다. 지금은 이관한 페이지 어디에서도 `css/tailwind.css`와 `css/style.css`를 불러오지 않는다. 새 화면의 근거로 삼지 않는다.
+
+당시의 값은 다음과 같다. 강조색은 파란색 하나(#2563eb, hover #1d4ed8)였고 회색조(#111827, #374151, #6b7280, #e5e7eb, #f9fafb)로 위계를 만들었다. 모서리는 8px, 12px, 16px, 9999px의 네 단계였고 카드에 옅은 그림자 한 단계를 썼다. 헤더는 반투명 흰 바탕에 1px 테두리였다. 이 가운데 지금도 화면에 남은 것은 보고서 문서의 웹 전용 헤더와 링크의 파란색뿐이다.
+
+점검표 체계가 이어받은 결정은 그대로 유효하다: sticky 헤더, 44px 터치 영역, `keep-all` 줄바꿈, 글자 크기 상한, 라이트 모드 고정, 짧은 명사구 문구, CTA 이름 두 가지, 모바일 하단 바, 긴급성 조작과 검증 불가 수치의 금지, 명시적 라벨과 fieldset 구조.
+
+booking.html과 consultation.html은 diagnosis.html로 대체된 옛 페이지이며 리다이렉트 대상이다. 파일 안에는 옛 마크업과 `css/style.css` 참조가 남아 있으나 고치거나 본보기로 삼지 않는다.
+
+## 이관 완료
+
+이전 문서의 "마이그레이션 대상" 네 페이지(system-check.html, regular-checkup.html, privacy.html, diagnosis_success.html)는 2026년 11월에 모두 점검표 체계로 옮겼다. diagnosis.html과 admin-bookings.html도 함께 옮겼다. 이전 문서에 있던 Tailwind 클래스의 정본 헤더와 푸터 코드는 폐기했다.
+
+헤더와 푸터의 정본은 `syscare_v0.1/index.html`이다. 서브페이지로 옮길 때는 로고의 `href`를 `index.html`로, 앵커를 `index.html#scope` 형태로 바꾼다.
+
+## 규칙으로 삼지 않는 현재 상태
+
+아래는 빌드에 실제로 있지만 이 문서가 규칙으로 정하지 않은 어긋남이다. 새 화면이 본받지 않는다.
+
+- regular-checkup.html은 하단 바가 있으나 `js/main.js`를 불러오지 않는다. 그래서 본문 CTA가 보이는 동안에도 바가 숨지 않는다.
+- regular-checkup.html의 서비스 유형 세 칸은 칸마다 "15분 상담 신청" 버튼을 둔다. 칸마다 CTA를 두지 않는다는 랜딩의 배치 원칙과 맞지 않는다.
+- 자가진단 결과에서 도넛 색의 경계(80점, 60점)와 등급의 경계(70점, 40점)가 다르다. 점수에 따라 도넛은 붉은데 등급은 "주의"로 나올 수 있다.
+- 보고서 문서의 상태 배지는 표시를 글자 기호로 그린다. 새 화면의 표시는 인라인 SVG로 그린다.
+- `css/checksheet.css` 첫머리의 주석은 이 파일을 랜딩 전용이라고 적고 있으나 실제로는 모든 공개 페이지가 함께 쓴다.

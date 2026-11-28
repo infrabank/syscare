@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%2314213D%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>세종·대전 중소기업 전산 유지보수·서버·백업 관리 | SYSCARE</title>
     <meta name="description" content="세종·대전·충청권 중소기업의 PC, 서버, 네트워크, NAS와 백업을 관리합니다. 경력 엔지니어가 직접 상담하고 원격·방문 지원, 월간 점검 보고서를 제공합니다.">
@@ -12,14 +12,11 @@
     <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-    <!-- CSS: Tailwind static build -->
-    <link rel="stylesheet" href="css/tailwind.css">
-
     <!-- SEO: Canonical URL -->
     <link rel="canonical" href="https://syscare.co.kr/">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- 랜딩 전용 CSS: 월간 점검표 (Tailwind 미사용) -->
+    <link rel="stylesheet" href="css/checksheet.css">
 
     <!-- Structured Data (JSON-LD) for Local SEO -->
     <script type="application/ld+json">
@@ -88,322 +85,201 @@
     }
     </script>
 </head>
-<body class="font-sans bg-white text-gray-900 has-cta-bar">
+<body class="has-cta-bar">
+<div class="sheet">
     <!-- Header (sticky: Hero를 가리지 않음) -->
-    <header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-        <div class="max-w-6xl mx-auto px-4 h-14 md:h-16 flex items-center justify-between gap-2">
-            <a href="#" class="header-logo text-xl md:text-2xl font-bold text-blue-600 shrink-0">SYSCARE</a>
-            <nav class="hidden md:flex items-center gap-6 text-sm text-gray-700" aria-label="주요 메뉴">
-                <a href="#scope" class="hover:text-blue-600 transition-colors">관리 범위</a>
-                <a href="#trust" class="hover:text-blue-600 transition-colors">신뢰 근거</a>
-                <a href="#support" class="hover:text-blue-600 transition-colors">지원·비용</a>
-                <a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
+    <header class="site-header">
+        <div class="bar">
+            <a href="#" class="header-logo">SYSCARE</a>
+            <nav class="site-nav" aria-label="주요 메뉴">
+                <a href="#scope">관리 범위</a>
+                <a href="#trust">신뢰 근거</a>
+                <a href="#support">지원·비용</a>
+                <a href="#faq">FAQ</a>
             </nav>
-            <div class="flex items-center gap-2">
-                <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079"
-                   class="header-phone flex items-center justify-center w-11 h-11 rounded-lg border border-gray-200 text-blue-600 hover:bg-blue-50 transition-colors">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em]"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                </a>
-                <a href="diagnosis.html"
-                   class="header-cta flex items-center h-11 px-4 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap">
-                    15분 상담 신청
-                </a>
+            <div class="header-actions">
+                <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079" class="header-phone"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></a>
+                <a href="diagnosis.html" class="header-cta">15분 상담 신청</a>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- 1. Hero -->
-        <section class="hero hero-section text-white" id="hero">
-            <div class="max-w-3xl mx-auto px-4 py-12 md:py-20 text-center relative z-10">
-                <p class="inline-block bg-white/15 rounded-full px-4 py-1.5 text-sm font-medium mb-5">
-                    세종·대전·충청권 기업 전산관리
-                </p>
-                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-3">
-                    중소기업<br class="md:hidden"> 전산 통합관리
-                </h1>
-                <p class="text-lg md:text-xl mb-6">PC·서버·네트워크·백업</p>
+        <!-- 1. Hero: 점검표 머리칸 -->
+        <section class="hero wrap" id="hero">
+            <h1>중소기업 전산 통합관리</h1>
+            <p class="region">세종·대전·충청권 기업 전산관리</p>
+            <div class="headwrap">
+                <p class="seal">월간<br>점검보고</p>
+                <dl class="headbox" aria-label="신뢰 근거">
+                <div><dt>관리 대상</dt><dd>PC·서버·네트워크·백업</dd></div>
+                <div><dt>담당</dt><dd>책임 엔지니어 직접 대응</dd></div>
+                <div><dt>경력</dt><dd>25년 실무경력</dd></div>
+            </dl>
+            </div>
 
-                <ul class="flex flex-wrap justify-center gap-2 mb-8 text-sm" aria-label="신뢰 근거">
-                    <li class="bg-white/15 rounded-full px-3.5 py-1.5">25년 실무경력</li>
-                    <li class="bg-white/15 rounded-full px-3.5 py-1.5">책임 엔지니어 직접 대응</li>
-                    <li class="bg-white/15 rounded-full px-3.5 py-1.5">월간 점검보고</li>
-                </ul>
-
-                <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
-                    <a href="diagnosis.html" class="flex items-center justify-center h-12 px-8 bg-white text-blue-700 rounded-xl text-lg font-bold hover:bg-gray-100 transition-colors flex-1">
-                        15분 상담 신청
-                    </a>
-                    <a href="tel:010-3861-8079" class="flex items-center justify-center h-12 px-8 bg-white/15 border border-white/40 text-white rounded-xl text-lg font-semibold hover:bg-white/25 transition-colors flex-1">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2 text-base"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담
-                    </a>
-                </div>
-                <p class="mt-4 text-sm text-blue-100">환경 확인 · 지원 범위 · 견적 기준</p>
+            <div class="hero-cta">
+                <a href="diagnosis.html" class="btn btn-primary">15분 상담 신청</a>
+                <a href="tel:010-3861-8079" class="btn btn-ghost"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담</a>
+                <p class="note">환경 확인 · 지원 범위 · 견적 기준</p>
             </div>
         </section>
 
         <!-- 2. 고객 문제 + 관리 범위 -->
-        <section class="py-12 md:py-16 bg-gray-50" id="scope">
-            <div class="max-w-3xl mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">관리 공백 진단</h2>
-
-                <ul class="space-y-2.5 mb-10">
-                    <li class="bg-white rounded-xl px-4 py-3.5 flex items-baseline gap-3 shadow-sm">
-                        <span class="font-semibold shrink-0">전산담당자 부재</span>
-                        <span class="text-sm text-gray-500">계정 관리 · 장비 현황 · 장애 대응</span>
-                    </li>
-                    <li class="bg-white rounded-xl px-4 py-3.5 flex items-baseline gap-3 shadow-sm">
-                        <span class="font-semibold shrink-0">백업 불확실</span>
-                        <span class="text-sm text-gray-500">성공 여부 · 복구 가능성 · 보존 기준</span>
-                    </li>
-                    <li class="bg-white rounded-xl px-4 py-3.5 flex items-baseline gap-3 shadow-sm">
-                        <span class="font-semibold shrink-0">반복 장애</span>
-                        <span class="text-sm text-gray-500">서버 · 네트워크 · 업무 PC</span>
-                    </li>
-                </ul>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mb-2"><path d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
-                        <h3 class="font-bold mb-1">업무환경</h3>
-                        <p class="text-sm text-gray-500">PC · 계정 · 프린터</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mb-2"><path d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z"/></svg>
-                        <h3 class="font-bold mb-1">서버</h3>
-                        <p class="text-sm text-gray-500">Windows · Linux · 가상화</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="inline-block align-[-0.125em] text-blue-600 mb-2"><circle cx="6" cy="18" r="2.25"/><circle cx="18" cy="18" r="2.25"/><circle cx="12" cy="6" r="2.25"/><path d="M12 8.25v3m0 0L7.5 15.75M12 11.25l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <h3 class="font-bold mb-1">네트워크</h3>
-                        <p class="text-sm text-gray-500">방화벽 · 스위치 · VPN</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mb-2"><path d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 3.75c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
-                        <h3 class="font-bold mb-1">백업</h3>
-                        <p class="text-sm text-gray-500">NAS · VM · 복구검증</p>
-                    </div>
+        <section class="block wrap" id="scope">
+            <h2>관리 공백 진단</h2>
+            <div class="pair">
+                <div>
+                    <h3 class="sub">비어 있는 칸</h3>
+                    <ul class="checks">
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/></svg><div><strong>전산담당자 부재</strong><span>계정 관리 · 장비 현황 · 장애 대응</span></div></li>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/></svg><div><strong>백업 불확실</strong><span>성공 여부 · 복구 가능성 · 보존 기준</span></div></li>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/></svg><div><strong>반복 장애</strong><span>서버 · 네트워크 · 업무 PC</span></div></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="sub">관리 범위</h3>
+                    <ul class="checks" data-draw>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/><path d="M7 17.5l7.5 7.5L29 6.5"/></svg><div><strong>업무환경</strong><span>PC · 계정 · 프린터</span></div></li>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/><path d="M7 17.5l7.5 7.5L29 6.5"/></svg><div><strong>서버</strong><span>Windows · Linux · 가상화</span></div></li>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/><path d="M7 17.5l7.5 7.5L29 6.5"/></svg><div><strong>네트워크</strong><span>방화벽 · 스위치 · VPN</span></div></li>
+                        <li><svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/><path d="M7 17.5l7.5 7.5L29 6.5"/></svg><div><strong>백업</strong><span>NAS · VM · 복구검증</span></div></li>
+                    </ul>
                 </div>
             </div>
         </section>
 
         <!-- 3. 신뢰 근거 + 결과물 -->
-        <section class="py-12 md:py-16 bg-white" id="trust">
-            <div class="max-w-3xl mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">검증 가능한 운영</h2>
+        <section class="block wrap" id="trust">
+            <h2>검증 가능한 운영</h2>
+            <div class="trust-grid">
+                <dl class="ledger">
+                    <div><dt>25년 실무경력</dt><dd>기업 인프라 · 공공기관 · 연구기관</dd></div>
+                    <div><dt>책임 엔지니어</dt><dd>상담 · 진단 · 작업 · 보고</dd></div>
+                    <div><dt>문서 기반 관리</dt><dd>점검표 · 구성도 · 장애보고서</dd></div>
+                </dl>
 
-                <div class="space-y-3 mb-8">
-                    <div class="flex items-start gap-4 border border-gray-100 rounded-xl p-4">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mt-1"><path d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <div>
-                            <h3 class="font-bold">25년 실무경력</h3>
-                            <p class="text-sm text-gray-500">기업 인프라 · 공공기관 · 연구기관</p>
-                        </div>
+                <div class="report">
+                    <div class="report-page">
+                        <h3>월간 점검보고</h3>
+                        <p>상태 · 위험 · 완료 조치 · 다음 계획</p>
+                        <ol>
+                            <li>종합 상태</li>
+                            <li>주요 위험</li>
+                            <li>백업 복구검증</li>
+                            <li>고객 결정사항</li>
+                        </ol>
                     </div>
-                    <div class="flex items-start gap-4 border border-gray-100 rounded-xl p-4">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mt-1"><path d="M3 18v-6a9 9 0 1118 0v6m-18 0a2.25 2.25 0 002.25 2.25H6a1.5 1.5 0 001.5-1.5v-3A1.5 1.5 0 006 14.25H3zm18 0a2.25 2.25 0 01-2.25 2.25H18a1.5 1.5 0 01-1.5-1.5v-3a1.5 1.5 0 011.5-1.5h3z"/></svg>
-                        <div>
-                            <h3 class="font-bold">책임 엔지니어</h3>
-                            <p class="text-sm text-gray-500">상담 · 진단 · 작업 · 보고</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4 border border-gray-100 rounded-xl p-4">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 mt-1"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12h-6.75m6.75 3h-6.75m4.5-6H8.25M6 3.75v16.5c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H6z"/></svg>
-                        <div>
-                            <h3 class="font-bold">문서 기반 관리</h3>
-                            <p class="text-sm text-gray-500">점검표 · 구성도 · 장애보고서</p>
-                        </div>
-                    </div>
+                    <p><a href="security-report-sample.html" class="report-link">보고서 샘플 보기</a></p>
                 </div>
+            </div>
 
-                <h3 class="text-sm font-semibold text-gray-500 text-center mb-1">월간 점검보고</h3>
-                <p class="text-center text-sm text-gray-500 mb-3">상태 · 위험 · 완료 조치 · 다음 계획</p>
-                <ul class="grid grid-cols-2 gap-2 text-sm text-center mb-6">
-                    <li class="bg-gray-50 rounded-lg py-2.5 px-2">종합 상태</li>
-                    <li class="bg-gray-50 rounded-lg py-2.5 px-2">주요 위험</li>
-                    <li class="bg-gray-50 rounded-lg py-2.5 px-2">백업 복구검증</li>
-                    <li class="bg-gray-50 rounded-lg py-2.5 px-2">고객 결정사항</li>
-                </ul>
-                <p class="text-center">
-                    <a href="security-report-sample.html" class="text-blue-600 font-semibold underline underline-offset-4">보고서 샘플 보기</a>
-                </p>
-
-                <!-- 신뢰 구역 이후 CTA 1회 -->
-                <div class="mt-10 bg-blue-50 rounded-2xl p-6 text-center">
-                    <p class="font-semibold mb-4">현재 환경, 15분이면 확인됩니다</p>
-                    <a href="diagnosis.html" class="flex items-center justify-center h-12 max-w-xs mx-auto bg-blue-600 text-white rounded-xl text-lg font-bold hover:bg-blue-700 transition-colors">
-                        15분 상담 신청
-                    </a>
-                    <p class="mt-3 text-sm text-gray-600">계약 강요 없음 · 상담 비용 없음</p>
-                </div>
+            <!-- 신뢰 구역 이후 CTA 1회 -->
+            <div class="ask">
+                <p>현재 환경, 15분이면 확인됩니다</p>
+                <a href="diagnosis.html" class="btn btn-primary">15분 상담 신청</a>
+                <p class="note">계약 강요 없음 · 상담 비용 없음</p>
             </div>
         </section>
 
         <!-- 4. 지원 방식 + 비용 기준 -->
-        <section class="py-12 md:py-16 bg-gray-50" id="support">
-            <div class="max-w-3xl mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">지원 방식</h2>
+        <section class="block wrap" id="support">
+            <h2>지원 방식</h2>
+            <div class="cells">
+                <div><h3>원격 지원</h3><p>업무시간 장애 대응</p></div>
+                <div><h3>정기 방문</h3><p>월간 · 분기 점검</p></div>
+                <div><h3>단발 장애</h3><p>원인분석 · 조치</p></div>
+                <div><h3>정기 유지보수</h3><p>통합관리 · 월간 보고</p></div>
+            </div>
 
-                <div class="grid grid-cols-2 gap-3 mb-10">
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <h3 class="font-bold mb-1">원격 지원</h3>
-                        <p class="text-sm text-gray-500">업무시간 장애 대응</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <h3 class="font-bold mb-1">정기 방문</h3>
-                        <p class="text-sm text-gray-500">월간 · 분기 점검</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <h3 class="font-bold mb-1">단발 장애</h3>
-                        <p class="text-sm text-gray-500">원인분석 · 조치</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <h3 class="font-bold mb-1">정기 유지보수</h3>
-                        <p class="text-sm text-gray-500">통합관리 · 월간 보고</p>
-                    </div>
+            <div class="quote">
+                <div class="q-label">
+                    <h3>비용 기준</h3>
+                    <p>PC 수 · 서버 수 · 방문 횟수 · 백업 범위</p>
                 </div>
-
-                <div class="bg-white rounded-2xl p-6 shadow-sm text-center">
-                    <h3 class="font-bold mb-1.5">비용 기준</h3>
-                    <p class="text-sm text-gray-500 mb-4">PC 수 · 서버 수 · 방문 횟수 · 백업 범위</p>
-                    <p class="text-xl font-bold text-blue-700 mb-1">원격 업무지원 월 30만원부터</p>
-                    <p class="text-sm text-gray-500 mb-5">서버·NAS·방화벽 포함 시 환경별 견적</p>
-                    <a href="regular-checkup.html" class="inline-flex items-center justify-center h-11 px-6 border border-blue-600 text-blue-700 rounded-xl font-semibold hover:bg-blue-50 transition-colors">
-                        서비스 유형 확인
-                    </a>
+                <div class="q-value">
+                    <p class="price">원격 업무지원 월 30만원부터</p>
+                    <p>서버·NAS·방화벽 포함 시 환경별 견적</p>
+                </div>
+                <div class="q-action">
+                    <a href="regular-checkup.html" class="btn btn-ghost">서비스 유형 확인</a>
                 </div>
             </div>
         </section>
 
         <!-- 5. 상담 절차 + FAQ -->
-        <section class="py-12 md:py-16 bg-white" id="process">
-            <div class="max-w-3xl mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">상담 절차</h2>
+        <section class="block wrap" id="process">
+            <h2>상담 절차</h2>
+            <ol class="steps">
+                <li><div><h3>환경 확인</h3><p>회사 규모 · 장비 · 현재 문제</p></div></li>
+                <li><div><h3>지원 범위</h3><p>원격 가능 여부 · 방문 필요성</p></div></li>
+                <li><div><h3>견적 안내</h3><p>업무 범위 · 일정 · 비용</p></div></li>
+            </ol>
+            <p class="note">15분 사전 상담 · 계약 강요 없음</p>
 
-                <ol class="space-y-3 mb-4">
-                    <li class="flex items-center gap-4 border border-gray-100 rounded-xl p-4">
-                        <span class="w-8 h-8 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">1</span>
-                        <div>
-                            <h3 class="font-bold">환경 확인</h3>
-                            <p class="text-sm text-gray-500">회사 규모 · 장비 · 현재 문제</p>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-4 border border-gray-100 rounded-xl p-4">
-                        <span class="w-8 h-8 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">2</span>
-                        <div>
-                            <h3 class="font-bold">지원 범위</h3>
-                            <p class="text-sm text-gray-500">원격 가능 여부 · 방문 필요성</p>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-4 border border-gray-100 rounded-xl p-4">
-                        <span class="w-8 h-8 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">3</span>
-                        <div>
-                            <h3 class="font-bold">견적 안내</h3>
-                            <p class="text-sm text-gray-500">업무 범위 · 일정 · 비용</p>
-                        </div>
-                    </li>
-                </ol>
-                <p class="text-center text-sm text-gray-500 mb-12">15분 사전 상담 · 계약 강요 없음</p>
-
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-6" id="faq">자주 묻는 질문</h2>
-                <div class="space-y-2.5">
-                    <details class="faq-item group border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            단발 장애도 지원하나요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
-                            가능합니다. 장애 내용과 환경을 확인한 뒤 지원 범위와 비용을 먼저 안내합니다.
-                            이후 정기 유지보수 필요 여부를 함께 검토할 수 있습니다.
-                        </p>
-                    </details>
-                    <details class="faq-item group border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            방문 가능 지역은 어디인가요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
-                            세종·대전·청주·천안 등 충청권이 기본 방문 지역입니다.
-                            그 외 지역은 원격 지원 우선, 방문은 별도 협의합니다.
-                        </p>
-                    </details>
-                    <details class="faq-item group border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            기존 업체에서 어떻게 전환하나요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
-                            장비 목록, 계정 정보, 백업 구성을 확인하는 인수인계 절차를 먼저 진행하고,
-                            결과를 환경 현황표와 구성도로 문서화해 전달합니다.
-                        </p>
-                    </details>
-                    <details class="faq-item group border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            야간·휴일 장애는요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
-                            기본 지원은 평일 09:00~18:00입니다. 야간·휴일 대응은 계약 단계에서
-                            수준과 조건을 별도로 정합니다. 보장할 수 없는 응답시간은 약속하지 않습니다.
-                        </p>
-                    </details>
-                </div>
+            <h2 class="faq-head" id="faq">자주 묻는 질문</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary>단발 장애도 지원하나요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                    <p>가능합니다. 장애 내용과 환경을 확인한 뒤 지원 범위와 비용을 먼저 안내합니다. 이후 정기 유지보수 필요 여부를 함께 검토할 수 있습니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>방문 가능 지역은 어디인가요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                    <p>세종·대전·청주·천안 등 충청권이 기본 방문 지역입니다. 그 외 지역은 원격 지원 우선, 방문은 별도 협의합니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>기존 업체에서 어떻게 전환하나요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                    <p>장비 목록, 계정 정보, 백업 구성을 확인하는 인수인계 절차를 먼저 진행하고, 결과를 환경 현황표와 구성도로 문서화해 전달합니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>야간·휴일 장애는요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                    <p>기본 지원은 평일 09:00~18:00입니다. 야간·휴일 대응은 계약 단계에서 수준과 조건을 별도로 정합니다. 보장할 수 없는 응답시간은 약속하지 않습니다.</p>
+                </details>
             </div>
         </section>
 
         <!-- 6. 최종 CTA -->
-        <section class="py-14 md:py-20 bg-gradient-to-br from-blue-700 to-indigo-800 text-white" id="cta">
-            <div class="max-w-md mx-auto px-4 text-center">
-                <h2 class="text-2xl md:text-3xl font-bold mb-2">현재 환경을 설명해 주세요</h2>
-                <p class="text-blue-100 mb-8">회사 규모 · 장비 수 · 불편한 문제</p>
-                <div class="space-y-3">
-                    <a href="diagnosis.html" class="flex items-center justify-center h-12 bg-white text-blue-700 rounded-xl text-lg font-bold hover:bg-gray-100 transition-colors">
-                        15분 상담 신청
-                    </a>
-                    <a href="tel:010-3861-8079" class="flex items-center justify-center h-12 bg-white/15 border border-white/40 rounded-xl text-lg font-semibold hover:bg-white/25 transition-colors">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2 text-base"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담
-                    </a>
-                    <a href="security-report-sample.html" class="inline-block text-sm underline underline-offset-4 text-blue-100 hover:text-white pt-1">
-                        보고서 샘플 보기
-                    </a>
+        <section class="closing wrap" id="cta">
+            <div class="signoff">
+                <h2>현재 환경을 설명해 주세요</h2>
+                <p class="lead">회사 규모 · 장비 수 · 불편한 문제</p>
+                <div class="actions">
+                    <a href="diagnosis.html" class="btn btn-primary">15분 상담 신청</a>
+                    <a href="tel:010-3861-8079" class="btn btn-ghost"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담</a>
                 </div>
-                <p class="mt-6 text-sm text-blue-100">계약 강요 없음 · 원격 확인 우선</p>
+                <p class="more">
+                    <a href="security-report-sample.html">보고서 샘플 보기</a>
+                    <span>계약 강요 없음 · 원격 확인 우선</span>
+                </p>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-10 text-sm">
-        <div class="max-w-3xl mx-auto px-4 text-center">
-            <div class="text-xl font-bold text-blue-400 mb-3">SYSCARE</div>
-            <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6">
-                <li><a href="diagnosis.html" class="hover:text-white transition-colors">상담 신청</a></li>
-                <li><a href="regular-checkup.html" class="hover:text-white transition-colors">서비스 비용</a></li>
-                <li><a href="security-report-sample.html" class="hover:text-white transition-colors">보고서 샘플</a></li>
-                <li><a href="system-check.html" class="hover:text-white transition-colors">자가진단</a></li>
-                <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a></li>
-            </ul>
-            <p class="mb-1">010-3861-8079 (평일 09:00~18:00) · jhw@mlkit.co.kr</p>
-            <p class="mb-4">세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
-            <p class="mb-1">SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener" class="text-gray-300 hover:text-white underline">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
-            <p class="text-xs text-gray-400 mb-1">
-                상호: (주)마이로켓 | 대표자: 제현우 | 사업자등록번호: 216-88-00409 | 통신판매업신고: 2018-세종아름-0019
-            </p>
-            <p class="text-xs text-gray-400 mb-4">
-                주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | 전화: 010-3861-8079 | 개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)
-            </p>
-            <p class="text-xs text-gray-400">&copy; 2025 SYSCARE. All rights reserved.</p>
+    <footer class="site-footer wrap">
+        <div class="name">SYSCARE</div>
+        <ul>
+            <li><a href="diagnosis.html">상담 신청</a></li>
+            <li><a href="regular-checkup.html">서비스 비용</a></li>
+            <li><a href="security-report-sample.html">보고서 샘플</a></li>
+            <li><a href="system-check.html">자가진단</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+        <p class="contact"><span class="nb">010-3861-8079 (평일 09:00~18:00)</span> <span class="nb">jhw@mlkit.co.kr</span></p>
+        <p>세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
+        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
+        <div class="legal">
+            <p><span class="nb">상호: (주)마이로켓</span> | <span class="nb">대표자: 제현우</span> | <span class="nb">사업자등록번호: 216-88-00409</span> | <span class="nb">통신판매업신고: 2018-세종아름-0019</span></p>
+            <p>주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | <span class="nb">전화: 010-3861-8079</span> | <span class="nb">개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)</span></p>
+            <p>&copy; 2025 SYSCARE. All rights reserved.</p>
         </div>
     </footer>
+</div>
 
     <!-- 모바일 하단 고정 CTA -->
-    <nav class="mobile-cta-bar md:hidden" aria-label="빠른 상담">
-        <a href="tel:010-3861-8079" class="flex items-center justify-center h-12 flex-1 border border-blue-600 text-blue-700 rounded-xl font-semibold bg-white">
-            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2 text-sm"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담
-        </a>
-        <a href="diagnosis.html" class="flex items-center justify-center h-12 flex-1 bg-blue-600 text-white rounded-xl font-bold">
-            15분 상담 신청
-        </a>
+    <nav class="mobile-cta-bar" aria-label="빠른 상담">
+        <a href="tel:010-3861-8079"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담</a>
+        <a href="diagnosis.html">15분 상담 신청</a>
     </nav>
 
     <!-- JavaScript -->

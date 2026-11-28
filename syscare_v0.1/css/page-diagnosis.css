@@ -1,0 +1,77 @@
+/* 상담 신청(diagnosis.html)과 접수 완료(diagnosis_success.html) 전용 보강 규칙
+   checksheet.css, sheet-pages.css 뒤에 불러온다. */
+
+.form-section { padding-bottom: 56px; }
+.field { min-width: 0; }
+.row-2 { display: grid; gap: 20px; }
+
+/* 한 장의 신청서: 바깥 굵은 테두리 안에 칸마다 가는 줄 */
+.form-sheet { gap: 0; border: var(--rule) solid var(--ink); }
+.form-sheet > .form-note { padding: 12px 16px; background-color: var(--paper-shade); border-bottom: var(--rule-thin) solid var(--ink); font-size: 0.9375rem; font-weight: 700; }
+.form-sheet > .field, .form-sheet > .group, .form-sheet > .consent-part { padding: 18px 16px 20px; border-bottom: var(--rule-thin) solid var(--ink); }
+.form-sheet > .fold { border-width: 0 0 var(--rule-thin) 0; }
+.form-sheet > .form-actions { padding: 20px 16px 22px; }
+.form-sheet > .notice { margin: 18px 16px 0; }
+.form-sheet > .notice + .form-actions { padding-top: 18px; }
+
+/* 선택 칸의 단위 표기 */
+.group > legend .hint { font-weight: 500; }
+.option input[aria-invalid="true"], .consent input[aria-invalid="true"] { border-color: var(--seal); }
+.group .error { margin-top: 10px; }
+
+/* 동의 칸 */
+.consent-part { display: grid; gap: 10px; }
+.consent-part .error { margin-top: 0; }
+.consent input[type="checkbox"] { margin-top: 1px; }
+.consent .hint { display: block; margin-top: 3px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); }
+.consent-more { font-size: 0.9375rem; }
+.consent-more > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800; text-decoration: underline; text-underline-offset: 0.22em; list-style: none; }
+.consent-more > summary::-webkit-details-marker { display: none; }
+.consent-more > div { display: grid; gap: 4px; padding: 4px 0 6px; color: var(--ink-soft); font-weight: 500; }
+.consent-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--ink); }
+
+/* 접수 오류 칸 */
+.notice.error { border-color: var(--seal); border-width: var(--rule); background-color: var(--paper); }
+.notice.error a { font-weight: 900; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 처리 중 표시 */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+/* 진행 절차를 세로로 쌓아 두는 변형(네 칸 이상) */
+.steps.stacked p { margin-top: 2px; }
+
+/* 접수 완료 */
+.done-head { display: flex; align-items: flex-start; gap: 16px; }
+.done-head .box { flex: none; width: 44px; height: 44px; margin-top: 2px; }
+.actions-stack { display: grid; gap: 10px; }
+.actions-stack + .note { margin-top: 18px; }
+/* 문장 속 전화 링크: 줄 간격을 벌리지 않도록 위아래 여백으로 터치 영역을 넓힌다 */
+.actions-stack + .note { line-height: 2.2; }
+.actions-stack + .note a { font-weight: 800; padding: 0.55em 0.1em; }
+
+@media (min-width: 768px) {
+    .form-section { padding-bottom: 72px; }
+    .form-sheet > .form-note { padding: 14px 24px; }
+    .form-sheet > .field, .form-sheet > .group, .form-sheet > .consent-part { padding: 24px 24px 26px; }
+    .form-sheet > .form-actions { padding: 26px 24px 28px; }
+    .form-sheet > .notice { margin: 22px 24px 0; }
+    .row-2 { gap: 22px; }
+
+    .steps.stacked { display: block; }
+    .steps.stacked li { grid-template-columns: 64px 1fr; border-right: 0; border-bottom: var(--rule-thin) solid var(--ink); }
+    .steps.stacked li:last-child { border-bottom: 0; }
+    .steps.stacked li::before { justify-content: center; padding: 0; border-bottom: 0; border-right: var(--rule-thin) solid var(--ink); }
+    .steps.stacked div { padding: 16px 20px 18px; }
+
+    .done-head { gap: 24px; }
+    .done-head .box { width: 64px; height: 64px; margin-top: 6px; }
+    .actions-stack { grid-template-columns: auto auto; justify-content: start; gap: 12px; }
+    .actions-stack .btn { padding: 0 36px; }
+}
+
+/* fieldset의 legend가 안쪽 여백을 무시하지 않도록 */
+.form-sheet > .group > legend { float: left; width: 100%; }
+.form-sheet > .group > .options { clear: both; }
+.pagehead .notice { display: block; width: fit-content; max-width: 100%; }

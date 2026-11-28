@@ -1,139 +1,208 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-16T00:00:00Z",
+  "generatedAt": "2026-11-28T16:00:00+09:00",
   "title": "Design System: SYSCARE",
   "extensions": {
     "colorMeta": {
-      "brand-blue": { "role": "primary", "displayName": "Brand Blue", "canonical": "#2563eb" },
-      "brand-blue-hover": { "role": "primary", "displayName": "Brand Blue Hover", "canonical": "#1d4ed8" },
-      "brand-blue-deep": { "role": "primary", "displayName": "Brand Blue Deep", "canonical": "#1e3a8a" },
-      "neutral-canvas": { "role": "neutral", "displayName": "Canvas", "canonical": "#f9fafb" },
-      "neutral-surface": { "role": "neutral", "displayName": "Surface", "canonical": "#ffffff" },
-      "neutral-border": { "role": "neutral", "displayName": "Border", "canonical": "#e5e7eb" },
-      "neutral-text-muted": { "role": "neutral", "displayName": "Text Muted", "canonical": "#6b7280" },
-      "neutral-text-primary": { "role": "neutral", "displayName": "Text Primary", "canonical": "#111827" },
-      "report-navy": { "role": "secondary", "displayName": "Report Navy", "canonical": "#1e293b" },
-      "status-ok": { "role": "secondary", "displayName": "Status OK", "canonical": "#15803d" },
-      "status-watch": { "role": "secondary", "displayName": "Status Watch", "canonical": "#475569" },
-      "status-warn": { "role": "secondary", "displayName": "Status Warn", "canonical": "#a16207" },
-      "status-action": { "role": "secondary", "displayName": "Status Action", "canonical": "#c2410c" },
-      "status-crit": { "role": "secondary", "displayName": "Status Crit", "canonical": "#b91c1c" }
+      "ink": { "role": "primary", "displayName": "청흑 잉크", "canonical": "#14213D", "tonalRamp": ["#0B1529", "#14213D", "#26355A", "#46506A", "#6B7590", "#9AA2B8", "#C9CFDC", "#EEF0F5"] },
+      "ink-deep": { "role": "primary", "displayName": "짙은 잉크", "canonical": "#0B1529", "tonalRamp": ["#0B1529", "#14213D", "#26355A", "#46506A", "#6B7590", "#9AA2B8", "#C9CFDC", "#EEF0F5"] },
+      "ink-soft": { "role": "primary", "displayName": "옅은 잉크", "canonical": "#46506A", "tonalRamp": ["#0B1529", "#14213D", "#26355A", "#46506A", "#6B7590", "#9AA2B8", "#C9CFDC", "#EEF0F5"] },
+      "ok": { "role": "secondary", "displayName": "확인 녹색", "canonical": "#1F6F4A", "tonalRamp": ["#0C2E1F", "#154D34", "#1F6F4A", "#2F8C61", "#55A882", "#8CC6A9", "#C3E2D2", "#EAF5EF"] },
+      "seal": { "role": "secondary", "displayName": "인주 붉은색", "canonical": "#C8102E", "tonalRamp": ["#3D0510", "#7A0A1C", "#A30D25", "#C8102E", "#DB4A60", "#E88796", "#F4C3CA", "#FCECEE"] },
+      "paper": { "role": "neutral", "displayName": "백상지", "canonical": "#FBFAF6", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
+      "paper-shade": { "role": "neutral", "displayName": "종이 음영", "canonical": "#F1EFE7", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
+      "desk": { "role": "neutral", "displayName": "책상", "canonical": "#D9D5CA", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
+      "field-white": { "role": "neutral", "displayName": "입력칸 흰색", "canonical": "#FFFFFF" },
+      "on-ink-soft": { "role": "neutral", "displayName": "잉크 위 보조 글자", "canonical": "#C9CFDC" },
+      "on-ink-deep-soft": { "role": "neutral", "displayName": "푸터 보조 글자", "canonical": "#B9C0CF" },
+      "placeholder": { "role": "neutral", "displayName": "자리 표시 글자", "canonical": "#68718A" },
+      "report-navy": { "role": "tertiary", "displayName": "보고서 남색(보고서 문서 전용)", "canonical": "#1e293b", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "report-navy-line": { "role": "tertiary", "displayName": "보고서 강조 선(보고서 문서 전용)", "canonical": "#334155", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "report-ink": { "role": "tertiary", "displayName": "보고서 본문(보고서 문서 전용)", "canonical": "#111827", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb", "#f3f4f6"] },
+      "report-muted": { "role": "tertiary", "displayName": "보고서 캡션(보고서 문서 전용)", "canonical": "#6b7280", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb", "#f3f4f6"] },
+      "report-line": { "role": "tertiary", "displayName": "보고서 선(보고서 문서 전용)", "canonical": "#e5e7eb", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb", "#f3f4f6"] },
+      "report-bg": { "role": "tertiary", "displayName": "보고서 바깥 바탕(보고서 문서 전용)", "canonical": "#f3f4f6", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb", "#f3f4f6"] },
+      "report-blue": { "role": "tertiary", "displayName": "보고서 링크 파란색(보고서 문서 전용)", "canonical": "#2563eb", "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe", "#eff6ff"] },
+      "status-ok": { "role": "tertiary", "displayName": "정상(보고서 배지)", "canonical": "#15803d", "tonalRamp": ["#14532d", "#166534", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#bbf7d0", "#f0fdf4"] },
+      "status-watch": { "role": "tertiary", "displayName": "관찰(보고서 배지)", "canonical": "#475569", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"] },
+      "status-warn": { "role": "tertiary", "displayName": "주의(보고서 배지)", "canonical": "#a16207", "tonalRamp": ["#713f12", "#854d0e", "#a16207", "#ca8a04", "#eab308", "#facc15", "#fde68a", "#fefce8"] },
+      "status-action": { "role": "tertiary", "displayName": "조치 필요(보고서 배지)", "canonical": "#c2410c", "tonalRamp": ["#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#f97316", "#fb923c", "#fed7aa", "#fff7ed"] },
+      "status-crit": { "role": "tertiary", "displayName": "긴급(보고서 배지)", "canonical": "#b91c1c", "tonalRamp": ["#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fecaca", "#fef2f2"] }
     },
     "typographyMeta": {
-      "headline": { "displayName": "Headline", "purpose": "히어로 H1 전용, 화면당 1회." },
-      "title": { "displayName": "Title", "purpose": "섹션 H2, 중앙 정렬." },
-      "body": { "displayName": "Body", "purpose": "본문 기본 텍스트." },
-      "label": { "displayName": "Label", "purpose": "카드 설명, 폼 라벨, 메타 정보. 가장 많이 쓰는 스타일." }
+      "display": { "displayName": "Display", "purpose": "랜딩 H1 한 곳(768px 미만)." },
+      "display-wide": { "displayName": "Display(넓은 화면)", "purpose": "랜딩 H1 한 곳(768px 이상)." },
+      "page-title": { "displayName": "Page Title", "purpose": "서브페이지 H1." },
+      "headline": { "displayName": "Headline", "purpose": "구역 H2. 왼쪽 정렬." },
+      "title": { "displayName": "Title", "purpose": "칸 안의 제목(768px 미만)." },
+      "title-wide": { "displayName": "Title(넓은 화면)", "purpose": "칸 안의 제목(768px 이상), 점검 구역 제목, 약관 소제목." },
+      "subhead": { "displayName": "Subhead", "purpose": "목록 위 소제목, 입력칸 라벨과 legend, FAQ 질문, 지역 표기." },
+      "body": { "displayName": "Body", "purpose": "본문, FAQ 답변, 약관 본문." },
+      "label": { "displayName": "Label", "purpose": "칸 안의 설명, 안내 문구, 도움말. 옅은 잉크색." },
+      "legal": { "displayName": "Legal", "purpose": "푸터의 사업자 표기." },
+      "button": { "displayName": "Button", "purpose": "본문 버튼." }
     },
-    "shadows": [
-      { "name": "card-sm", "value": "0 1px 2px 0 rgba(0,0,0,0.05)", "purpose": "흰 카드가 회색 섹션 배경과 구분되어야 할 때만 쓰는 유일한 그림자 단계." }
-    ],
+    "shadows": [],
     "motion": [
-      { "name": "color-transition", "value": "background-color .15s ease, color .15s ease", "purpose": "버튼·링크 hover의 유일한 전환 효과. 이동·확대 애니메이션은 쓰지 않는다." }
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "체계 전체의 유일한 감속 곡선(--ease-out)." },
+      { "name": "color-transition", "value": "background-color 0.18s, color 0.18s, transform 0.18s", "purpose": "버튼과 헤더 버튼의 hover, 눌렀을 때 1px 내려감." },
+      { "name": "check-draw", "value": "stroke-dashoffset 0.5s, 행마다 140ms 간격", "purpose": "data-draw가 붙은 체크 칸 목록이 화면에 들어올 때 체크가 차례로 그려진다." },
+      { "name": "stamp", "value": "0.55s, 지연 0.25s, scale(1.5) rotate(-4deg) blur(3px)에서 scale(1) rotate(-11deg)로", "purpose": "랜딩 첫 화면에서 도장이 한 번 찍힌다." },
+      { "name": "fold-rotate", "value": "transform 0.25s, rotate(45deg)", "purpose": "FAQ와 접힌 항목의 더하기 표시가 열릴 때 돈다." },
+      { "name": "bar-tuck", "value": "transform 0.3s, translateY(105%)", "purpose": "본문 CTA 묶음이 보이는 동안 모바일 하단 바가 내려가 숨는다." },
+      { "name": "progress-fill", "value": "width 0.3s", "purpose": "자가진단 진행 막대." }
     ],
     "breakpoints": [
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" }
+      { "name": "tablet", "value": "768px" },
+      { "name": "desktop", "value": "1024px" },
+      { "name": "sheet-lift", "value": "1160px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "주 버튼",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "주요 CTA. 화면당 1회 배치, 44~48px 높이.",
-      "html": "<a href=\"#\" class=\"ds-btn-primary\">15분 상담 신청</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 32px; background: #2563eb; color: #ffffff; border-radius: 12px; font-size: 1rem; font-weight: 700; text-decoration: none; transition: background-color .15s ease; } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+      "description": "전환 CTA. 잉크로 채운 각진 블록이며 이름은 \"15분 상담 신청\"이다.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">15분 상담 신청</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 56px; padding: 0 28px; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); font-weight: 900; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; border: 3px solid var(--ink, #14213D); border-radius: 0; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 3px; } .ds-btn-primary { background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); } .ds-btn-primary:hover { background-color: var(--ink-deep, #0B1529); border-color: var(--ink-deep, #0B1529); }"
     },
     {
-      "name": "Secondary Button (Outline)",
+      "name": "보조 버튼",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "전화 상담 등 2순위 행동. 배경을 채우지 않는다.",
-      "html": "<a href=\"tel:010-3861-8079\" class=\"ds-btn-secondary\">전화 상담</a>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; background: transparent; color: #1d4ed8; border: 1px solid #2563eb; border-radius: 12px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color .15s ease; } .ds-btn-secondary:hover { background: #eff6ff; }"
+      "refersTo": "button-ghost",
+      "description": "\"전화 상담\"과 다른 페이지로 보내는 버튼. 테두리만 있고 hover에서 잉크로 채운다.",
+      "html": "<a href=\"tel:010-3861-8079\" class=\"ds-btn ds-btn-ghost\"><svg aria-hidden=\"true\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z\"/></svg>전화 상담</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 56px; padding: 0 28px; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); font-weight: 900; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; border: 3px solid var(--ink, #14213D); border-radius: 0; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 3px; } .ds-btn-ghost { background-color: transparent; color: var(--ink, #14213D); } .ds-btn-ghost:hover { background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); } .ds-btn svg { flex: none; font-size: 0.95em; }"
     },
     {
-      "name": "Info Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "관리 범위·지원 방식 등 2열 그리드에 쓰는 기본 카드. 그림자 한 단계만 쓴다.",
-      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">서버</h3><p class=\"ds-card-desc\">Windows · Linux · 가상화</p></div>",
-      "css": ".ds-card { background: #ffffff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); } .ds-card-title { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: #111827; } .ds-card-desc { margin: 0; font-size: 0.875rem; color: #6b7280; }"
+      "name": "헤더",
+      "kind": "nav",
+      "refersTo": "header-cta",
+      "description": "sticky 머리띠. 로고, 앵커 네 개, 전화 버튼, 채운 버튼. 아래쪽에 굵은 괘선.",
+      "html": "<header class=\"ds-header\"><a href=\"#\" class=\"ds-logo\">SYSCARE</a><nav class=\"ds-nav\" aria-label=\"주요 메뉴\"><a href=\"#\">관리 범위</a><a href=\"#\">신뢰 근거</a><a href=\"#\">지원·비용</a><a href=\"#\">FAQ</a></nav><div class=\"ds-header-actions\"><a href=\"tel:010-3861-8079\" class=\"ds-header-phone\" aria-label=\"전화 상담 010-3861-8079\"><svg aria-hidden=\"true\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z\"/></svg></a><a href=\"#\" class=\"ds-header-cta\">15분 상담 신청</a></div></header>",
+      "css": ".ds-header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 68px; padding: 0 44px; background-color: var(--paper, #FBFAF6); color: var(--ink, #14213D); border-bottom: 4px solid var(--ink, #14213D); font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); } .ds-logo { font-weight: 900; font-size: 1.375rem; letter-spacing: 0.02em; color: inherit; text-decoration: none; } .ds-nav { display: flex; gap: 4px; font-weight: 700; font-size: 1.0625rem; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; text-decoration: none; } .ds-nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; } .ds-header-actions { display: flex; align-items: center; gap: 8px; } .ds-header-phone { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink, #14213D); color: var(--ink, #14213D); font-size: 1.0625rem; transition: background-color 0.18s, color 0.18s; } .ds-header-phone:hover { background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); } .ds-header-cta { height: 44px; padding: 0 20px; display: flex; align-items: center; white-space: nowrap; background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); text-decoration: none; font-weight: 800; font-size: 1.0625rem; transition: background-color 0.18s; } .ds-header-cta:hover { background-color: var(--ink-deep, #0B1529); } .ds-header a:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 3px; }"
     },
     {
-      "name": "Text Input",
+      "name": "머리칸과 도장",
+      "kind": "custom",
+      "refersTo": "cell-label",
+      "description": "랜딩 첫 화면의 세 칸짜리 머리칸과 오른쪽 위에 걸쳐 찍힌 붉은 원형 도장. 도장은 이 한 곳에만 쓴다.",
+      "html": "<div class=\"ds-headwrap\"><p class=\"ds-seal\">월간<br>점검보고</p><dl class=\"ds-headbox\"><div><dt>관리 대상</dt><dd>PC·서버·네트워크·백업</dd></div><div><dt>담당</dt><dd>책임 엔지니어 직접 대응</dd></div><div><dt>경력</dt><dd>25년 실무경력</dd></div></dl></div>",
+      "css": ".ds-headwrap { position: relative; padding-top: 96px; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); color: var(--ink, #14213D); } .ds-headbox { margin: 0; display: grid; grid-template-columns: 1.25fr 1.15fr 0.8fr; border: 4px solid var(--ink, #14213D); } .ds-headbox > div { border-right: 4px solid var(--ink, #14213D); } .ds-headbox > div:last-child { border-right: 0; } .ds-headbox dt { padding: 12px 18px 0; font-weight: 700; font-size: 0.9375rem; } .ds-headbox dd { margin: 0; padding: 2px 18px 14px; font-weight: 900; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.35; } .ds-seal { margin: 0; position: absolute; right: 26px; top: 0; font-weight: 900; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em; width: 5.5em; height: 5.5em; border: 0.21em solid var(--seal, #C8102E); border-radius: 50%; color: var(--seal, #C8102E); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-11deg); mix-blend-mode: multiply; } .ds-seal::after { content: \"\"; position: absolute; inset: 0.2em; border: 0.1em solid var(--seal, #C8102E); border-radius: 50%; }"
+    },
+    {
+      "name": "체크 칸 목록",
+      "kind": "custom",
+      "refersTo": "checks",
+      "description": "빈 칸은 관리되지 않는 항목, 녹색 체크가 든 칸은 관리 범위에 드는 항목. 행마다 가는 괘선.",
+      "html": "<ul class=\"ds-checks\"><li><svg class=\"ds-box\" viewBox=\"0 0 34 34\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"31\" height=\"31\"/></svg><div><strong>백업 불확실</strong><span>성공 여부 · 복구 가능성 · 보존 기준</span></div></li><li><svg class=\"ds-box\" viewBox=\"0 0 34 34\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"31\" height=\"31\"/><path d=\"M7 17.5l7.5 7.5L29 6.5\"/></svg><div><strong>백업</strong><span>NAS · VM · 복구검증</span></div></li></ul>",
+      "css": ".ds-checks { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink, #14213D); font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); color: var(--ink, #14213D); } .ds-checks li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--ink, #14213D); } .ds-checks strong { display: block; font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.3; } .ds-checks span { display: block; font-size: 0.9375rem; color: var(--ink-soft, #46506A); font-weight: 500; } .ds-box { width: 34px; height: 34px; display: block; overflow: visible; } .ds-box rect { fill: none; stroke: var(--ink, #14213D); stroke-width: 3; } .ds-box path { fill: none; stroke: var(--ok, #1F6F4A); stroke-width: 5; stroke-linecap: square; stroke-linejoin: miter; }"
+    },
+    {
+      "name": "절차 칸",
+      "kind": "custom",
+      "refersTo": "steps",
+      "description": "결재란처럼 이어 붙은 칸. 번호가 음영 칸에 들어간다. 이어 붙은 칸 묶음(지원 방식, 서비스 유형)의 본보기다.",
+      "html": "<ol class=\"ds-steps\"><li><div><h3>환경 확인</h3><p>회사 규모 · 장비 · 현재 문제</p></div></li><li><div><h3>지원 범위</h3><p>원격 가능 여부 · 방문 필요성</p></div></li><li><div><h3>견적 안내</h3><p>업무 범위 · 일정 · 비용</p></div></li></ol>",
+      "css": ".ds-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 4px solid var(--ink, #14213D); counter-reset: ds-step; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); color: var(--ink, #14213D); } .ds-steps li { counter-increment: ds-step; border-right: 1.5px solid var(--ink, #14213D); } .ds-steps li:last-child { border-right: 0; } .ds-steps li::before { content: counter(ds-step); display: flex; align-items: center; padding: 8px 20px; font-weight: 900; font-size: 1.375rem; background-color: var(--paper-shade, #F1EFE7); border-bottom: 1.5px solid var(--ink, #14213D); } .ds-steps div { padding: 18px 20px 24px; } .ds-steps h3 { margin: 0; font-weight: 900; font-size: 1.375rem; letter-spacing: -0.02em; } .ds-steps p { margin: 0; font-size: 0.9375rem; color: var(--ink-soft, #46506A); font-weight: 500; }"
+    },
+    {
+      "name": "입력칸",
       "kind": "input",
       "refersTo": "input",
-      "description": "폼 입력 필드. 48px 높이, id/for 라벨 짝, 파란 포커스 링 하나만 쓴다.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-name\" class=\"ds-label\">담당자명 *</label><input id=\"ds-name\" type=\"text\" class=\"ds-input\" /></div>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-size: 0.875rem; font-weight: 600; color: #374151; } .ds-input { height: 48px; padding: 0 16px; font-size: 1rem; background: #ffffff; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; } .ds-input:focus { outline: none; box-shadow: 0 0 0 2px #3b82f6; border-color: transparent; }"
+      "description": "흰 바탕, 2px 잉크 테두리, 직각. 필수 표시와 오류만 붉은색을 쓴다.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-company\">회사명 <span class=\"ds-req\">*</span></label><input id=\"ds-company\" class=\"ds-input\" type=\"text\" placeholder=\"회사명\"></div>",
+      "css": ".ds-field { display: grid; gap: 7px; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); color: var(--ink, #14213D); } .ds-field > label { font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.01em; } .ds-req { color: var(--seal, #C8102E); font-weight: 900; } .ds-input { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--ink, #14213D); background-color: #fff; border: 2px solid var(--ink, #14213D); border-radius: 0; appearance: none; } .ds-input::placeholder { color: #68718A; font-weight: 500; } .ds-input:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 2px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--seal, #C8102E); border-width: 3px; }"
     },
     {
-      "name": "Header Nav",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "sticky 헤더. 로고 + 4개 앵커 내비게이션 + 전화 아이콘 + Primary CTA.",
-      "html": "<header class=\"ds-header\"><a href=\"index.html\" class=\"ds-logo\">SYSCARE</a><nav class=\"ds-nav\"><a href=\"#\">관리 범위</a><a href=\"#\">신뢰 근거</a><a href=\"#\">지원·비용</a><a href=\"#\">FAQ</a></nav><div class=\"ds-header-actions\"><a href=\"tel:010-3861-8079\" class=\"ds-icon-btn\" aria-label=\"전화 상담\">☎</a><a href=\"#\" class=\"ds-btn-primary\">15분 상담 신청</a></div></header>",
-      "css": ".ds-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 56px; padding: 0 16px; background: rgba(255,255,255,0.95); border-bottom: 1px solid #f3f4f6; } .ds-logo { font-size: 1.25rem; font-weight: 700; color: #2563eb; text-decoration: none; } .ds-nav { display: flex; gap: 24px; font-size: 0.875rem; } .ds-nav a { color: #374151; text-decoration: none; transition: color .15s ease; } .ds-nav a:hover { color: #2563eb; } .ds-header-actions { display: flex; align-items: center; gap: 8px; } .ds-icon-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; color: #2563eb; text-decoration: none; } .ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: #2563eb; color: #ffffff; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }"
+      "name": "선택지 체크 칸",
+      "kind": "input",
+      "refersTo": "option-box",
+      "description": "양식의 체크박스와 라디오를 점검표의 체크 칸으로 그린다. 선택하면 녹색 체크가 들어간다.",
+      "html": "<div class=\"ds-options\"><label class=\"ds-option\"><input type=\"checkbox\" checked><span>백업·복구 불확실</span></label><label class=\"ds-option\"><input type=\"checkbox\"><span>전산담당자 부재·퇴사</span></label></div>",
+      "css": ".ds-options { display: grid; border-top: 1.5px solid var(--ink, #14213D); font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); color: var(--ink, #14213D); } .ds-option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; border-bottom: 1.5px solid var(--ink, #14213D); font-weight: 700; cursor: pointer; } .ds-option:hover { background-color: var(--paper-shade, #F1EFE7); } .ds-option input { appearance: none; -webkit-appearance: none; flex: none; width: 30px; height: 30px; margin: 0; background-color: #fff; border: 3px solid var(--ink, #14213D); border-radius: 0; cursor: pointer; background-repeat: no-repeat; background-position: center; background-size: 26px; } .ds-option input:checked { background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%231F6F4A' stroke-width='6' stroke-linecap='square'%3E%3Cpath d='M7 17.5l7.5 7.5L29 6.5'/%3E%3C/svg%3E\"); } .ds-option input:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 3px; }"
     },
     {
-      "name": "FAQ Accordion Item",
+      "name": "마지막 잉크 칸",
       "kind": "custom",
-      "refersTo": "faq-item",
-      "description": "네이티브 details/summary 아코디언. 화살표는 group-open에서 회전.",
-      "html": "<details class=\"ds-faq-item\"><summary class=\"ds-faq-summary\">단발 장애도 지원하나요?<span class=\"ds-faq-chevron\">⌄</span></summary><p class=\"ds-faq-body\">가능합니다. 장애 내용과 환경을 확인한 뒤 지원 범위와 비용을 먼저 안내합니다.</p></details>",
-      "css": ".ds-faq-item { border: 1px solid #e5e7eb; border-radius: 12px; } .ds-faq-item summary::-webkit-details-marker { display: none; } .ds-faq-summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 600; color: #111827; } .ds-faq-chevron { color: #9ca3af; font-size: 0.875rem; transition: transform .2s ease; } .ds-faq-item[open] .ds-faq-chevron { transform: rotate(180deg); } .ds-faq-body { margin: 0; padding: 0 16px 16px; font-size: 0.875rem; color: #4b5563; line-height: 1.6; }"
+      "refersTo": "signoff",
+      "description": "페이지 끝의 서명란 자리. 잉크로 채운 칸 안에서 버튼의 색이 뒤집힌다.",
+      "html": "<div class=\"ds-signoff\"><h2>현재 환경을 설명해 주세요</h2><p>회사 규모 · 장비 수 · 불편한 문제</p><div class=\"ds-signoff-actions\"><a href=\"#\" class=\"ds-signoff-btn ds-signoff-primary\">15분 상담 신청</a><a href=\"tel:010-3861-8079\" class=\"ds-signoff-btn ds-signoff-ghost\">전화 상담</a></div></div>",
+      "css": ".ds-signoff { background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); padding: 60px 56px 52px; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); } .ds-signoff h2 { margin: 0; font-weight: 900; font-size: clamp(2rem, 9.4vw, 3.25rem); line-height: 1.1; letter-spacing: -0.04em; } .ds-signoff p { margin: 10px 0 0; font-weight: 600; color: #C9CFDC; } .ds-signoff-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; } .ds-signoff-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 66px; padding: 0 46px; font-weight: 900; font-size: 1.375rem; letter-spacing: -0.01em; text-decoration: none; border: 4px solid var(--paper, #FBFAF6); transition: background-color 0.18s, color 0.18s, transform 0.18s; } .ds-signoff-btn:active { transform: translateY(1px); } .ds-signoff-btn:focus-visible { outline: 3px solid var(--paper, #FBFAF6); outline-offset: 3px; } .ds-signoff-primary { background-color: var(--paper, #FBFAF6); color: var(--ink, #14213D); } .ds-signoff-primary:hover { background-color: #fff; } .ds-signoff-ghost { color: var(--paper, #FBFAF6); } .ds-signoff-ghost:hover { background-color: var(--paper, #FBFAF6); color: var(--ink, #14213D); }"
     },
     {
-      "name": "Mobile CTA Bar",
+      "name": "모바일 하단 바",
       "kind": "custom",
-      "refersTo": "mobile-cta-bar",
-      "description": "모바일 전용 하단 고정 2버튼 바. 이 시스템의 시그니처 컴포넌트.",
-      "html": "<nav class=\"ds-mobile-cta-bar\"><a href=\"tel:010-3861-8079\" class=\"ds-btn-secondary\">☎ 전화 상담</a><a href=\"#\" class=\"ds-btn-primary\">15분 상담 신청</a></nav>",
-      "css": ".ds-mobile-cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; gap: 8px; padding: 8px 12px; background: rgba(255,255,255,0.96); border-top: 1px solid rgba(0,0,0,0.08); } .ds-mobile-cta-bar .ds-btn-secondary, .ds-mobile-cta-bar .ds-btn-primary { flex: 1; height: 48px; border-radius: 12px; }"
+      "refersTo": "mobile-bar-button",
+      "description": "768px 미만에서 화면 아래에 고정되는 두 버튼 바. 본문 CTA 묶음이 보이는 동안에는 내려가 숨는다.",
+      "html": "<nav class=\"ds-mobile-bar\" aria-label=\"빠른 상담\"><a href=\"tel:010-3861-8079\">전화 상담</a><a href=\"#\">15분 상담 신청</a></nav>",
+      "css": ".ds-mobile-bar { display: flex; gap: 8px; padding: 8px 12px; background-color: var(--paper, #FBFAF6); border-top: 3px solid var(--ink, #14213D); font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-mobile-bar a { flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: min(1rem, 17px); text-decoration: none; color: var(--ink, #14213D); border: 2px solid var(--ink, #14213D); } .ds-mobile-bar a:last-child { background-color: var(--ink, #14213D); color: var(--paper, #FBFAF6); } .ds-mobile-bar a:focus-visible { outline: 3px solid var(--ink, #14213D); outline-offset: 3px; }"
     },
     {
-      "name": "Status Badge",
-      "kind": "custom",
+      "name": "등급 표시",
+      "kind": "chip",
+      "refersTo": "grade",
+      "description": "자가진단 결과의 위험도. 3px 테두리의 각진 칸이며 색과 낱말을 함께 쓴다.",
+      "html": "<span class=\"ds-grade ds-grade-low\">양호</span> <span class=\"ds-grade ds-grade-medium\">주의</span> <span class=\"ds-grade ds-grade-high\">위험</span>",
+      "css": ".ds-grade { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 3px solid currentColor; font-family: var(--font, 'Pretendard Variable', Pretendard, sans-serif); font-weight: 900; font-size: 1.25rem; line-height: 1.3; } .ds-grade-low { color: var(--ok, #1F6F4A); } .ds-grade-medium { color: var(--ink, #14213D); } .ds-grade-high { color: var(--seal, #C8102E); }"
+    },
+    {
+      "name": "상태 배지(보고서 문서 전용)",
+      "kind": "chip",
       "refersTo": "status-badge",
-      "description": "Read 모드(월간 보고서) 전용. 색 + 글리프 + 텍스트를 항상 함께 쓴다.",
-      "html": "<span class=\"ds-badge ds-badge-warn\">! 주의</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; } .ds-badge-warn { color: #a16207; background: #fefce8; border-color: #fde68a; } .ds-badge-ok { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; } .ds-badge-crit { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }"
+      "description": "security-report-sample.html에서만 쓰는 다섯 단계 배지. 점검표 체계의 부품이 아니다.",
+      "html": "<span class=\"ds-badge ds-badge-ok\">정상</span> <span class=\"ds-badge ds-badge-watch\">관찰</span> <span class=\"ds-badge ds-badge-warn\">주의</span> <span class=\"ds-badge ds-badge-action\">조치 필요</span> <span class=\"ds-badge ds-badge-crit\">긴급</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; } .ds-badge-ok { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; } .ds-badge-watch { color: #475569; background: #f8fafc; border-color: #cbd5e1; } .ds-badge-warn { color: #a16207; background: #fefce8; border-color: #fde68a; } .ds-badge-action { color: #c2410c; background: #fff7ed; border-color: #fed7aa; } .ds-badge-crit { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }"
     }
   ],
   "narrative": {
-    "northStar": "증빙 서류함(The Verifiable Ledger)",
-    "overview": "SYSCARE는 세종·대전·충청권 중소기업을 상대로 전산 유지보수를 판매하는 서비스다. 2026년 7월 신뢰성 개편 이후, 이 사이트의 시각 언어는 설득의 화려함이 아니라 확인 가능성을 앞세운다. 가짜 실시간 카운터, 남은 슬롯 게이지, 검증 불가능한 만족도 수치, 가상 후기를 걷어낸 자리에 남은 것은 짧은 명사형 카드, 44px 터치 타겟, 옅은 그림자 한 겹뿐인 표면이다. 이 시스템은 하나의 표면 안에서도 세 가지 모드로 갈라진다. index.html과 regular-checkup.html은 설득 모드로 신뢰 근거와 CTA를 배치하고, diagnosis.html과 system-check.html은 운영 모드로 입력과 진행에 집중하며, privacy.html과 security-report-sample.html은 읽기 모드로 밀도 높은 문서를 그대로 화면에 올린다.",
+    "northStar": "월간 점검표(The Monthly Inspection Sheet)",
+    "overview": "SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표의 형식을 그대로 화면에 올린다. 방문자는 서비스 설명을 읽기 전에 문서의 생김새를 먼저 본다. 백상지 바탕에 청흑색 잉크로 그은 굵은 괘선, 칸, 체크 칸, 결재란, 도장이 화면의 재료다. 가운데 정렬 제목 아래 같은 크기의 카드를 늘어놓는 업종 기본 배치는 쓰지 않는다.\n\n이 체계는 2026년 11월에 랜딩(index.html)에서 시작해 공개 페이지 전체로 넓혔다. index.html, diagnosis.html, diagnosis_success.html, regular-checkup.html, system-check.html, privacy.html, admin-bookings.html이 같은 토큰과 같은 양식 부품을 쓴다. 공용 스타일은 css/checksheet.css(토큰, 헤더, 버튼, 구역, 체크 칸, 표, 절차, FAQ, 마지막 칸, 푸터, 하단 바, 모션)와 css/sheet-pages.css(서브페이지 양식 부품)에 있고, 페이지마다 필요한 보강 규칙만 css/page-*.css에 둔다. Tailwind 유틸리티 클래스는 이 페이지들에서 쓰지 않는다.\n\n월간 보고서 샘플(security-report-sample.html)은 이 체계에 속하지 않는다. 인쇄 문서로서 자체 style 블록과 자체 CSS 변수를 유지하며, 아래 \"보고서 문서\" 절에서 따로 다룬다. 2026년 7월 신뢰성 개편 때의 파란색 Tailwind 체계는 \"이전 파란색 체계\" 절에 기록으로만 남긴다.\n\n라이트 모드만 지원한다. :root { color-scheme: light; }로 고정했고, 종이와 잉크라는 재료 자체가 밝은 바탕을 전제로 한다.",
     "keyCharacteristics": [
-      "신뢰는 장식이 아니라 절제로 표현한다: 그림자는 shadow-sm 한 단계, 색은 파란색 하나에 회색조",
-      "44px 이상의 터치 타겟과 keep-all 줄바꿈으로 모바일 우선을 지킨다",
-      "같은 파란색(#2563eb)이 버튼 문법(Tailwind)과 문서 문법(CSS 변수) 모두의 앵커다",
-      "Read 모드(보고서, 약관)만 예외적으로 밀도 높은 문서 레이아웃과 상태 배지 색을 쓴다",
-      "라이트 모드 고정은 결함이 아니라 문서 가독성을 위한 결정이다"
+      "화면은 책상(desk) 위에 놓인 종이(sheet) 한 장이다. 768px 이상에서는 종이가 최대 1120px 폭으로 가운데 놓이고, 그 미만에서는 종이가 화면을 가득 채운다",
+      "내용은 카드가 아니라 괘선으로 나눈 양식 부품에 담는다: 머리칸, 체크 칸, 구분과 내용의 표, 이어 붙은 칸, 결재란 같은 절차 칸, 서명란 자리의 잉크 칸",
+      "색은 잉크 한 가지가 거의 전부를 맡는다. 녹색은 확인, 붉은색은 도장과 경고에만 쓴다",
+      "모서리는 각지고 그림자와 그라디언트가 없다. 위계는 괘선의 굵기(굵은 선과 가는 선)와 글자 굵기로 만든다",
+      "제목은 Pretendard의 가장 굵은 굵기(900)로 왼쪽 정렬한다",
+      "모든 조작 요소는 44px 이상의 터치 영역을 갖는다"
     ],
     "rules": [
-      { "name": "The One Blue Rule", "body": "강조색은 brand-blue 하나다. 새 화면에 두 번째 강조색을 추가하지 않는다. 색으로 위계를 더 만들고 싶으면 회색 명도를 옮긴다.", "section": "colors" },
-      { "name": "The Color-Plus-Glyph Rule", "body": "상태를 색으로만 구분하지 않는다. 보고서 배지는 색, 아이콘 글리프, 텍스트 라벨을 항상 함께 쓴다.", "section": "colors" },
-      { "name": "The Keep-All Rule", "body": "body, h1~h6에 word-break: keep-all이 전역으로 걸려 있다. 한글 문장이 어절 중간에서 끊기지 않는다.", "section": "typography" },
-      { "name": "The Noun-Phrase Rule", "body": "카드 설명은 서술형 문장이 아니라 짧은 명사구로 쓴다.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "표면은 그림자 없이 시작한다. shadow-sm은 화이트 카드가 회색 배경과 구분돼야 할 때만 쓴다.", "section": "elevation" }
+      { "name": "The Seal Red Rule", "body": "붉은색(seal)은 네 자리에만 쓴다: 도장, 필수 표시, 오류 문구와 오류 난 입력칸 테두리, \"위험\" 등급. 강조하고 싶다는 이유로 제목, 버튼, 링크, 가격에 붉은색을 쓰지 않는다.", "section": "colors" },
+      { "name": "The Check Green Rule", "body": "녹색(ok)은 확인됐다는 뜻으로만 쓴다: 체크 표시, 진행 막대의 채움과 완료 수, \"양호\" 등급. 버튼 바탕이나 장식 면으로 쓰지 않는다.", "section": "colors" },
+      { "name": "The One Ink Rule", "body": "그 밖의 모든 글자, 선, 채운 면은 잉크 계열이다. 위계가 더 필요하면 색을 늘리지 않고 괘선 굵기, 글자 굵기, paper-shade 음영으로 만든다.", "section": "colors" },
+      { "name": "The Navy False-Positive Note", "body": "마지막 잉크 칸과 푸터에서 자동 검출기가 내는 저대비 지적은 빌드 중 확인한 오탐이다. 실제 조합은 잉크 바탕 위의 paper(15.3:1), on-ink-soft(10.2:1)와 짙은 잉크 바탕 위의 on-ink-deep-soft(10.0:1)다. 이 지적을 근거로 색을 바꾸지 않는다.", "section": "colors" },
+      { "name": "The Keep-All Rule", "body": "body에 word-break: keep-all; overflow-wrap: break-word;가 걸려 있어 한글 문장이 어절 중간에서 끊기지 않는다. 제목에는 text-wrap: balance를 더한다. 새 부품에서 이 규칙을 덮어쓰지 않는다.", "section": "typography" },
+      { "name": "The No-Kicker Rule", "body": "제목 위에 작은 문구를 얹지 않는다. 랜딩의 지역 표기도 H1 아래에 둔다. 칸 안에서 항목 이름을 적는 라벨(머리칸의 \"관리 대상\", \"담당\", \"경력\")은 양식 고유의 부품이므로 이 금지에 해당하지 않는다.", "section": "typography" },
+      { "name": "The Noun-Phrase Rule", "body": "칸 안의 설명은 \"관리합니다/제공합니다\" 같은 서술형이 아니라 가운뎃점으로 이은 짧은 명사구로 쓴다(\"PC · 계정 · 프린터\"). 이전 체계에서 이어받은 문구 규칙이다.", "section": "typography" },
+      { "name": "The Capped-Size Rule", "body": "글자 확대 125~200% 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만의 로고, 헤더 버튼, 하단 바 글자에 font-size: min(...) 상한을 건다(로고 min(1.25rem, 22px), 헤더 버튼 min(0.9375rem, 16px), 하단 바 min(1rem, 17px)).", "section": "typography" },
+      { "name": "The Ruled-Not-Raised Rule", "body": "면을 띄우지 않고 선으로 나눈다. 구분이 필요하면 괘선을 긋거나 paper-shade를 깐다. 그림자, 그라디언트, 흐림 배경을 더하지 않는다.", "section": "elevation" },
+      { "name": "The Color-Plus-Mark Rule", "body": "상태를 색만으로 구분하지 않는다. 배지는 색, 표시, 낱말을 항상 함께 쓴다.", "section": "colors" }
     ],
     "dos": [
-      "Do 강조색은 brand-blue(#2563eb) 하나로 유지한다.",
-      "Do 모든 인터랙티브 요소를 44px 이상의 터치 타겟으로 만든다.",
-      "Do 카드 설명은 짧은 명사구로 쓰고, 카드마다 개별 CTA를 넣지 않는다.",
+      "Do 새 내용을 괘선으로 나눈 양식 부품(표, 이어 붙은 칸, 체크 칸, 절차 칸)에 담는다.",
+      "Do 굵은 괘선은 바깥 테두리와 구역 경계에, 가는 괘선은 안쪽 구분에 쓴다.",
+      "Do 제목은 굵기 900으로 왼쪽 정렬한다.",
       "Do 헤더는 position: sticky를 유지한다.",
-      "Do Read 모드 새 화면에서는 CSS 커스텀 프로퍼티를 그대로 재사용한다.",
-      "Do 상태 표시는 색 + 아이콘 글리프 + 텍스트 세 가지를 항상 함께 쓴다."
+      "Do 전환 CTA는 \"15분 상담 신청\"과 \"전화 상담\" 두 이름만 쓴다.",
+      "Do 모든 조작 요소를 44px 이상의 터치 영역으로 만든다.",
+      "Do 상태는 색과 낱말(또는 아이콘)을 함께 써서 알린다.",
+      "Do 새 페이지는 css/checksheet.css, css/sheet-pages.css를 차례로 불러오고 페이지 전용 규칙만 css/page-*.css에 둔다. 헤더와 푸터는 index.html에서 옮긴다.",
+      "Do 모션을 넣을 때 prefers-reduced-motion과 스크립트 없는 환경에서 완성된 상태가 보이게 한다."
     ],
     "donts": [
-      "Don't 실시간 카운터, 남은 슬롯 게이지, 이탈 의도 팝업 등 긴급성을 조작하는 컴포넌트를 만들지 않는다.",
-      "Don't 검증 불가능한 수치·후기·인증 배지를 새 화면에 넣지 않는다.",
-      "Don't shadow-lg, shadow-md 같은 강한 그림자나 큰 상승·확대 애니메이션을 재사용하지 않는다.",
-      "Don't 다크 모드를 추가하지 않는다.",
+      "Don't 그림자, 그라디언트, 흐림 배경을 쓰지 않는다.",
+      "Don't 모서리를 둥글리지 않는다. 예외는 원형 도장과 라디오 버튼뿐이다.",
+      "Don't 떠 있는 카드나 같은 크기 카드의 격자를 만들지 않는다. 칸은 괘선으로 이어 붙인다.",
+      "Don't 제목 위에 작은 문구를 얹지 않는다.",
+      "Don't 붉은색을 도장, 필수 표시, 오류, \"위험\" 등급 밖에서 쓰지 않는다.",
+      "Don't 녹색을 체크, 진행 표시, \"양호\" 등급 밖에서 쓰지 않는다.",
+      "Don't 도장을 두 번째 자리에 찍지 않는다.",
       "Don't 헤더를 position: fixed로 바꾸지 않는다.",
-      "Don't 강조색을 두 개 이상 쓰지 않는다."
+      "Don't 다크 모드를 추가하지 않는다.",
+      "Don't 이 페이지들에 Tailwind 유틸리티 클래스나 css/style.css의 옛 부품을 다시 들이지 않는다.",
+      "Don't 실시간 카운터, 남은 슬롯 게이지, 이탈 방지 팝업처럼 긴급성을 조작하는 부품을 만들지 않는다.",
+      "Don't 검증할 수 없는 수치, 후기, 인증 배지를 넣지 않는다."
     ]
   }
 }

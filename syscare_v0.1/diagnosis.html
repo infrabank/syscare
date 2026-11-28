@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%2314213D%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>15분 상담 신청 - SYSCARE</title>
     <meta name="description" content="회사 규모, 장비 수와 현재 불편한 점을 확인한 뒤 SYSCARE가 지원할 수 있는 범위를 안내합니다. 상담만으로 계약이 진행되거나 비용이 발생하지 않습니다.">
@@ -12,125 +12,117 @@
     <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-    <!-- CSS: Tailwind static build -->
-    <link rel="stylesheet" href="css/tailwind.css">
-
     <!-- SEO: Canonical URL -->
     <link rel="canonical" href="https://syscare.co.kr/diagnosis.html">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- CSS: 월간 점검표 (Tailwind 미사용) -->
+    <link rel="stylesheet" href="css/checksheet.css">
+    <link rel="stylesheet" href="css/sheet-pages.css">
+    <link rel="stylesheet" href="css/page-diagnosis.css">
 </head>
-<body class="font-sans bg-gray-50 text-gray-900">
+<body>
+<div class="sheet">
     <!-- Header -->
-    <header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-        <div class="max-w-6xl mx-auto px-4 h-14 md:h-16 flex items-center justify-between gap-2">
-            <a href="index.html" class="header-logo text-xl md:text-2xl font-bold text-blue-600 shrink-0">SYSCARE</a>
-            <div class="flex items-center gap-2">
-                <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079"
-                   class="header-phone flex items-center justify-center w-11 h-11 rounded-lg border border-gray-200 text-blue-600 hover:bg-blue-50 transition-colors">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em]"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                </a>
-                <a href="index.html" class="header-cta flex items-center h-11 px-4 border border-gray-200 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors">
-                    홈으로
-                </a>
+    <header class="site-header">
+        <div class="bar">
+            <a href="index.html" class="header-logo">SYSCARE</a>
+            <nav class="site-nav" aria-label="주요 메뉴">
+                <a href="index.html#scope">관리 범위</a>
+                <a href="index.html#trust">신뢰 근거</a>
+                <a href="index.html#support">지원·비용</a>
+                <a href="index.html#faq">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079" class="header-phone"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></a>
+                <a href="index.html" class="header-cta">홈으로</a>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="pb-16">
-        <div class="max-w-2xl mx-auto px-4">
-            <!-- Header -->
-            <div class="text-center pt-8 md:pt-12 mb-8">
-                <h1 class="text-3xl md:text-4xl font-bold mb-3">15분 상담 신청</h1>
-                <p class="text-gray-600">환경 확인 · 지원 범위 · 견적 기준</p>
-                <p class="mt-4 inline-block bg-blue-50 border border-blue-100 text-blue-800 text-sm rounded-lg px-4 py-2.5">
-                    상담 비용 없음 · 계약 강요 없음
-                </p>
-            </div>
+    <main>
+        <section class="pagehead wrap">
+            <h1>15분 상담 신청</h1>
+            <p class="lead">환경 확인 · 지원 범위 · 견적 기준</p>
+            <p class="notice">상담 비용 없음 · 계약 강요 없음</p>
+        </section>
 
-            <!-- Application Form -->
-            <div class="bg-white rounded-2xl shadow-sm p-5 md:p-8 mb-10">
-                <form id="diagnosisForm" novalidate>
-                    <p class="text-sm text-gray-500 mb-4">* 표시는 필수 항목입니다.</p>
-                    <div class="space-y-4">
-                        <div>
-                            <label for="f-company" class="block text-sm font-semibold text-gray-700 mb-1.5">회사명 *</label>
-                            <input id="f-company" type="text" name="company_name" required autocomplete="organization"
-                                   class="w-full h-12 px-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-600">
-                        </div>
-                        <div>
-                            <label for="f-name" class="block text-sm font-semibold text-gray-700 mb-1.5">담당자명 *</label>
-                            <input id="f-name" type="text" name="contact_name" required autocomplete="name"
-                                   class="w-full h-12 px-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-600">
-                        </div>
-                        <div>
-                            <label for="f-phone" class="block text-sm font-semibold text-gray-700 mb-1.5">연락처 *</label>
-                            <input id="f-phone" type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"
-                                   class="w-full h-12 px-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-600">
-                        </div>
-                        <div>
-                            <label for="f-region" class="block text-sm font-semibold text-gray-700 mb-1.5">사업장 지역 *</label>
-                            <select id="f-region" name="region" required
-                                    class="w-full h-12 px-4 text-base border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-600">
-                                <option value="">선택하세요</option>
-                                <option value="세종">세종</option>
-                                <option value="대전">대전</option>
-                                <option value="청주">청주</option>
-                                <option value="천안">천안</option>
-                                <option value="충청권 기타">충청권 기타</option>
-                                <option value="그 외 지역">그 외 지역</option>
-                            </select>
-                        </div>
-                        <fieldset aria-describedby="concernError">
-                            <legend class="block text-sm font-semibold text-gray-700 mb-2">가장 불편한 문제 * <span class="font-normal text-gray-400">(복수 선택)</span></legend>
-                            <div class="space-y-1.5" id="concernGroup">
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="장애 반복" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>PC·서버 장애 반복</span>
-                                </label>
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="백업 불안" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>백업·복구 불확실</span>
-                                </label>
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="담당자 부재" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>전산담당자 부재·퇴사</span>
-                                </label>
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="네트워크 문제" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>인터넷·사내망 불안정</span>
-                                </label>
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="업체 불투명" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>기존 업체 보고 불투명</span>
-                                </label>
-                                <label class="flex items-center min-h-[44px] px-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                                    <input type="checkbox" name="concerns" value="기타" class="mr-3 w-4 h-4 text-blue-600 concern-checkbox">
-                                    <span>기타</span>
-                                </label>
-                            </div>
-                            <p id="concernError" class="hidden text-sm text-red-600 mt-1.5" role="alert">하나 이상 선택해주세요.</p>
-                        </fieldset>
+        <!-- Application Form -->
+        <section class="form-section wrap">
+            <div class="narrow">
+                <form id="diagnosisForm" class="form form-sheet" novalidate>
+                    <p class="form-note">* 표시는 필수 항목입니다.</p>
+
+                    <div class="field">
+                        <label for="f-company">회사명 <span class="req">*</span></label>
+                        <input id="f-company" class="input" type="text" name="company_name" required autocomplete="organization">
                     </div>
+                    <div class="field">
+                        <label for="f-name">담당자명 <span class="req">*</span></label>
+                        <input id="f-name" class="input" type="text" name="contact_name" required autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="f-phone">연락처 <span class="req">*</span></label>
+                        <input id="f-phone" class="input" type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+                    </div>
+                    <div class="field">
+                        <label for="f-region">사업장 지역 <span class="req">*</span></label>
+                        <select id="f-region" class="select" name="region" required>
+                            <option value="">선택하세요</option>
+                            <option value="세종">세종</option>
+                            <option value="대전">대전</option>
+                            <option value="청주">청주</option>
+                            <option value="천안">천안</option>
+                            <option value="충청권 기타">충청권 기타</option>
+                            <option value="그 외 지역">그 외 지역</option>
+                        </select>
+                    </div>
+                    <fieldset class="group" aria-describedby="concernError">
+                        <legend>가장 불편한 문제 <span class="req">*</span> <span class="hint">(복수 선택)</span></legend>
+                        <div class="options" id="concernGroup">
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="장애 반복" class="concern-checkbox">
+                                <span>PC·서버 장애 반복</span>
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="백업 불안" class="concern-checkbox">
+                                <span>백업·복구 불확실</span>
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="담당자 부재" class="concern-checkbox">
+                                <span>전산담당자 부재·퇴사</span>
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="네트워크 문제" class="concern-checkbox">
+                                <span>인터넷·사내망 불안정</span>
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="업체 불투명" class="concern-checkbox">
+                                <span>기존 업체 보고 불투명</span>
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="concerns" value="기타" class="concern-checkbox">
+                                <span>기타</span>
+                            </label>
+                        </div>
+                        <p id="concernError" class="error hidden" role="alert">하나 이상 선택해주세요.</p>
+                    </fieldset>
 
                     <!-- 선택 정보 (Accordion) -->
-                    <details class="faq-item mt-6 border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold text-gray-700">
-                            추가 정보 <span class="font-normal text-sm text-gray-400">(선택)</span>
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    <details class="fold">
+                        <summary>
+                            <span>추가 정보 <span class="hint">(선택)</span></span>
+                            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>
                         </summary>
-                        <div class="px-4 pb-4 space-y-4">
-                            <div>
-                                <label for="f-email" class="block text-sm font-semibold text-gray-700 mb-1.5">이메일</label>
-                                <input id="f-email" type="email" name="email" inputmode="email" autocomplete="email"
-                                       class="w-full h-12 px-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-600">
+                        <div class="fold-body">
+                            <div class="field">
+                                <label for="f-email">이메일</label>
+                                <input id="f-email" class="input" type="email" name="email" inputmode="email" autocomplete="email">
                             </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label for="f-emp" class="block text-sm font-semibold text-gray-700 mb-1.5">임직원 수</label>
-                                    <select id="f-emp" name="employees" class="w-full h-12 px-3 text-base border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                            <div class="row-2">
+                                <div class="field">
+                                    <label for="f-emp">임직원 수</label>
+                                    <select id="f-emp" class="select" name="employees">
                                         <option value="">선택</option>
                                         <option value="1-10">1-10명</option>
                                         <option value="11-50">11-50명</option>
@@ -138,9 +130,9 @@
                                         <option value="100+">100명 이상</option>
                                     </select>
                                 </div>
-                                <div>
-                                    <label for="f-pc" class="block text-sm font-semibold text-gray-700 mb-1.5">PC 수</label>
-                                    <select id="f-pc" name="pc_count" class="w-full h-12 px-3 text-base border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                <div class="field">
+                                    <label for="f-pc">PC 수</label>
+                                    <select id="f-pc" class="select" name="pc_count">
                                         <option value="">선택</option>
                                         <option value="10대 이하">10대 이하</option>
                                         <option value="11-30대">11-30대</option>
@@ -149,10 +141,10 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label for="f-server" class="block text-sm font-semibold text-gray-700 mb-1.5">서버·NAS</label>
-                                    <select id="f-server" name="server_nas" class="w-full h-12 px-3 text-base border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                            <div class="row-2">
+                                <div class="field">
+                                    <label for="f-server">서버·NAS</label>
+                                    <select id="f-server" class="select" name="server_nas">
                                         <option value="">선택</option>
                                         <option value="없음">없음</option>
                                         <option value="서버만">서버만</option>
@@ -161,9 +153,9 @@
                                         <option value="모름">모름</option>
                                     </select>
                                 </div>
-                                <div>
-                                    <label for="f-time" class="block text-sm font-semibold text-gray-700 mb-1.5">희망 시간</label>
-                                    <select id="f-time" name="preferred_timing" class="w-full h-12 px-3 text-base border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                <div class="field">
+                                    <label for="f-time">희망 시간</label>
+                                    <select id="f-time" class="select" name="preferred_timing">
                                         <option value="">선택</option>
                                         <option value="오전(09-12시)">평일 오전</option>
                                         <option value="오후(13-18시)">평일 오후</option>
@@ -171,136 +163,109 @@
                                     </select>
                                 </div>
                             </div>
-                            <div>
-                                <label for="f-notes" class="block text-sm font-semibold text-gray-700 mb-1.5">추가 요청사항</label>
-                                <textarea id="f-notes" name="additional_notes" rows="3"
-                                          class="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-600"
+                            <div class="field">
+                                <label for="f-notes">추가 요청사항</label>
+                                <textarea id="f-notes" class="textarea" name="additional_notes" rows="3"
                                           placeholder="확인하고 싶은 부분을 적어주세요."></textarea>
                             </div>
                         </div>
                     </details>
 
                     <!-- 개인정보 동의 -->
-                    <div class="mt-6 bg-gray-50 border border-gray-200 rounded-xl p-4">
-                        <label class="flex items-start font-medium text-gray-900 cursor-pointer">
-                            <input type="checkbox" id="privacyConsent" name="privacy_consent" aria-required="true" aria-describedby="consentError" class="mr-2.5 mt-1 w-4 h-4 text-blue-600">
-                            <span>개인정보 수집·이용 동의 <span class="text-red-500">*</span><span class="sr-only">(필수)</span>
-                                <span class="block text-sm font-normal text-gray-500 mt-0.5">목적: 상담·일정 조율 | 필수 항목: 회사명, 담당자명, 연락처, 사업장 지역 | 보유: 상담 종료 후 3개월</span>
+                    <div class="consent-part">
+                        <label class="consent">
+                            <input type="checkbox" id="privacyConsent" name="privacy_consent" aria-required="true" aria-describedby="consentError">
+                            <span>개인정보 수집·이용 동의 <span class="req">*</span><span class="sr-only">(필수)</span>
+                                <span class="hint">목적: 상담·일정 조율 | 필수 항목: 회사명, 담당자명, 연락처, 사업장 지역 | 보유: 상담 종료 후 3개월</span>
                             </span>
                         </label>
-                        <details class="mt-2 text-sm text-gray-600">
-                            <summary class="cursor-pointer text-blue-600 underline underline-offset-2 list-none">자세히 보기</summary>
-                            <div class="mt-2 space-y-1">
+                        <details class="consent-more">
+                            <summary>자세히 보기</summary>
+                            <div>
                                 <p>• 선택 항목: 이메일, 임직원 수, PC 수, 서버·NAS 보유 여부, 요청 사항</p>
                                 <p>• 계약 체결 시 계약 종료 후 관련 법령에 따른 기간 동안 보관합니다.</p>
                                 <p>• 동의를 거부할 수 있으나, 필수 항목 미동의 시 상담 신청이 제한됩니다.</p>
-                                <p><a href="privacy.html" target="_blank" rel="noopener" class="text-blue-600 underline">개인정보처리방침 전문 보기</a></p>
+                                <p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전문 보기</a></p>
                             </div>
                         </details>
-                        <p id="consentError" class="hidden text-sm text-red-600 mt-1.5" role="alert">동의가 필요합니다.</p>
+                        <p id="consentError" class="error hidden" role="alert">동의가 필요합니다.</p>
                     </div>
 
-                    <div id="submitError" class="hidden mt-6 bg-red-50 text-red-800 text-sm rounded-lg p-4" role="alert">
-                        상담 신청 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 전화 <a href="tel:010-3861-8079" class="underline font-semibold">010-3861-8079</a>로 문의해 주세요.
+                    <div id="submitError" class="notice error hidden" role="alert">
+                        상담 신청 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 전화 <a href="tel:010-3861-8079">010-3861-8079</a>로 문의해 주세요.
                     </div>
 
-                    <button type="submit" class="mt-6 w-full h-12 bg-blue-600 text-white rounded-xl text-lg font-bold hover:bg-blue-700 transition-colors">
-                        15분 상담 신청
-                    </button>
-                    <p class="text-center text-sm text-gray-500 mt-3">영업일 기준 1일 내 연락</p>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">15분 상담 신청</button>
+                        <p class="note">영업일 기준 1일 내 연락</p>
+                    </div>
                 </form>
             </div>
+        </section>
 
-            <!-- Process (compact) -->
-            <div class="mb-10">
-                <h2 class="text-xl font-bold text-center mb-4">진행 절차</h2>
-                <ol class="space-y-2.5">
-                    <li class="flex items-center gap-3 bg-white rounded-xl px-4 py-3.5 shadow-sm">
-                        <span class="w-7 h-7 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">1</span>
-                        <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-semibold">환경 확인</span>
-                            <span class="text-sm text-gray-500">전화·화상 15분</span>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-3 bg-white rounded-xl px-4 py-3.5 shadow-sm">
-                        <span class="w-7 h-7 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">2</span>
-                        <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-semibold">지원 범위</span>
-                            <span class="text-sm text-gray-500">원격 가능 여부 · 방문 필요성</span>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-3 bg-white rounded-xl px-4 py-3.5 shadow-sm">
-                        <span class="w-7 h-7 shrink-0 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">3</span>
-                        <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-semibold">견적 안내</span>
-                            <span class="text-sm text-gray-500">업무 범위 · 일정 · 비용</span>
-                        </div>
-                    </li>
+        <!-- Process (compact) -->
+        <section class="block wrap">
+            <div class="narrow">
+                <h2>진행 절차</h2>
+                <ol class="steps">
+                    <li><div><h3>환경 확인</h3><p>전화·화상 15분</p></div></li>
+                    <li><div><h3>지원 범위</h3><p>원격 가능 여부 · 방문 필요성</p></div></li>
+                    <li><div><h3>견적 안내</h3><p>업무 범위 · 일정 · 비용</p></div></li>
                 </ol>
             </div>
+        </section>
 
-            <!-- FAQ (compact) -->
-            <div>
-                <h2 class="text-xl font-bold text-center mb-4">자주 묻는 질문</h2>
-                <div class="space-y-2.5">
-                    <details class="faq-item group bg-white border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            상담은 정말 무료인가요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+        <!-- FAQ (compact) -->
+        <section class="block wrap">
+            <div class="narrow">
+                <h2>자주 묻는 질문</h2>
+                <div class="faq">
+                    <details class="faq-item">
+                        <summary>상담은 정말 무료인가요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                        <p>
                             네. 전화·화상 상담과 원격 기초 점검은 무료입니다.
                             현장 진단이 필요한 경우에만 비용을 사전에 안내합니다.
                         </p>
                     </details>
-                    <details class="faq-item group bg-white border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            상담 후 영업전화가 계속 오나요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+                    <details class="faq-item">
+                        <summary>상담 후 영업전화가 계속 오나요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                        <p>
                             아니요. 상담 결과 안내 외 마케팅 연락은 별도 동의 없이는 하지 않습니다.
                             상담 정보는 종료 후 3개월 뒤 파기합니다.
                         </p>
                     </details>
-                    <details class="faq-item group bg-white border border-gray-200 rounded-xl">
-                        <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3.5 font-semibold">
-                            무엇을 준비해야 하나요?
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-gray-400 text-sm transition-transform group-open:rotate-180"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-                        </summary>
-                        <p class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+                    <details class="faq-item">
+                        <summary>무엇을 준비해야 하나요?<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg></summary>
+                        <p>
                             임직원 수, 장비 대략 수량, 현재 문제만 알면 됩니다.
                             장비 목록·구성도가 없어도 계약 후 함께 정리합니다.
                         </p>
                     </details>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-10 text-sm">
-        <div class="max-w-3xl mx-auto px-4 text-center">
-            <div class="text-xl font-bold text-blue-400 mb-3">SYSCARE</div>
-            <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6">
-                <li><a href="diagnosis.html" class="hover:text-white transition-colors">상담 신청</a></li>
-                <li><a href="regular-checkup.html" class="hover:text-white transition-colors">서비스 비용</a></li>
-                <li><a href="security-report-sample.html" class="hover:text-white transition-colors">보고서 샘플</a></li>
-                <li><a href="system-check.html" class="hover:text-white transition-colors">자가진단</a></li>
-                <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a></li>
-            </ul>
-            <p class="mb-1">010-3861-8079 (평일 09:00~18:00) · jhw@mlkit.co.kr</p>
-            <p class="mb-4">세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
-            <p class="mb-1">SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener" class="text-gray-300 hover:text-white underline">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
-            <p class="text-xs text-gray-400 mb-1">
-                상호: (주)마이로켓 | 대표자: 제현우 | 사업자등록번호: 216-88-00409 | 통신판매업신고: 2018-세종아름-0019
-            </p>
-            <p class="text-xs text-gray-400 mb-4">
-                주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | 전화: 010-3861-8079 | 개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)
-            </p>
-            <p class="text-xs text-gray-400">&copy; 2025 SYSCARE. All rights reserved.</p>
+    <footer class="site-footer wrap">
+        <div class="name">SYSCARE</div>
+        <ul>
+            <li><a href="diagnosis.html">상담 신청</a></li>
+            <li><a href="regular-checkup.html">서비스 비용</a></li>
+            <li><a href="security-report-sample.html">보고서 샘플</a></li>
+            <li><a href="system-check.html">자가진단</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+        <p class="contact"><span class="nb">010-3861-8079 (평일 09:00~18:00)</span> <span class="nb">jhw@mlkit.co.kr</span></p>
+        <p>세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
+        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
+        <div class="legal">
+            <p><span class="nb">상호: (주)마이로켓</span> | <span class="nb">대표자: 제현우</span> | <span class="nb">사업자등록번호: 216-88-00409</span> | <span class="nb">통신판매업신고: 2018-세종아름-0019</span></p>
+            <p>주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | <span class="nb">전화: 010-3861-8079</span> | <span class="nb">개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)</span></p>
+            <p>&copy; 2025 SYSCARE. All rights reserved.</p>
         </div>
     </footer>
+</div>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -372,7 +337,7 @@
 
             const button = form.querySelector('button[type="submit"]');
             const originalText = button.innerHTML;
-            button.innerHTML = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" class="inline-block align-[-0.125em] animate-spin mr-2"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity="0.25"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>처리 중...';
+            button.innerHTML = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" class="spin"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity="0.25"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>처리 중...';
             button.disabled = true;
 
             if (typeof gtag === 'function') {
@@ -432,7 +397,7 @@
                             'form_type': 'consultation_request'
                         });
                     }
-                    button.innerHTML = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2"><path d="M4.5 12.75l6 6 9-13.5"/></svg>신청 완료!';
+                    button.innerHTML = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4.5 12.75l6 6 9-13.5"/></svg>신청 완료!';
                     setTimeout(() => { window.location.href = 'diagnosis_success.html'; }, 800);
                 } else {
                     const errorText = await response.text();

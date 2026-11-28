@@ -23,6 +23,9 @@ function initializeAssessment() {
     if (progressText) {
         progressText.textContent = `0 / ${totalQuestions} 완료`;
     }
+    if (progressBar && progressBar.parentElement) {
+        progressBar.parentElement.setAttribute('aria-valuemax', String(totalQuestions));
+    }
     
     // Track progress
     function updateProgress() {
@@ -39,6 +42,9 @@ function initializeAssessment() {
 
         if (progressBar) {
             progressBar.style.width = progress + '%';
+            if (progressBar.parentElement) {
+                progressBar.parentElement.setAttribute('aria-valuenow', String(uniqueNames.length));
+            }
         }
         if (progressText) {
             progressText.textContent = `${uniqueNames.length} / ${totalQuestions} 완료`;
@@ -297,6 +303,25 @@ function calculateScore(data) {
     };
 }
 
+// 결과 화면 아이콘(인라인 SVG, 24 viewBox)
+const ICON_PATHS = {
+    alert: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z',
+    ok: 'M9 12.75l2.25 2.25L15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    idea: 'M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18',
+    calendar: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-13.5-3l1.5 1.5 3-3.75',
+    info: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z',
+    shield: 'M12 2.25c-3.14 1.938-6.75 3.036-6.75 3.036v6.402c0 5.058 3.109 8.492 6.75 9.812 3.641-1.32 6.75-4.754 6.75-9.812V5.286S15.14 4.188 12 2.25z',
+    refresh: 'M16.023 9.348h4.992v-4.992M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182',
+    wrench: 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085'
+};
+
+function icon(name) {
+    return `<svg class="ico" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON_PATHS[name]}"/></svg>`;
+}
+
+// 빈 점검 칸(체크 전 상태)
+const EMPTY_BOX = '<svg class="box" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="31" height="31"/></svg>';
+
 function displayResults(results, data) {
     const modal = document.getElementById('resultsModal');
     const scoreElement = document.getElementById('totalScore');
@@ -309,116 +334,86 @@ function displayResults(results, data) {
     createScoreChart(results.score);
     
     // Generate content
-    let riskColor, riskText, riskDescription;
+    let gradeClass, riskText, riskDescription;
     switch(results.riskLevel) {
         case 'low':
-            riskColor = 'text-green-600';
+            gradeClass = 'is-low';
             riskText = '양호';
             riskDescription = '전산 시스템이 안정적으로 관리되고 있습니다.';
             break;
         case 'medium':
-            riskColor = 'text-yellow-600';
+            gradeClass = 'is-medium';
             riskText = '주의';
             riskDescription = '일부 개선이 필요한 부분이 있습니다.';
             break;
         case 'high':
-            riskColor = 'text-red-600';
+            gradeClass = 'is-high';
             riskText = '위험';
             riskDescription = '즉시 개선이 필요한 부분들이 있습니다.';
             break;
     }
 
-    const alertTone = results.riskLevel === 'high'
-        ? { box: 'bg-red-50 border-red-200', heading: 'text-red-800', list: 'text-red-700' }
-        : { box: 'bg-yellow-50 border-yellow-200', heading: 'text-yellow-800', list: 'text-yellow-700' };
-    const alertIcon = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2"><path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>';
+    const summaryRow = results.score >= 80 ? `
+            <h3 class="rtitle">${icon('ok')}우수한 전산 관리 상태</h3>
+            <p>
+                현재 전산 시스템이 안정적으로 관리되고 있습니다. 
+                정기적인 점검을 통해 이 상태를 유지하시기 바랍니다.
+            </p>
+        ` : `
+            <h3 class="rtitle">${icon('alert')}개선 권장 사항</h3>
+            <ul class="ruled">
+                ${results.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+            </ul>
+        `;
 
     contentElement.innerHTML = `
-        <div class="bg-gray-50 p-6 rounded-xl">
-            <div class="text-center mb-6">
-                <h3 class="text-2xl font-bold mb-2">위험도: <span class="${riskColor}">${riskText}</span></h3>
-                <p class="text-gray-700">${riskDescription}</p>
-            </div>
-            
-            ${results.score >= 80 ? `
-                <div class="bg-green-50 border border-green-200 p-4 rounded-lg">
-                    <h4 class="font-semibold text-green-800 mb-2">
-                        <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2"><path d="M9 12.75l2.25 2.25L15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        우수한 전산 관리 상태
-                    </h4>
-                    <p class="text-green-700 text-sm">
-                        현재 전산 시스템이 안정적으로 관리되고 있습니다. 
-                        정기적인 점검을 통해 이 상태를 유지하시기 바랍니다.
-                    </p>
-                </div>
-            ` : `
-                <div class="${alertTone.box} border p-4 rounded-lg">
-                    <h4 class="font-semibold ${alertTone.heading} mb-2">
-                        ${alertIcon}
-                        개선 권장 사항
-                    </h4>
-                    <ul class="${alertTone.list} text-sm space-y-1">
-                        ${results.recommendations.map(rec => `<li>• ${rec}</li>`).join('')}
-                    </ul>
-                </div>
-            `}
+        <div class="rrow">
+            <h3 class="rtitle">위험도: <span class="grade ${gradeClass}">${riskText}</span></h3>
+            <p>${riskDescription}</p>
         </div>
-        
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-white border p-6 rounded-xl">
-                <h4 class="font-semibold mb-4 text-gray-900">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-yellow-500 mr-2"><path d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
-                    맞춤 개선 방안
-                </h4>
-                <div class="space-y-3 text-sm">
-                    ${generateCustomRecommendations(data, results).map(rec => `
-                        <div class="flex items-start">
-                            <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-500 mt-1 mr-2 text-xs"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            <span class="text-gray-700">${rec}</span>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            
-            <div class="bg-white border p-6 rounded-xl">
-                <h4 class="font-semibold mb-4 text-gray-900">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-green-500 mr-2"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-13.5-3l1.5 1.5 3-3.75"/></svg>
-                    권장 실행 순서
-                </h4>
-                <div class="space-y-3 text-sm">
-                    ${generatePriorityActions(results).map((action, index) => `
-                        <div class="flex items-start">
-                            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded mr-2 mt-0.5">${index + 1}</span>
-                            <span class="text-gray-700">${action}</span>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
+
+        <div class="rrow">
+            ${summaryRow}
         </div>
-        
-        <div class="bg-blue-50 p-6 rounded-xl">
-            <h4 class="font-semibold mb-4 text-blue-900">
-                <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] mr-2"><path d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
-                SYSCARE 서비스 추천
-            </h4>
-            <p class="text-blue-800 mb-4">
+
+        <div class="rrow">
+            <h3 class="rtitle">${icon('idea')}맞춤 개선 방안</h3>
+            <ul class="todo">
+                ${generateCustomRecommendations(data, results).map(rec => `
+                    <li>${EMPTY_BOX}<span>${rec}</span></li>
+                `).join('')}
+            </ul>
+        </div>
+
+        <div class="rrow">
+            <h3 class="rtitle">${icon('calendar')}권장 실행 순서</h3>
+            <ol class="order">
+                ${generatePriorityActions(results).map((action, index) => `
+                    <li><span class="num">${index + 1}</span><span>${action}</span></li>
+                `).join('')}
+            </ol>
+        </div>
+
+        <div class="rrow">
+            <h3 class="rtitle">${icon('info')}SYSCARE 서비스 추천</h3>
+            <p>
                 귀하의 진단 결과를 바탕으로 다음 서비스를 추천드립니다:
             </p>
-            <div class="grid md:grid-cols-3 gap-4">
-                <div class="bg-white p-4 rounded-lg text-center">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-blue-600 text-2xl mb-2"><path d="M12 2.25c-3.14 1.938-6.75 3.036-6.75 3.036v6.402c0 5.058 3.109 8.492 6.75 9.812 3.641-1.32 6.75-4.754 6.75-9.812V5.286S15.14 4.188 12 2.25z"/></svg>
-                    <h5 class="font-semibold text-gray-900 mb-1">예방 점검</h5>
-                    <p class="text-xs text-gray-600">정기적인 시스템 점검</p>
+            <div class="trio">
+                <div>
+                    ${icon('shield')}
+                    <h4>예방 점검</h4>
+                    <p>정기적인 시스템 점검</p>
                 </div>
-                <div class="bg-white p-4 rounded-lg text-center">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-green-600 text-2xl mb-2"><path d="M16.023 9.348h4.992v-4.992M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
-                    <h5 class="font-semibold text-gray-900 mb-1">백업 복구검증</h5>
-                    <p class="text-xs text-gray-600">백업 점검과 복구 테스트</p>
+                <div>
+                    ${icon('refresh')}
+                    <h4>백업 복구검증</h4>
+                    <p>백업 점검과 복구 테스트</p>
                 </div>
-                <div class="bg-white p-4 rounded-lg text-center">
-                    <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-[-0.125em] text-orange-600 text-2xl mb-2"><path d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/></svg>
-                    <h5 class="font-semibold text-gray-900 mb-1">유지보수</h5>
-                    <p class="text-xs text-gray-600">전문 기술 지원</p>
+                <div>
+                    ${icon('wrench')}
+                    <h4>유지보수</h4>
+                    <p>전문 기술 지원</p>
                 </div>
             </div>
         </div>
@@ -426,6 +421,11 @@ function displayResults(results, data) {
 
     // Show modal
     openModal(modal);
+
+    // 창이 닫혀 있을 때 만든 차트는 크기가 0이므로, 열린 뒤 다시 맞춘다
+    if (scoreChartInstance) {
+        scoreChartInstance.resize();
+    }
 }
 
 function openModal(modal) {
@@ -481,8 +481,8 @@ function createScoreChart(score) {
             datasets: [{
                 data: [score, 100 - score],
                 backgroundColor: [
-                    score >= 80 ? '#10B981' : score >= 60 ? '#F59E0B' : '#EF4444',
-                    '#E5E7EB'
+                    score >= 80 ? '#1F6F4A' : score >= 60 ? '#14213D' : '#C8102E',
+                    '#E4E0D4'
                 ],
                 borderWidth: 0
             }]

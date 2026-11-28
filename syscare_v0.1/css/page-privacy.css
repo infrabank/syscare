@@ -1,0 +1,9 @@
+/* privacy.html 전용: 약관 본문 구역과 보조 문단 */
+.policy { border-top: var(--rule) solid var(--ink); padding-top: 36px; padding-bottom: 64px; }
+.prose .note { margin-top: -4px; }
+.prose ul.plain { list-style: none; padding-left: 0; }
+.prose .table-wrap { margin-top: 2px; }
+@media (min-width: 768px) {
+    .policy { padding-top: 48px; padding-bottom: 88px; }
+}
+.back { margin-top: 24px; }

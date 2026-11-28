@@ -1,0 +1,7 @@
+/* regular-checkup.html 전용 */
+.section-note { max-width: 46ch; font-weight: 500; color: var(--ink-soft); }
+.block .section-note + * { margin-top: 24px; }
+.notices { margin-top: 28px; }
+/* 세 칸의 선택 버튼을 같은 줄에 맞춘다 */
+.plan { grid-template-rows: auto auto auto 1fr auto; }
+.plan .checks { align-self: start; }
