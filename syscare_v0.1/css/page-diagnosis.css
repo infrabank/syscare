@@ -80,3 +80,21 @@
 .form-sheet > .group > legend { float: left; width: 100%; }
 .form-sheet > .group > .options { clear: both; }
 .pagehead .notice { display: block; width: fit-content; max-width: 100%; }
+
+/* 머리의 선 그림: 점검표, 15분 시계, 말풍선. 장식이라 aria-hidden */
+.pagehead { display: grid; grid-template-columns: minmax(0, 1fr) 118px; column-gap: 14px; align-items: start; }
+.pagehead > * { grid-column: 1; }
+.pagehead > .pagehead-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.pagehead-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pagehead-art .a-paper { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.pagehead-art .a-shade { fill: var(--paper-shade); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.pagehead-art .a-line { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.pagehead-art .a-rule { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.pagehead-art .a-hand { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: square; }
+.pagehead-art .a-dot { fill: var(--ink); }
+.pagehead-art .a-check { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: square; }
+.pagehead-art text { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.pagehead-art path, .pagehead-art rect, .pagehead-art circle { vector-effect: non-scaling-stroke; }
+@media (min-width: 768px) {
+    .pagehead { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; }
+}

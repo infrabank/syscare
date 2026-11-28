@@ -23,6 +23,34 @@
 }
 .sample-banner strong { font-weight: 600; }
 
+/* 보고서 읽는 법: 용지 위의 웹 전용 안내 세 칸(작은 선 그림 + 두 줄) */
+.read-guide { display: grid; background-color: var(--paper); border-bottom: 1px solid var(--ink); }
+.read-guide > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 14px 0; border-bottom: var(--rule-thin) solid var(--line); }
+.read-guide > div:last-child { border-bottom: 0; }
+.read-guide svg { display: block; width: 76px; height: auto; }
+.read-guide strong { display: block; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.read-guide span { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
+.read-guide .g-paper { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+.read-guide .g-shade { fill: var(--paper-shade); stroke: var(--ink); stroke-width: 1; }
+.read-guide .g-rule { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.read-guide .g-check { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: square; }
+.read-guide .g-soft { fill: #fff; stroke: #9aa1ab; stroke-width: 1; }
+.read-guide .g-softline { fill: none; stroke: #4a5059; stroke-width: 1.6; }
+.read-guide .g-mid { fill: #fff; stroke: #8d949e; stroke-width: 1; }
+.read-guide .g-dot { fill: #1d2126; }
+.read-guide .g-ink { fill: none; stroke: #1d2126; stroke-width: 1; }
+.read-guide .g-inkline { fill: none; stroke: #1d2126; stroke-width: 1.2; }
+.read-guide .g-fill { fill: #1d2126; }
+.read-guide .g-white { fill: #fff; }
+.read-guide .g-whiteline { fill: none; stroke: #fff; stroke-width: 1.8; }
+.read-guide .g-seal { fill: none; stroke: var(--seal); stroke-width: 1.4; }
+@media (min-width: 768px) {
+    .read-guide { grid-template-columns: repeat(3, 1fr); }
+    .read-guide > div { padding: 18px 20px 18px 0; border-bottom: 0; border-right: var(--rule-thin) solid var(--line); }
+    .read-guide > div + div { padding-left: 20px; }
+    .read-guide > div:last-child { border-right: 0; }
+}
+
 .noscript-note { max-width: 860px; margin: 24px auto; padding: 0 16px; }
 
 /* "PDF로 저장" 줄: 용지 위쪽, 웹에서만 보인다 */
