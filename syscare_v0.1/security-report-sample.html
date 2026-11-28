@@ -532,12 +532,11 @@
             });
         });
 
-        // 견본이면 쪽마다 위 오른쪽에 견본 표시를 찍는다. 실고객 문서(is_sample=false)에서는 찍지 않는다
-        if (m.is_sample) {
-            const st = document.createElement('style');
-            st.textContent = '@page doc { @top-right { content: "SAMPLE · 가상 데이터"; font-family: "Noto Serif KR", "함초롬바탕", "바탕", Batang, serif; font-size: 8.5pt; color: #4a5059; } }';
-            document.head.appendChild(st);
-        }
+        // 쪽 번호의 전체 쪽 수와 견본 표시는 CSS 변수로 넘긴다(인쇄 CSS가 쪽마다 용지 안쪽에 찍는다)
+        const sheet = root.querySelector('.doc-sheet');
+        sheet.style.setProperty('--leaf-total', '"' + sheet.querySelectorAll('.doc-leaf').length + '"');
+        // 실고객 문서(is_sample=false)에서는 견본 표시를 찍지 않는다
+        if (m.is_sample) sheet.style.setProperty('--leaf-mark', '"SAMPLE · 가상 데이터"');
 
         document.getElementById('print-btn').addEventListener('click', () => window.print());
 

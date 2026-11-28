@@ -201,7 +201,7 @@
 .cover .doc-title { margin-top: 112px; }
 .doc-para.doc-subtitle { margin: 0 0 64px; text-align: center; color: var(--doc-soft); letter-spacing: 0.02em; }
 .cover .doc-meta { width: 100%; max-width: 440px; margin: 0 auto 56px; }
-.doc-cover-note {
+.doc-sheet .doc-cover-note {
     margin-top: auto;
     padding-top: 14px;
     border-top: 1px solid var(--doc-hair);
@@ -295,33 +295,13 @@
 }
 
 /* ── 인쇄 / PDF ─────────────────────────────────────────────
-   쪽 아래 가운데에 "- n / N -", 위 오른쪽에 견본 표시(렌더 스크립트가 is_sample일 때 덧붙인다).
-   여백 상자 여섯 자리를 모두 정해 두면 Chrome이 그 자리에 넣던 날짜, 제목, 주소, 쪽번호가 빠진다. */
+   쪽 여백을 0으로 두고 여백(위 20mm, 좌우 20mm, 아래 24mm)은 용지 안에서 만든다. 이렇게 하면 인쇄 창의 여백 설정이
+   "기본"이든 "없음"이든 같은 결과가 나오고, 브라우저가 넣는 머리글과 바닥글(날짜, 제목, 주소)도 찍힐 자리가 없어 빠진다.
+   표지와 각 장(.doc-leaf)이 A4 한 쪽이며, 쪽 번호 "- n / N -"와 견본 표시는 쪽마다 용지 안쪽에 찍는다.
+   한 장의 내용이 한 쪽을 넘기면 넘친 쪽에는 위쪽 여백과 쪽 번호가 없으므로, 장마다 한 쪽에 들어가도록 내용을 유지한다. */
 @page doc {
     size: A4;
-    margin: 20mm 20mm 24mm;
-
-    @top-left {
-        content: "";
-    }
-    @top-center {
-        content: "";
-    }
-    @top-right {
-        content: "";
-    }
-    @bottom-left {
-        content: "";
-    }
-    @bottom-right {
-        content: "";
-    }
-    @bottom-center {
-        content: "- " counter(page) " / " counter(pages) " -";
-        font-family: "Noto Serif KR", "함초롬바탕", "바탕", Batang, serif;
-        font-size: 8.5pt;
-        color: #4a5059;
-    }
+    margin: 0;
 }
 
 @media print {
@@ -342,16 +322,25 @@
         line-height: 1.7;
     }
 
-    .doc-leaf { break-after: page; }
+    .doc-sheet { counter-reset: leaf; }
+    .doc-leaf {
+        box-sizing: border-box; min-height: 296mm; padding: 20mm 20mm 24mm;
+        counter-increment: leaf; break-after: page;
+    }
     .doc-leaf:last-child { break-after: auto; }
     .doc-leaf + .doc-leaf { margin-top: 0; }
+    .doc-leaf::before, .doc-leaf::after {
+        position: absolute; font-size: 8.5pt; line-height: 1; color: #4a5059;
+    }
+    .doc-leaf::before { content: var(--leaf-mark, ""); top: 10mm; right: 20mm; }
+    .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 11mm; text-align: center; }
 
     .doc-title {
         margin-bottom: 14pt;
         padding-bottom: 12pt;
         font-size: 24pt;
     }
-    .cover { min-height: 246mm; }
+    .cover { min-height: 296mm; }
     .cover .doc-title { margin-top: 58mm; }
     .doc-para.doc-subtitle { margin-bottom: 44pt; }
     .cover .doc-meta { max-width: 105mm; }

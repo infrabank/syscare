@@ -298,6 +298,7 @@ Files to update when contact details change:
 - 웹 전용 "PDF로 저장" 버튼(`#print-btn`, 공용 `.btn`)이 `window.print()`를 연다. 정적 PDF 내려받기 링크는 그대로 둔다
 - 쪽 번호: `@page doc`의 `@bottom-center`가 "- n / N -"을 찍고, 렌더 스크립트가 `is_sample`일 때 `@top-right`에 "SAMPLE · 가상 데이터"를 덧붙인다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
 - PDF 생성: 인쇄 CSS + puppeteer page.pdf → files/syscare-monthly-report-sample.pdf (A4 9쪽)
+- 인쇄 여백: `@page` 여백은 0이고 여백은 `.doc-leaf` 안쪽 여백으로 만든다(인쇄 창의 여백 설정이 "기본"이든 "없음"이든 같은 결과). 쪽 번호와 견본 표시는 CSS 카운터와 변수로 쪽마다 용지 안에 찍는다. 장 하나가 한 쪽을 넘기지 않게 한다
 - 샘플에는 SAMPLE 워터마크·가상 데이터 고지 필수. 실고객 데이터로 쓸 때 meta.is_sample=false
 - 상태 표기는 기호+텍스트 배지(정상/관찰/주의/조치 필요/긴급)이며 색이 아니라 테두리와 먹 채움으로 단계를 나눈다(크기는 모두 같음, 기호는 CSS 마스크 SVG). 색상만으로 구분 금지
 - 용지의 명조는 웹폰트 Noto Serif KR(jsdelivr의 @fontsource, 400과 700)을 먼저 쓴다. 표 머리칸 정렬은 렌더 스크립트가 첫 내용 줄의 `amount`, `ctr` 클래스를 머리칸에 옮겨 맞춘다
