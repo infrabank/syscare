@@ -5,7 +5,7 @@ import pymupdf
 from PIL import Image
 
 PDF = 'syscare_v0.1/files/syscare-monthly-report-sample.pdf'
-PAGES = (('cover', 0), ('summary', 1), ('infra', 4))
+PAGES = (('cover', 0), ('summary', 1), ('infra', 3))
 
 doc = pymupdf.open(PDF)
 for name, index in PAGES:

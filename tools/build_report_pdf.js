@@ -2,7 +2,7 @@
 // 샘플 보고서 PDF 빌드.
 //   npm run build:report
 // 1) tools/report_data/sample.json을 security-report-sample.html에 써넣고
-// 2) syscare_v0.1을 임시 포트로 제공해 Chrome으로 PDF(A4 9쪽)를 만든다.
+// 2) syscare_v0.1을 임시 포트로 제공해 Chrome으로 PDF를 만든다(쪽 수는 페이지의 쪽 묶음 수와 같아야 한다).
 // 랜딩의 쪽 그림(images/report-*.webp)은 npm 스크립트가 이어서 tools/report_pages.py로 다시 만든다.
 const fs = require('fs');
 const path = require('path');
@@ -10,7 +10,6 @@ const puppeteer = require('puppeteer-core');
 const { SITE_ROOT, REPO_ROOT, findChrome, serveDir, countPdfPages, tmpDir } = require('./lib/common');
 const { injectData, validateData, TEMPLATE } = require('./build_report');
 
-const EXPECTED_PAGES = 9;
 const OUT_PDF = path.join(SITE_ROOT, 'files', 'syscare-monthly-report-sample.pdf');
 
 async function main() {
@@ -30,11 +29,13 @@ async function main() {
   const dir = tmpDir('syscare-pdf-');
   const tmpPdf = path.join(dir, 'sample.pdf');
   const server = await serveDir(SITE_ROOT);
+  let expected = 0;
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(server.origin + '/security-report-sample.html', { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready);
+    expected = await page.evaluate(() => document.querySelectorAll('.doc-leaf').length);
     await page.pdf({ path: tmpPdf, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
   } finally {
     await browser.close();
@@ -42,8 +43,8 @@ async function main() {
   }
 
   const pages = countPdfPages(tmpPdf);
-  if (pages !== EXPECTED_PAGES) {
-    throw new Error(`PDF가 ${pages}쪽입니다(기대 ${EXPECTED_PAGES}쪽). 장 하나가 한 쪽을 넘쳤는지 확인하십시오. 기존 PDF는 바꾸지 않았습니다.`);
+  if (pages !== expected) {
+    throw new Error(`PDF가 ${pages}쪽입니다(쪽 묶음은 ${expected}개). 한 묶음이 한 쪽을 넘쳤으면 security-report-sample.html의 PAGE_GROUPS를 나누십시오. 기존 PDF는 바꾸지 않았습니다.`);
   }
   fs.copyFileSync(tmpPdf, OUT_PDF);
   fs.rmSync(dir, { recursive: true, force: true });

@@ -67,7 +67,7 @@
 
 /* 한 장으로 이어진 용지 안의 장 경계: 화면에서는 넉넉한 간격과 장 제목의 띠, 인쇄에서는 새 쪽 */
 .doc-leaf { position: relative; }
-.doc-leaf + .doc-leaf { margin-top: 72px; }
+.doc-leaf + .doc-leaf, .doc-chap + .doc-chap { margin-top: 72px; }
 
 .doc-title {
     margin: 0 0 22px;
@@ -263,7 +263,7 @@
 /* 모바일: 용지 안에서 읽히도록 넓은 표는 항목별 묶음으로 바꾼다 */
 @media screen and (max-width: 760px) {
     .doc-sheet { padding: 36px 20px 40px; font-size: 0.9375rem; }
-    .doc-leaf + .doc-leaf { margin-top: 52px; }
+    .doc-leaf + .doc-leaf, .doc-chap + .doc-chap { margin-top: 52px; }
     .doc-title { font-size: 1.5rem; letter-spacing: 0.02em; text-indent: 0.02em; }
     .cover { min-height: 0; }
     .cover .doc-title { margin-top: 56px; }
@@ -295,10 +295,10 @@
 }
 
 /* ── 인쇄 / PDF ─────────────────────────────────────────────
-   쪽 여백을 0으로 두고 여백(위 20mm, 좌우 20mm, 아래 24mm)은 용지 안에서 만든다. 이렇게 하면 인쇄 창의 여백 설정이
+   쪽 여백을 0으로 두고 여백(위 17mm, 좌우 18mm, 아래 21mm)은 용지 안에서 만든다. 이렇게 하면 인쇄 창의 여백 설정이
    "기본"이든 "없음"이든 같은 결과가 나오고, 브라우저가 넣는 머리글과 바닥글(날짜, 제목, 주소)도 찍힐 자리가 없어 빠진다.
-   표지와 각 장(.doc-leaf)이 A4 한 쪽이며, 쪽 번호 "- n / N -"와 견본 표시는 쪽마다 용지 안쪽에 찍는다.
-   한 장의 내용이 한 쪽을 넘기면 넘친 쪽에는 위쪽 여백과 쪽 번호가 없으므로, 장마다 한 쪽에 들어가도록 내용을 유지한다. */
+   표지와 장 묶음(.doc-leaf, 렌더 스크립트의 PAGE_GROUPS가 장을 묶는다)이 각각 A4 한 쪽이며, 쪽 번호 "- n / N -"와 견본 표시는 쪽마다 용지 안쪽에 찍는다.
+   한 묶음의 내용이 한 쪽을 넘기면 넘친 쪽에는 위쪽 여백과 쪽 번호가 없으므로, 그때는 묶음을 나눈다. */
 @page doc {
     size: A4;
     margin: 0;
@@ -318,22 +318,23 @@
         border: 0;
         border-radius: 0;
         box-shadow: none;
-        font-size: 10.5pt;
+        font-size: 10pt;
         line-height: 1.7;
     }
 
     .doc-sheet { counter-reset: leaf; }
     .doc-leaf {
-        box-sizing: border-box; min-height: 296mm; padding: 20mm 20mm 24mm;
+        box-sizing: border-box; min-height: 296mm; padding: 17mm 18mm 21mm;
         counter-increment: leaf; break-after: page;
     }
     .doc-leaf:last-child { break-after: auto; }
     .doc-leaf + .doc-leaf { margin-top: 0; }
+    .doc-chap + .doc-chap { margin-top: 20pt; }
     .doc-leaf::before, .doc-leaf::after {
         position: absolute; font-size: 8.5pt; line-height: 1; color: #4a5059;
     }
-    .doc-leaf::before { content: var(--leaf-mark, ""); top: 10mm; right: 20mm; }
-    .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 11mm; text-align: center; }
+    .doc-leaf::before { content: var(--leaf-mark, ""); top: 8.5mm; right: 18mm; }
+    .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 9.5mm; text-align: center; }
 
     .doc-title {
         margin-bottom: 14pt;
@@ -346,21 +347,21 @@
     .cover .doc-meta { max-width: 105mm; }
     .doc-cover-note { font-size: 8.5pt; }
 
-    .doc-section { font-size: 13pt; padding: 7pt 0 8pt; }
-    .doc-section + .doc-para { margin-top: 8pt; font-size: 9.5pt; }
-    .doc-article { margin-top: 20pt; font-size: 11.5pt; }
+    .doc-section { font-size: 12.5pt; padding: 5pt 0 6pt; }
+    .doc-section + .doc-para { margin-top: 6pt; font-size: 9pt; }
+    .doc-article { margin-top: 14pt; font-size: 10.5pt; }
     .doc-section + .doc-para + .doc-article,
-    .sec-body > .doc-article:first-child { margin-top: 16pt; }
+    .sec-body > .doc-article:first-child { margin-top: 11pt; }
 
-    .doc-table { margin-top: 7pt; }
+    .doc-table { margin-top: 5pt; }
     .doc-table th,
-    .doc-table td { padding: 5pt 8pt; }
-    .doc-ledger { font-size: 9.5pt; line-height: 1.5; }
-    .doc-ledger tr.head th { font-size: 9pt; }
-    .doc-ledger th, .doc-ledger td { padding: 5pt 7pt; }
-    .doc-sign td { height: 30pt; }
-    .doc-sign tr.tall td { height: 70pt; }
-    .badge, .sev { font-size: 8.5pt; }
+    .doc-table td { padding: 3.5pt 7pt; }
+    .doc-ledger { font-size: 9pt; line-height: 1.45; }
+    .doc-ledger tr.head th { font-size: 8.5pt; }
+    .doc-ledger th, .doc-ledger td { padding: 3.5pt 6pt; }
+    .doc-sign td { height: 26pt; }
+    .doc-sign tr.tall td { height: 56pt; }
+    .badge, .sev { font-size: 8pt; height: 1.7em; }
 
     .doc-item,
     .doc-para {

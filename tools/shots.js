@@ -30,6 +30,12 @@ async function main() {
         await page.goto(`${server.origin}/${name}.html`, { waitUntil: 'networkidle0', timeout: 60000 });
         await page.evaluate(() => document.fonts.ready);
         const file = path.join(OUT, `${name}-${width}.png`);
+        // 지연 로딩 그림은 화면에 들어와야 받아지므로, 찍기 전에 모두 바로 받게 하고 끝날 때까지 기다린다
+        await page.evaluate(async () => {
+            const imgs = [...document.images];
+            imgs.forEach((img) => { img.loading = 'eager'; });
+            await Promise.all(imgs.map((img) => img.decode().catch(() => null)));
+        });
         await page.screenshot({ path: file, fullPage: true });
         await page.close();
         console.log(path.relative(REPO_ROOT, file));

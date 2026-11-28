@@ -561,7 +561,7 @@
         const d = REPORT_DATA;
         const html = `
         ${window.REPORT_STANDALONE ? '' : `<div class="report-tools web-only">
-            <p>인쇄 창에서 대상을 &ldquo;PDF로 저장&rdquo;으로 고르면 아래 용지가 A4 9쪽 PDF가 됩니다.</p>
+            <p>인쇄 창에서 대상을 &ldquo;PDF로 저장&rdquo;으로 고르면 아래 용지가 A4 PDF가 됩니다.</p>
             <button type="button" class="btn btn-primary" id="print-btn">PDF로 저장</button>
         </div>`}
         <div class="doc-sheet doc-page" aria-label="월간 전산 유지보수 보고서 용지">
@@ -850,6 +850,21 @@
 
         // 쪽 번호의 전체 쪽 수와 견본 표시는 CSS 변수로 넘긴다(인쇄 CSS가 쪽마다 용지 안쪽에 찍는다)
         const sheet = root.querySelector('.doc-sheet');
+
+        // 인쇄 쪽 묶음: 표지는 한 쪽을 쓰고, 나머지 장은 아래 묶음대로 한 쪽에 함께 놓는다(화면에서는 차이가 없다).
+        // 데이터가 늘어 한 묶음이 한 쪽을 넘치면 쪽 번호가 어긋나므로, 그때는 묶음을 나눈다(빌드 도구가 쪽 수를 검사한다).
+        const PAGE_GROUPS = [[1], [2, 3], [4], [5, 6], [7, 8]];
+        const chapters = [...sheet.querySelectorAll(':scope > section.doc-leaf:not(.cover)')];
+        PAGE_GROUPS.forEach(group => {
+            const leaf = document.createElement('div');
+            leaf.className = 'doc-leaf';
+            chapters[group[0] - 1].before(leaf);
+            group.forEach(n => {
+                const chapter = chapters[n - 1];
+                chapter.classList.replace('doc-leaf', 'doc-chap');
+                leaf.appendChild(chapter);
+            });
+        });
         sheet.style.setProperty('--leaf-total', '"' + sheet.querySelectorAll('.doc-leaf').length + '"');
         // 실고객 문서(is_sample=false)에서는 견본 표시를 찍지 않는다
         if (m.is_sample) sheet.style.setProperty('--leaf-mark', '"SAMPLE · 가상 데이터"');
