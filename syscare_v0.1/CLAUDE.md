@@ -298,6 +298,7 @@ Files to update when contact details change:
 - 웹 전용 "PDF로 저장" 버튼(`#print-btn`, 공용 `.btn`)이 `window.print()`를 연다. 정적 PDF 내려받기 링크는 그대로 둔다
 - 쪽 번호: `@page doc`의 `@bottom-center`가 "- n / N -"을 찍고, 렌더 스크립트가 `is_sample`일 때 `@top-right`에 "SAMPLE · 가상 데이터"를 덧붙인다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
 - PDF 생성: 인쇄 CSS + puppeteer-core page.pdf(tools/build_report_pdf.js) → files/syscare-monthly-report-sample.pdf (A4 6쪽)
+- 보고서 표지 왼쪽 위와 각 쪽 머리에 고객사가 들어간다. 데이터의 `meta.customer_logo`(선택, 로고 파일 경로)가 있으면 표지에 로고, 없으면 상호(`meta.customer`)가 찍힌다. 고객용 생성기는 로고 파일을 결과 HTML 안에 넣는다
 - 로고(표식과 직접 그린 SYSCARE 글자)는 `python tools/logo.py`가 모든 페이지의 헤더·푸터와 `images/logo.svg`에 써넣는다. HTML의 로고 SVG를 손으로 고치지 않는다
 - 샘플 PDF는 `npm run build:report`로 다시 만든다(PDF 쪽 수가 쪽 묶음 수(샘플은 6)와 다르면 오류로 끝나고 기존 파일을 바꾸지 않는다). 이 명령이 `python tools/report_pages.py`까지 실행해 랜딩의 보고서 쪽 그림(images/report-*.webp)도 다시 만든다. 랜딩 머리칸의 구성도 SVG는 `python tools/hero_map.py syscare_v0.1/index.html`로 다시 만든다
 - 인쇄 여백: `@page` 여백은 0이고 여백은 `.doc-leaf` 안쪽 여백으로 만든다(인쇄 창의 여백 설정이 "기본"이든 "없음"이든 같은 결과). 쪽 번호와 견본 표시는 CSS 카운터와 변수로 쪽마다 용지 안에 찍는다. 장 하나가 한 쪽을 넘기지 않게 한다

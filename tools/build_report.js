@@ -174,6 +174,18 @@ async function main() {
     process.exit(1);
   }
 
+  // 고객사 로고(meta.customer_logo)가 파일 경로이면 결과가 단일 파일이 되도록 data URI로 바꿔 넣는다.
+  // 경로는 데이터 파일이 있는 폴더를 기준으로 푼다. 없으면 표지에 상호가 글자로 찍힌다.
+  const logo = data.meta.customer_logo;
+  if (logo && !/^data:/.test(logo)) {
+    const logoFile = path.resolve(path.dirname(args.data), logo);
+    const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' };
+    const type = types[path.extname(logoFile).toLowerCase()];
+    if (!fs.existsSync(logoFile)) throw new Error('고객사 로고 파일이 없습니다: ' + logoFile);
+    if (!type) throw new Error('고객사 로고는 png, jpg, svg, webp, gif 파일이어야 합니다: ' + logoFile);
+    data.meta.customer_logo = `data:${type};base64,` + fs.readFileSync(logoFile).toString('base64');
+  }
+
   fs.mkdirSync(args.out, { recursive: true });
   const htmlFile = path.join(args.out, 'report.html');
   const pdfFile = path.join(args.out, 'report.pdf');

@@ -19,7 +19,8 @@ npm run report -- --data D:/고객/2026-07.json --out D:/고객/2026-07
 ## meta(모두 필수)
 | 키 | 내용 |
 |---|---|
-| customer | 고객사 이름 |
+| customer | 고객사 이름. 표지 왼쪽 위와 각 쪽의 머리에 찍힌다 |
+| customer_logo | 선택. 고객사 로고 파일 경로(데이터 파일 기준 상대 경로, png·jpg·svg·webp·gif). 있으면 표지 왼쪽 위에 상호 대신 로고가 들어가고, 파일은 결과 HTML 안에 포함된다 |
 | report_period | 보고 기간 표기(예: 2026.06.01 ~ 2026.06.30) |
 | period_label | 제목용 기간(예: 2026년 6월) |
 | report_number | 보고서 번호 |

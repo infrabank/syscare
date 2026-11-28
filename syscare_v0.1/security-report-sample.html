@@ -576,7 +576,10 @@
         <!-- 0. 표지 -->
         <section class="doc-leaf cover">
             ${m.is_sample ? '<div class="watermark" aria-hidden="true">SAMPLE</div>' : ''}
-            <p class="doc-brand">SYSCARE</p>
+            <div class="doc-top">
+                <p class="doc-client">${m.customer}</p>
+                <p class="doc-brand">SYSCARE</p>
+            </div>
             <h1 class="doc-title">월간 전산 유지보수 보고서</h1>
             <p class="doc-para doc-subtitle">인프라 상태 · 수행 내역 · 위험 · 다음 조치</p>
             <table class="doc-table doc-meta">
@@ -873,6 +876,22 @@
             });
         });
         sheet.style.setProperty('--leaf-total', '"' + sheet.querySelectorAll('.doc-leaf').length + '"');
+        // 고객사 로고가 있으면 표지의 상호 글자를 로고 그림으로 바꾼다(상호는 대체 문구로 남는다)
+        if (m.customer_logo) {
+            const logo = new Image();
+            logo.src = m.customer_logo;
+            logo.alt = m.customer;
+            sheet.querySelector('.doc-client').replaceChildren(logo);
+        }
+
+        // 표지를 뺀 각 쪽의 머리 왼쪽에 고객사 이름을 찍는다(인쇄 전용)
+        sheet.querySelectorAll('.doc-leaf:not(.cover)').forEach(leaf => {
+            const head = document.createElement('p');
+            head.className = 'leaf-client';
+            head.textContent = m.customer;
+            leaf.prepend(head);
+        });
+
         // 실고객 문서(is_sample=false)에서는 견본 표시를 찍지 않는다
         if (m.is_sample) sheet.style.setProperty('--leaf-mark', '"SAMPLE · 가상 데이터"');
 

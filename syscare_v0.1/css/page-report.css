@@ -221,11 +221,14 @@
 
 /* 표지 */
 .cover { min-height: 640px; display: flex; flex-direction: column; overflow: hidden; }
-.doc-brand {
-    text-align: center;
-    font-size: 1rem; font-weight: 600;
-    letter-spacing: 0.42em; text-indent: 0.42em;
-}
+/* 표지 상단: 왼쪽에 고객사(로고가 있으면 로고, 없으면 상호), 오른쪽에 작성 주체 */
+.doc-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--doc-hair); }
+.doc-sheet .doc-client { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+/* 높이를 정해 두어 크기 정보가 없는 SVG 로고도 보이게 한다 */
+.doc-client img { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; object-position: left center; }
+.doc-brand { flex: none; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.32em; color: var(--doc-soft); }
+/* 각 쪽 머리의 고객사 이름: 인쇄에서만 보인다 */
+.leaf-client { display: none; }
 .cover .doc-title { margin-top: 112px; }
 .doc-para.doc-subtitle { margin: 0 0 64px; text-align: center; color: var(--doc-soft); letter-spacing: 0.02em; }
 .cover .doc-meta { width: 100%; max-width: 440px; margin: 0 auto 56px; }
@@ -362,6 +365,9 @@
         position: absolute; font-size: 8.5pt; line-height: 1; color: #4a5059;
     }
     .doc-leaf::before { content: var(--leaf-mark, ""); top: 8.5mm; right: 18mm; }
+    .doc-sheet .leaf-client { display: block; position: absolute; top: 8.5mm; left: 18mm; font-size: 8.5pt; line-height: 1; color: #4a5059; }
+    .doc-sheet .doc-client { font-size: 13pt; }
+    .doc-client img { height: 12mm; max-width: 60mm; }
     .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 9.5mm; text-align: center; }
 
     .doc-title {
