@@ -67,7 +67,15 @@ section, h2[id] { scroll-margin-top: 84px; }
     height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 0 var(--pad);
 }
-.header-logo { font-weight: 700; font-size: min(1.125rem, 20px); letter-spacing: 0.08em; text-decoration: none; }
+/* 로고: 체크된 점검 칸 + 낱말. 체크는 칸의 오른쪽 위 모서리를 넘어 나간다 */
+.header-logo, .site-footer .name { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; }
+.header-logo { font-size: min(1.125rem, 20px); min-height: 44px; }
+.logo-mark { flex: none; width: 1.45em; height: 1.45em; fill: none; stroke-linecap: square; stroke-linejoin: miter; overflow: visible; }
+.logo-mark rect { stroke: currentColor; stroke-width: 2; }
+.logo-mark path { stroke: var(--ok); stroke-width: 3; }
+.logo-word { font-weight: 400; letter-spacing: 0.1em; line-height: 1; }
+.logo-word b { font-weight: 700; }
+.site-footer .logo-mark path { stroke: #6FCF9A; }
 .site-nav { display: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .header-phone {
@@ -260,7 +268,7 @@ section, h2[id] { scroll-margin-top: 84px; }
 
 /* ── Footer ─────────────────────────────────────────────── */
 .site-footer { background-color: var(--ink-deep); color: #B9C0CF; padding-top: 36px; padding-bottom: 40px; font-size: 0.9375rem; }
-.site-footer .name { font-weight: 600; font-size: 1.125rem; color: var(--paper); letter-spacing: 0.02em; }
+.site-footer .name { font-size: 1.125rem; color: var(--paper); }
 .site-footer ul { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .site-footer ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); font-weight: 500; text-decoration: none; }
 .site-footer ul a:hover, .site-footer p a:hover { text-decoration: underline; }
