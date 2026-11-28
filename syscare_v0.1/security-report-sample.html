@@ -224,7 +224,8 @@
         ]
     };
 
-    /* ================= 렌더링 ================= */
+    /* ================= 렌더링 =================
+       용지 마크업은 계약서식 부품(.doc-title, .doc-section, .doc-article, .doc-para, .doc-item, .doc-table, .doc-meta, .doc-ledger, .doc-sign)을 쓴다. */
     const STATUS = {
         ok:     { cls: "b-ok",     label: "정상" },
         watch:  { cls: "b-watch",  label: "관찰" },
@@ -234,91 +235,93 @@
     };
     const badge = s => `<span class="badge ${STATUS[s].cls}">${STATUS[s].label}</span>`;
     const sev = s => `<span class="sev ${s === '높음' ? 'sev-high' : s === '중간' ? 'sev-mid' : 'sev-low'}">${s}</span>`;
-
-    function pageFoot(m, label) {
-        return `<div class="page-foot"><span>${m.customer} · ${m.period_label} 월간 전산 유지보수 보고서</span><span>${m.report_number} · ${m.document_class} · ${label}</span></div>`;
-    }
+    const items = list => list.map((t, i) => `<div class="doc-item"><span>${i + 1}.</span><span>${t}</span></div>`).join('');
 
     function render() {
         const m = REPORT_DATA.meta;
         const d = REPORT_DATA;
         const html = `
+        <div class="report-tools web-only">
+            <p>인쇄 창에서 대상을 &ldquo;PDF로 저장&rdquo;으로 고르면 아래 용지가 A4 9쪽 PDF가 됩니다.</p>
+            <button type="button" class="btn btn-primary" id="print-btn">PDF로 저장</button>
+        </div>
+        <div class="doc-sheet doc-page" aria-label="월간 전산 유지보수 보고서 용지">
+
         <!-- 0. 표지 -->
-        <section class="doc-page cover">
+        <section class="doc-leaf cover">
             ${m.is_sample ? '<div class="watermark" aria-hidden="true">SAMPLE</div>' : ''}
-            <div class="brand">SYSCARE</div>
+            <p class="doc-brand">SYSCARE</p>
             <h1 class="doc-title">월간 전산 유지보수 보고서</h1>
-            <p class="doc-sub">인프라 상태 · 수행 내역 · 위험 · 다음 조치</p>
-            <dl class="cover-meta">
-                <div><dt>고객사</dt><dd>${m.customer}</dd></div>
-                <div><dt>보고 기간</dt><dd>${m.report_period}</dd></div>
-                <div><dt>보고서 번호</dt><dd>${m.report_number}</dd></div>
-                <div><dt>작성일</dt><dd>${m.issue_date}</dd></div>
-                <div><dt>작성자</dt><dd>${m.author}</dd></div>
-                <div><dt>문서 등급</dt><dd>${m.document_class}</dd></div>
-                <div><dt>버전</dt><dd>${m.document_version}</dd></div>
-            </dl>
-            <p class="cover-note">
+            <p class="doc-para doc-subtitle">인프라 상태 · 수행 내역 · 위험 · 다음 조치</p>
+            <table class="doc-table doc-meta">
+                <tbody>
+                    <tr><th scope="row">고객사</th><td>${m.customer}</td></tr>
+                    <tr><th scope="row">보고 기간</th><td>${m.report_period}</td></tr>
+                    <tr><th scope="row">보고서 번호</th><td>${m.report_number}</td></tr>
+                    <tr><th scope="row">작성일</th><td>${m.issue_date}</td></tr>
+                    <tr><th scope="row">작성자</th><td>${m.author}</td></tr>
+                    <tr><th scope="row">문서 등급</th><td>${m.document_class}</td></tr>
+                    <tr><th scope="row">버전</th><td>${m.document_version}</td></tr>
+                </tbody>
+            </table>
+            <p class="doc-cover-note">
                 ${m.is_sample ? '본 문서는 SYSCARE 월간 유지보수 보고서의 형식을 설명하기 위한 가상 샘플입니다. 회사명·장비명·수치·장애 내역은 실제 고객 데이터가 아닙니다.<br>' : ''}
                 문의: SYSCARE · 010-3861-8079 · jhw@mlkit.co.kr
             </p>
         </section>
 
         <!-- 1. 경영 요약 -->
-        <section class="doc-page">
-            <h2 class="sec-title">1. 경영 요약</h2>
-            <p class="sec-caption">이 페이지만으로 현재 상태와 필요한 결정을 파악할 수 있습니다.</p>
+        <section class="doc-leaf">
+            <h2 class="doc-section">1. 경영 요약</h2>
+            <p class="doc-para">이 페이지만으로 현재 상태와 필요한 결정을 파악할 수 있습니다.</p>
 
-            <h3 class="sub-title">1.1 종합 상태</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th style="width:22%">영역</th><th style="width:20%" class="ctr">상태</th><th>핵심 판단</th></tr></thead>
+            <h3 class="doc-article">1.1 종합 상태</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th style="width:22%">영역</th><th style="width:22%">상태</th><th>핵심 판단</th></tr></thead>
                 <tbody>${d.overall.map(r => `<tr><td><strong>${r.area}</strong></td><td class="ctr">${badge(r.status)}</td><td>${r.note}</td></tr>`).join('')}</tbody>
-            </table></div>
+            </table>
 
-            <h3 class="sub-title">1.2 이번 달 핵심 요약</h3>
-            <div class="avoid-break"><table>
-                <tbody>${d.highlights.map((h, i) => `<tr><td style="width:36px" class="ctr">${i + 1}</td><td>${h}</td></tr>`).join('')}</tbody>
-            </table></div>
+            <h3 class="doc-article">1.2 이번 달 핵심 요약</h3>
+            ${items(d.highlights)}
 
-            <h3 class="sub-title">1.3 주요 위험 (최대 3건)</h3>
-            <div class="avoid-break"><table class="resp">
-                <thead><tr><th style="width:14%">우선순위</th><th style="width:28%">위험</th><th style="width:26%">업무 영향</th><th>권고</th></tr></thead>
+            <h3 class="doc-article">1.3 주요 위험 (최대 3건)</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:14%">우선순위</th><th style="width:28%">위험</th><th style="width:26%">업무 영향</th><th>권고</th></tr></thead>
                 <tbody>${d.risks.map(r => `<tr>
-                    <td data-label="우선순위">${sev(r.severity)}</td>
+                    <td class="ctr" data-label="우선순위">${sev(r.severity)}</td>
                     <td class="td-main" data-label="위험">${r.subject}</td>
                     <td data-label="업무 영향">${r.impact}</td>
                     <td data-label="권고">${r.recommendation}</td>
                 </tr>`).join('')}</tbody>
-            </table></div>
+            </table>
 
-            <h3 class="sub-title">1.4 고객 결정사항</h3>
-            <div class="avoid-break"><table class="resp">
-                <thead><tr><th style="width:30%">결정 요청</th><th style="width:20%">권장 기한</th><th>선택안</th></tr></thead>
+            <h3 class="doc-article">1.4 고객 결정사항</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:30%">결정 요청</th><th style="width:20%">권장 기한</th><th>선택안</th></tr></thead>
                 <tbody>${d.decisions.map(r => `<tr>
                     <td class="td-main" data-label="결정 요청">${r.subject}</td>
                     <td data-label="권장 기한">${r.due_date}</td>
                     <td data-label="선택안">${r.options}</td>
                 </tr>`).join('')}</tbody>
-            </table></div>
-            ${pageFoot(m, '경영 요약')}
+            </table>
         </section>
 
         <!-- 2. 서비스 수행 현황 -->
-        <section class="doc-page">
-            <h2 class="sec-title">2. 서비스 수행 현황</h2>
-            <p class="sec-caption">${m.is_sample ? '아래 수치는 가상 데이터입니다.' : ''}</p>
+        <section class="doc-leaf">
+            <h2 class="doc-section">2. 서비스 수행 현황</h2>
+            ${m.is_sample ? '<p class="doc-para">아래 수치는 가상 데이터입니다.</p>' : ''}
 
-            <h3 class="sub-title">2.1 월간 활동 요약</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th>구분</th><th class="num">건수</th><th class="num">완료</th><th class="num">진행</th><th>비고</th></tr></thead>
+            <h3 class="doc-article">2.1 월간 활동 요약</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th>구분</th><th>건수</th><th>완료</th><th>진행</th><th>비고</th></tr></thead>
                 <tbody>${d.activity_summary.map(r => `<tr>
-                    <td><strong>${r.category}</strong></td><td class="num">${r.count}</td><td class="num">${r.done}</td><td class="num">${r.open}</td><td>${r.note}</td>
+                    <td><strong>${r.category}</strong></td><td class="amount">${r.count}</td><td class="amount">${r.done}</td><td class="amount">${r.open}</td><td>${r.note}</td>
                 </tr>`).join('')}</tbody>
-            </table></div>
+            </table>
 
-            <h3 class="sub-title">2.2 주요 처리 내역</h3>
-            <table class="resp">
-                <thead><tr><th style="width:10%">일자</th><th style="width:14%">대상</th><th style="width:20%">요청·증상</th><th style="width:18%">원인</th><th style="width:22%">조치</th><th style="width:10%" class="ctr">상태</th></tr></thead>
+            <h3 class="doc-article">2.2 주요 처리 내역</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:10%">일자</th><th style="width:14%">대상</th><th style="width:20%">요청·증상</th><th style="width:18%">원인</th><th style="width:22%">조치</th><th style="width:10%">상태</th></tr></thead>
                 <tbody>${d.tickets.map(r => `<tr>
                     <td data-label="일자">${r.date}</td>
                     <td class="td-main" data-label="대상">${r.target}</td>
@@ -328,88 +331,94 @@
                     <td class="ctr" data-label="상태">${r.status}</td>
                 </tr>`).join('')}</tbody>
             </table>
-            ${pageFoot(m, '수행 현황')}
         </section>
 
         <!-- 3. 점검 대상과 자산 현황 (웹: 기본 접힘) -->
-        <section class="doc-page detail-sec">
-            <h2 class="sec-title">3. 점검 대상과 자산 현황</h2>
-            <p class="sec-caption">SYSCARE가 이번 달 점검·관리한 범위입니다.</p>
+        <section class="doc-leaf detail-sec">
+            <h2 class="doc-section">3. 점검 대상과 자산 현황</h2>
+            <p class="doc-para">SYSCARE가 이번 달 점검·관리한 범위입니다.</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-assets">자산 현황 상세 펼치기</button>
             <div class="sec-body" id="sec-body-assets">
-            <h3 class="sub-title">3.1 관리 대상 요약</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th>자산 유형</th><th class="num">수량</th><th class="num">점검 대상</th><th>비고</th></tr></thead>
-                <tbody>${d.assets.map(r => `<tr><td><strong>${r.type}</strong></td><td class="num">${r.count}</td><td class="num">${r.inspected}</td><td>${r.note}</td></tr>`).join('')}</tbody>
-            </table></div>
+            <h3 class="doc-article">3.1 관리 대상 요약</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th>자산 유형</th><th>수량</th><th>점검 대상</th><th>비고</th></tr></thead>
+                <tbody>${d.assets.map(r => `<tr><td><strong>${r.type}</strong></td><td class="amount">${r.count}</td><td class="amount">${r.inspected}</td><td>${r.note}</td></tr>`).join('')}</tbody>
+            </table>
 
-            <h3 class="sub-title">3.2 전월 대비 변동 내역</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th>구분</th><th class="num">변경 전</th><th class="num">변경 후</th><th>사유</th></tr></thead>
+            <h3 class="doc-article">3.2 전월 대비 변동 내역</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th>구분</th><th>변경 전</th><th>변경 후</th><th>사유</th></tr></thead>
                 <tbody>${d.asset_changes.length
-                    ? d.asset_changes.map(r => `<tr><td><strong>${r.item}</strong></td><td class="num">${r.before}</td><td class="num">${r.after}</td><td>${r.reason}</td></tr>`).join('')
+                    ? d.asset_changes.map(r => `<tr><td><strong>${r.item}</strong></td><td class="amount">${r.before}</td><td class="amount">${r.after}</td><td>${r.reason}</td></tr>`).join('')
                     : '<tr><td colspan="4">변동 없음</td></tr>'}</tbody>
-            </table></div>
+            </table>
             </div>
-            ${pageFoot(m, '자산 현황')}
         </section>
 
         <!-- 4. 인프라 상태 상세 (웹: 기본 접힘) -->
-        <section class="doc-page detail-sec">
-            <h2 class="sec-title">4. 인프라 상태 상세</h2>
-            <p class="sec-caption">${m.inspection_basis}</p>
+        <section class="doc-leaf detail-sec">
+            <h2 class="doc-section">4. 인프라 상태 상세</h2>
+            <p class="doc-para">${m.inspection_basis}</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-infra">인프라 상태 상세 펼치기</button>
             <div class="sec-body" id="sec-body-infra">
-            <h3 class="sub-title">4.1 서버·가상화</h3>
-            <table class="resp">
-                <thead><tr><th style="width:20%">대상</th><th style="width:14%" class="ctr">상태</th><th class="num" style="width:10%">CPU</th><th class="num" style="width:12%">메모리</th><th class="num" style="width:14%">디스크</th><th>핵심 내용</th></tr></thead>
+            <h3 class="doc-article">4.1 서버·가상화</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:20%">대상</th><th style="width:16%">상태</th><th style="width:10%">CPU</th><th style="width:12%">메모리</th><th style="width:14%">디스크</th><th>핵심 내용</th></tr></thead>
                 <tbody>${d.servers.map(r => `<tr>
                     <td class="td-main" data-label="대상">${r.host}</td>
                     <td class="ctr" data-label="상태">${badge(r.status)}</td>
-                    <td class="num" data-label="CPU">${r.cpu}</td>
-                    <td class="num" data-label="메모리">${r.mem}</td>
-                    <td class="num" data-label="디스크">${r.disk}</td>
+                    <td class="amount" data-label="CPU">${r.cpu}</td>
+                    <td class="amount" data-label="메모리">${r.mem}</td>
+                    <td class="amount" data-label="디스크">${r.disk}</td>
                     <td data-label="핵심 내용">${r.note}</td>
                 </tr>`).join('')}</tbody>
             </table>
 
-            <h3 class="sub-title">4.2 네트워크·방화벽</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th style="width:26%">항목</th><th style="width:16%" class="ctr">상태</th><th>결과</th><th style="width:20%">조치</th></tr></thead>
-                <tbody>${d.network.map(r => `<tr><td><strong>${r.item}</strong></td><td class="ctr">${badge(r.status)}</td><td>${r.result}</td><td>${r.action}</td></tr>`).join('')}</tbody>
-            </table></div>
+            <h3 class="doc-article">4.2 네트워크·방화벽</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:26%">항목</th><th style="width:18%">상태</th><th>결과</th><th style="width:20%">조치</th></tr></thead>
+                <tbody>${d.network.map(r => `<tr>
+                    <td class="td-main" data-label="항목">${r.item}</td>
+                    <td class="ctr" data-label="상태">${badge(r.status)}</td>
+                    <td data-label="결과">${r.result}</td>
+                    <td data-label="조치">${r.action}</td>
+                </tr>`).join('')}</tbody>
+            </table>
 
-            <h3 class="sub-title">4.3 계정·권한·보안</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th style="width:26%">항목</th><th style="width:16%" class="ctr">상태</th><th>결과</th></tr></thead>
-                <tbody>${d.security.map(r => `<tr><td><strong>${r.item}</strong></td><td class="ctr">${badge(r.status)}</td><td>${r.result}</td></tr>`).join('')}</tbody>
-            </table></div>
+            <h3 class="doc-article">4.3 계정·권한·보안</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:26%">항목</th><th style="width:18%">상태</th><th>결과</th></tr></thead>
+                <tbody>${d.security.map(r => `<tr>
+                    <td class="td-main" data-label="항목">${r.item}</td>
+                    <td class="ctr" data-label="상태">${badge(r.status)}</td>
+                    <td data-label="결과">${r.result}</td>
+                </tr>`).join('')}</tbody>
+            </table>
             </div>
-            ${pageFoot(m, '인프라 상태')}
         </section>
 
         <!-- 5. 백업·복구검증 -->
-        <section class="doc-page">
-            <h2 class="sec-title">5. 백업·복구검증</h2>
-            <p class="sec-caption">백업 성공과 복구 가능성은 별도로 검증합니다.</p>
+        <section class="doc-leaf">
+            <h2 class="doc-section">5. 백업·복구검증</h2>
+            <p class="doc-para">백업 성공과 복구 가능성은 별도로 검증합니다.</p>
 
-            <h3 class="sub-title">5.1 백업 작업 현황</h3>
-            <table class="resp">
-                <thead><tr><th style="width:18%">백업 작업</th><th style="width:15%">대상</th><th style="width:9%">주기</th><th class="num" style="width:9%">성공</th><th class="num" style="width:9%">실패</th><th style="width:16%">최근 성공</th><th class="ctr" style="width:12%">상태</th></tr></thead>
+            <h3 class="doc-article">5.1 백업 작업 현황</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:18%">백업 작업</th><th style="width:15%">대상</th><th style="width:9%">주기</th><th style="width:9%">성공</th><th style="width:9%">실패</th><th style="width:16%">최근 성공</th><th style="width:14%">상태</th></tr></thead>
                 <tbody>${d.backup_jobs.map(r => `<tr>
                     <td class="td-main" data-label="백업 작업">${r.job}</td>
                     <td data-label="대상">${r.target}</td>
                     <td data-label="주기">${r.schedule}</td>
-                    <td class="num" data-label="성공">${r.success}</td>
-                    <td class="num" data-label="실패">${r.failure}</td>
+                    <td class="amount" data-label="성공">${r.success}</td>
+                    <td class="amount" data-label="실패">${r.failure}</td>
                     <td data-label="최근 성공">${r.last_success}</td>
                     <td class="ctr" data-label="상태">${badge(r.status)}</td>
                 </tr>`).join('')}</tbody>
             </table>
 
-            <h3 class="sub-title">5.2 실패 작업 상세</h3>
-            <table class="resp">
-                <thead><tr><th style="width:10%">일시</th><th style="width:18%">작업</th><th style="width:18%">원인</th><th style="width:14%">재처리</th><th style="width:10%">결과</th><th>재발 방지</th></tr></thead>
+            <h3 class="doc-article">5.2 실패 작업 상세</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:10%">일시</th><th style="width:18%">작업</th><th style="width:18%">원인</th><th style="width:14%">재처리</th><th style="width:10%">결과</th><th>재발 방지</th></tr></thead>
                 <tbody>${d.backup_failures.length
                     ? d.backup_failures.map(r => `<tr>
                         <td data-label="일시">${r.when}</td>
@@ -422,32 +431,31 @@
                     : '<tr><td colspan="6">해당 없음</td></tr>'}</tbody>
             </table>
 
-            <h3 class="sub-title">5.3 복구 테스트</h3>
-            <table class="resp">
-                <thead><tr><th style="width:14%">테스트 일자</th><th style="width:16%">대상</th><th style="width:20%">복구 유형</th><th style="width:18%">목표</th><th class="num" style="width:14%">실제 시간</th><th>검증 결과</th></tr></thead>
+            <h3 class="doc-article">5.3 복구 테스트</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:14%">테스트 일자</th><th style="width:16%">대상</th><th style="width:20%">복구 유형</th><th style="width:18%">목표</th><th style="width:14%">실제 시간</th><th>검증 결과</th></tr></thead>
                 <tbody>${d.restore_tests.map(r => `<tr>
                     <td data-label="테스트 일자">${r.date}</td>
                     <td class="td-main" data-label="대상">${r.target}</td>
                     <td data-label="복구 유형">${r.type}</td>
                     <td data-label="목표">${r.goal}</td>
-                    <td class="num" data-label="실제 시간">${r.actual}</td>
+                    <td class="amount" data-label="실제 시간">${r.actual}</td>
                     <td data-label="검증 결과">${r.result}</td>
                 </tr>`).join('')}</tbody>
             </table>
 
-            <h3 class="sub-title">5.4 복구 판단</h3>
-            <div class="callout avoid-break">${d.restore_verdict.map(v => `<div>· ${v}</div>`).join('')}</div>
-            ${pageFoot(m, '백업·복구검증')}
+            <h3 class="doc-article">5.4 복구 판단</h3>
+            <div class="doc-closing">${d.restore_verdict.map(v => `<div class="doc-item"><span>-</span><span>${v}</span></div>`).join('')}</div>
         </section>
 
         <!-- 6. 수명·만료·예산 계획 (웹: 기본 접힘) -->
-        <section class="doc-page detail-sec">
-            <h2 class="sec-title">6. 수명·만료·예산 계획</h2>
-            <p class="sec-caption">예산 등급: 즉시 · 3개월 이내 · 6개월 이내 · 차년도 계획 (가격 미확정 항목은 "견적 필요")</p>
+        <section class="doc-leaf detail-sec">
+            <h2 class="doc-section">6. 수명·만료·예산 계획</h2>
+            <p class="doc-para">예산 등급: 즉시 · 3개월 이내 · 6개월 이내 · 차년도 계획 (가격 미확정 항목은 "견적 필요")</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
             <div class="sec-body" id="sec-body-lifecycle">
-            <table class="resp">
-                <thead><tr><th style="width:14%">항목</th><th style="width:12%">대상</th><th style="width:13%">예정일</th><th style="width:18%">영향</th><th style="width:13%">권고 시점</th><th>예상 조치</th></tr></thead>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:14%">항목</th><th style="width:12%">대상</th><th style="width:13%">예정일</th><th style="width:18%">영향</th><th style="width:13%">권고 시점</th><th>예상 조치</th></tr></thead>
                 <tbody>${d.lifecycle.map(r => `<tr>
                     <td class="td-main" data-label="항목">${r.item}</td>
                     <td data-label="대상">${r.target}</td>
@@ -458,17 +466,16 @@
                 </tr>`).join('')}</tbody>
             </table>
             </div>
-            ${pageFoot(m, '수명·만료·예산')}
         </section>
 
         <!-- 7. 미결 과제와 개선계획 -->
-        <section class="doc-page">
-            <h2 class="sec-title">7. 미결 과제·다음 계획</h2>
-            <p class="sec-caption">미결 과제는 담당·기한·차단 요인까지 추적합니다.</p>
+        <section class="doc-leaf">
+            <h2 class="doc-section">7. 미결 과제·다음 계획</h2>
+            <p class="doc-para">미결 과제는 담당·기한·차단 요인까지 추적합니다.</p>
 
-            <h3 class="sub-title">7.1 미결 과제</h3>
-            <table class="resp">
-                <thead><tr><th style="width:9%">번호</th><th style="width:24%">항목</th><th style="width:11%" class="ctr">위험도</th><th style="width:12%">담당</th><th style="width:11%">목표일</th><th style="width:13%">상태</th><th>차단 요인</th></tr></thead>
+            <h3 class="doc-article">7.1 미결 과제</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th style="width:9%">번호</th><th style="width:24%">항목</th><th style="width:11%">위험도</th><th style="width:12%">담당</th><th style="width:11%">목표일</th><th style="width:13%">상태</th><th>차단 요인</th></tr></thead>
                 <tbody>${d.open_items.map(r => `<tr>
                     <td data-label="번호">${r.id}</td>
                     <td class="td-main" data-label="항목">${r.subject}</td>
@@ -480,37 +487,48 @@
                 </tr>`).join('')}</tbody>
             </table>
 
-            <h3 class="sub-title">7.2 다음 달 계획 (최대 5개)</h3>
-            <div class="avoid-break"><table>
-                <tbody>${d.next_plans.map((p, i) => `<tr><td style="width:36px" class="ctr">${i + 1}</td><td>${p}</td></tr>`).join('')}</tbody>
-            </table></div>
-            ${pageFoot(m, '미결 과제·계획')}
+            <h3 class="doc-article">7.2 다음 달 계획 (최대 5개)</h3>
+            ${items(d.next_plans)}
         </section>
 
         <!-- 8. 고객 확인·승인 -->
-        <section class="doc-page">
-            <h2 class="sec-title">8. 고객 확인·승인</h2>
-            <p class="sec-caption">아래 항목은 고객사의 회신이 필요한 내용입니다. 이 문서의 확인란은 서면 기록용이며 전자 승인 기능이 아닙니다.</p>
+        <section class="doc-leaf">
+            <h2 class="doc-section">8. 고객 확인·승인</h2>
+            <p class="doc-para">아래 항목은 고객사의 회신이 필요한 내용입니다. 이 문서의 확인란은 서면 기록용이며 전자 승인 기능이 아닙니다.</p>
 
-            <h3 class="sub-title">8.1 고객 확인사항</h3>
-            <div class="avoid-break"><table>
-                <thead><tr><th style="width:34%">항목</th><th>고객 답변 (해당 항목에 표시)</th></tr></thead>
+            <h3 class="doc-article">8.1 고객 확인사항</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th style="width:34%">항목</th><th>고객 답변 (해당 항목에 표시)</th></tr></thead>
                 <tbody>${d.confirmations.map(r => `<tr><td><strong>${r.item}</strong></td><td>${r.options}</td></tr>`).join('')}</tbody>
-            </table></div>
+            </table>
 
-            <h3 class="sub-title">8.2 확인 영역</h3>
-            <dl class="sign-box avoid-break">
-                <div><dt>고객 담당자</dt><dd></dd></div>
-                <div><dt>확인일</dt><dd></dd></div>
-                <div><dt>의견</dt><dd></dd></div>
-            </dl>
-            ${pageFoot(m, '고객 확인')}
-        </section>`;
+            <h3 class="doc-article">8.2 확인 영역</h3>
+            <div class="doc-closing">
+            <table class="doc-table doc-sign">
+                <tbody>
+                    <tr><th scope="row">고객 담당자</th><td></td><td class="doc-seal">(인)</td></tr>
+                    <tr><th scope="row">확인일</th><td colspan="2"></td></tr>
+                    <tr class="tall"><th scope="row">의견</th><td colspan="2"></td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+        </div>`;
 
-        document.getElementById('report').innerHTML = html;
+        const root = document.getElementById('report');
+        root.innerHTML = html;
+
+        // 견본이면 쪽마다 위 오른쪽에 견본 표시를 찍는다. 실고객 문서(is_sample=false)에서는 찍지 않는다
+        if (m.is_sample) {
+            const st = document.createElement('style');
+            st.textContent = '@page doc { @top-right { content: "SAMPLE · 가상 데이터"; font-family: "함초롬바탕", "바탕", Batang, serif; font-size: 9pt; color: #333; } }';
+            document.head.appendChild(st);
+        }
+
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
 
         // 웹: 접힌 기술 상세 섹션 펼치기
-        document.getElementById('report').addEventListener('click', e => {
+        root.addEventListener('click', e => {
             const btn = e.target.closest('.sec-toggle');
             if (btn) {
                 btn.closest('.detail-sec').classList.add('open');

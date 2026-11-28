@@ -290,13 +290,16 @@ Files to update when contact details change:
 - admin-bookings.html (emergency contact)
 - security-report-sample.html (표지 cover-note — 연락처는 표지에만 1회 표기)
 
-### Monthly Report Template (security-report-sample.html, 2026-07 재설계)
+### Monthly Report Template (security-report-sample.html, 2026-07 재설계, 2026-11 계약서식 용지)
 - 데이터 기반 템플릿: 페이지 내 `REPORT_DATA` 객체만 월별로 교체하면 웹·PDF 동시 생성
 - 구성(고정): 표지 → 1.경영 요약 → 2.수행 현황 → 3.자산 → 4.인프라 상세 → 5.백업·복구검증 → 6.수명·만료 → 7.미결 과제 → 8.고객 확인 (A4 9페이지)
 - 웹에서는 3·4·6장이 기본 접힘(.detail-sec), 인쇄 시 자동 펼침 — 이 동작을 제거하지 말 것
-- PDF 생성: 인쇄 CSS + puppeteer page.pdf (headerTemplate/footerTemplate로 페이지 번호) → files/syscare-monthly-report-sample.pdf
+- 용지: my-auction의 채워서 PDF로 저장하는 서류(계약서식 `.doc-sheet`)와 같은 모양. 마크업은 `.doc-title`, `.doc-section`, `.doc-article`, `.doc-para`, `.doc-item`, `.doc-table`(`.doc-meta`, `.doc-ledger`, `.doc-sign`)이고 규칙은 `css/page-report.css`에 있다. 용지 안에서는 먹과 회색만 쓴다
+- 웹 전용 "PDF로 저장" 버튼(`#print-btn`, 공용 `.btn`)이 `window.print()`를 연다. 정적 PDF 내려받기 링크는 그대로 둔다
+- 쪽 번호: `@page doc`의 `@bottom-center`가 "- n / N -"을 찍고, 렌더 스크립트가 `is_sample`일 때 `@top-right`에 "SAMPLE · 가상 데이터"를 덧붙인다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
+- PDF 생성: 인쇄 CSS + puppeteer page.pdf → files/syscare-monthly-report-sample.pdf (A4 9쪽)
 - 샘플에는 SAMPLE 워터마크·가상 데이터 고지 필수. 실고객 데이터로 쓸 때 meta.is_sample=false
-- 상태 표기는 색+아이콘+텍스트 배지(정상/관찰/주의/조치 필요/긴급) — 색상만으로 구분 금지
+- 상태 표기는 기호+텍스트 배지(정상/관찰/주의/조치 필요/긴급)이며 색이 아니라 테두리 굵기와 먹 채움으로 단계를 나눈다. 색상만으로 구분 금지
 - 보고서 본문에 상담 CTA·연락처 반복 금지 (웹 전용 .web-only 영역에만)
 - privacy.html (개인정보 보호책임자 연락처)
 

@@ -139,9 +139,9 @@
       "name": "상태 배지(보고서 종이)",
       "kind": "chip",
       "refersTo": "status-badge",
-      "description": "보고서 종이 안의 다섯 단계 배지. 각진 테두리 칸이며 녹색은 정상, 붉은색은 조치 필요와 긴급에만 쓰고 나머지는 잉크색 테두리와 음영으로 나눈다.",
+      "description": "보고서 용지(계약서식) 안의 다섯 단계 배지. 먹과 회색만 쓰고 기호, 낱말, 테두리 굵기, 먹 채움으로 심각도를 나눈다. 정상은 1px 회색, 관찰은 1px 먹과 옅은 회색 바탕, 주의는 2px, 조치 필요는 3px, 긴급은 먹 바탕에 흰 글자.",
       "html": "<span class=\"ds-badge ds-badge-ok\">정상</span> <span class=\"ds-badge ds-badge-watch\">관찰</span> <span class=\"ds-badge ds-badge-warn\">주의</span> <span class=\"ds-badge ds-badge-action\">조치 필요</span> <span class=\"ds-badge ds-badge-crit\">긴급</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; padding: 2px 8px; border: 1.5px solid var(--ink, #14213D); background: #fff; color: var(--ink, #14213D); white-space: nowrap; } .ds-badge-ok { color: var(--ok, #1F6F4A); border-color: var(--ok, #1F6F4A); } .ds-badge-watch { color: var(--ink-soft, #46506A); border-color: var(--ink-soft, #46506A); background: var(--paper-shade, #F1EFE7); } .ds-badge-warn { border-width: 3px; padding: 0 6px; } .ds-badge-action { color: var(--seal, #C8102E); border-color: var(--seal, #C8102E); } .ds-badge-crit { color: var(--paper, #FBFAF6); background: var(--seal, #C8102E); border-color: var(--seal, #C8102E); }"
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85em; font-weight: 700; padding: 0 7px; border: 1px solid #9aa1ab; background: #fff; color: #111417; white-space: nowrap; } .ds-badge-ok { color: #4a5059; font-weight: 400; } .ds-badge-watch { border-color: #1d2126; background: #f1f2f4; } .ds-badge-warn { border: 2px solid #1d2126; padding: 0 6px; } .ds-badge-action { border: 3px solid #1d2126; padding: 0 5px; font-weight: 900; } .ds-badge-crit { border: 3px solid #1d2126; padding: 0 5px; font-weight: 900; background: #1d2126; color: #fff; }"
     }
   ],
   "narrative": {
