@@ -260,7 +260,7 @@ img.pg { position: absolute; display: block; width: 58%; height: auto; }
 .steps div { padding: 13px 14px 15px; }
 .steps h3 { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; }
 .steps p { font-size: 0.9375rem; color: var(--ink-soft); font-weight: 400; }
-.steps + .note { margin-top: 14px; }
+.steps + .note, .quote-note { margin-top: 14px; }
 
 /* FAQ */
 .faq-head { margin-top: 56px; }
