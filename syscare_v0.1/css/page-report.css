@@ -1,9 +1,9 @@
 /* security-report-sample.html 전용: 채워서 PDF로 저장하는 서류 용지(계약서식)
-   my-auction의 .doc-sheet와 같은 문법이다: 명조 본문, 가운데 정렬 제목과 이중선, 가운데 정렬 장 제목,
+   my-auction의 .doc-sheet와 같은 문법이다: 본문 글꼴은 사이트와 같은 Pretendard(화면과 인쇄 모두), 가운데 정렬 제목과 이중선, 가운데 정렬 장 제목,
    위아래 굵은 선과 가는 회색 선의 표, 서명란, 쪽 아래 가운데 "- n / N -".
    종이에 찍히는 문서라 색은 먹과 회색만 쓴다(점검표 토큰의 녹색, 붉은색, 청흑색은 이 용지 안에서 쓰지 않는다).
    보고서는 표가 중심이라 계약서식에서 다음을 조정했다: 장 제목을 위아래 선이 있는 띠로, 표 머리칸을 열의 정렬에 맞춤,
-   문단은 왼쪽 정렬, 명조는 웹폰트(Noto Serif KR)를 먼저 쓴다.
+   문단은 왼쪽 정렬, 글꼴은 명조 대신 Pretendard.
    웹 전용 영역(헤더, 샘플 고지, 마지막 칸, 푸터)은 공용 css/checksheet.css, css/sheet-pages.css를 그대로 쓴다. */
 
 /* ── 웹 화면: 책상 위에 놓인 흰 용지 한 장 ──────────────── */
@@ -40,7 +40,7 @@
     --doc-hair: #9aa1ab;
     --doc-shade: #f1f2f4;
     --doc-edge: #c3cad4;
-    --doc-serif: "Noto Serif KR", "함초롬바탕", "HCR Batang", "바탕", Batang, "Nanum Myeongjo", AppleMyungjo, serif;
+    --doc-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
     max-width: 860px;
     margin: 0 auto;
     background: #fff;
@@ -52,9 +52,9 @@
         0 10px 28px rgb(28 36 48 / 0.08);
     padding: 72px 76px 80px;
     position: relative;
-    font-family: var(--doc-serif);
+    font-family: var(--doc-font);
     font-size: 1rem;
-    line-height: 1.8;
+    line-height: 1.75;
     word-break: keep-all;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
@@ -75,9 +75,9 @@
     border-bottom: 5px double var(--doc-rule);
     text-align: center;
     font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-indent: 0.14em;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
     line-height: 1.4;
     text-wrap: balance;
 }
@@ -90,8 +90,8 @@
     border-bottom: 1px solid var(--doc-rule);
     text-align: center;
     font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
     line-height: 1.4;
     break-after: avoid;
 }
@@ -264,12 +264,12 @@
 @media screen and (max-width: 760px) {
     .doc-sheet { padding: 36px 20px 40px; font-size: 0.9375rem; }
     .doc-leaf + .doc-leaf { margin-top: 52px; }
-    .doc-title { font-size: 1.5rem; letter-spacing: 0.06em; text-indent: 0.06em; }
+    .doc-title { font-size: 1.5rem; letter-spacing: 0.02em; text-indent: 0.02em; }
     .cover { min-height: 0; }
     .cover .doc-title { margin-top: 56px; }
     .doc-para.doc-subtitle { margin-bottom: 40px; }
     .cover .doc-meta { margin-bottom: 40px; }
-    .doc-section { font-size: 1.125rem; letter-spacing: 0.03em; }
+    .doc-section { font-size: 1.125rem; letter-spacing: 0; }
     .doc-article { margin-top: 28px; }
     .doc-sign { width: 100%; }
     .doc-table th, .doc-table td { padding: 8px 8px; }

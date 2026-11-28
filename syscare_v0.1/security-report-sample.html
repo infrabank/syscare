@@ -15,9 +15,6 @@
     <!-- SEO: Canonical URL -->
     <link rel="canonical" href="https://syscare.co.kr/security-report-sample.html">
 
-    <!-- 보고서 용지의 명조: 기기에 명조 글꼴이 없어도 같은 모양으로 보이게 한다(글자 묶음별로 필요한 조각만 받는다) -->
-    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
-    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
     <link rel="stylesheet" href="css/checksheet.css">
     <link rel="stylesheet" href="css/sheet-pages.css">
     <link rel="stylesheet" href="css/page-report.css">
@@ -458,7 +455,7 @@
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
             <div class="sec-body" id="sec-body-lifecycle">
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:14%">항목</th><th style="width:12%">대상</th><th style="width:13%">예정일</th><th style="width:18%">영향</th><th style="width:13%">권고 시점</th><th>예상 조치</th></tr></thead>
+                <thead><tr class="head"><th style="width:14%">항목</th><th style="width:11%">대상</th><th style="width:15%">예정일</th><th style="width:17%">영향</th><th style="width:13%">권고 시점</th><th>예상 조치</th></tr></thead>
                 <tbody>${d.lifecycle.map(r => `<tr>
                     <td class="td-main" data-label="항목">${r.item}</td>
                     <td data-label="대상">${r.target}</td>
