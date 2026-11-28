@@ -15,6 +15,9 @@
     <!-- SEO: Canonical URL -->
     <link rel="canonical" href="https://syscare.co.kr/security-report-sample.html">
 
+    <!-- 보고서 용지의 명조: 기기에 명조 글꼴이 없어도 같은 모양으로 보이게 한다(글자 묶음별로 필요한 조각만 받는다) -->
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
     <link rel="stylesheet" href="css/checksheet.css">
     <link rel="stylesheet" href="css/sheet-pages.css">
     <link rel="stylesheet" href="css/page-report.css">
@@ -418,7 +421,7 @@
 
             <h3 class="doc-article">5.2 실패 작업 상세</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:10%">일시</th><th style="width:18%">작업</th><th style="width:18%">원인</th><th style="width:14%">재처리</th><th style="width:10%">결과</th><th>재발 방지</th></tr></thead>
+                <thead><tr class="head"><th style="width:10%">일시</th><th style="width:17%">작업</th><th style="width:17%">원인</th><th style="width:17%">재처리</th><th style="width:10%">결과</th><th>재발 방지</th></tr></thead>
                 <tbody>${d.backup_failures.length
                     ? d.backup_failures.map(r => `<tr>
                         <td data-label="일시">${r.when}</td>
@@ -475,7 +478,7 @@
 
             <h3 class="doc-article">7.1 미결 과제</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:9%">번호</th><th style="width:24%">항목</th><th style="width:11%">위험도</th><th style="width:12%">담당</th><th style="width:11%">목표일</th><th style="width:13%">상태</th><th>차단 요인</th></tr></thead>
+                <thead><tr class="head"><th style="width:9%">번호</th><th style="width:21%">항목</th><th style="width:11%">위험도</th><th style="width:15%">담당</th><th style="width:11%">목표일</th><th style="width:13%">상태</th><th>차단 요인</th></tr></thead>
                 <tbody>${d.open_items.map(r => `<tr>
                     <td data-label="번호">${r.id}</td>
                     <td class="td-main" data-label="항목">${r.subject}</td>
@@ -518,10 +521,21 @@
         const root = document.getElementById('report');
         root.innerHTML = html;
 
+        // 표 머리칸의 정렬을 그 열의 내용 칸과 맞춘다(숫자는 오른쪽, 상태는 가운데)
+        root.querySelectorAll('.doc-ledger').forEach(table => {
+            const first = table.querySelector('tbody tr');
+            if (!first || first.children.length !== table.querySelectorAll('thead th').length) return;
+            table.querySelectorAll('thead th').forEach((th, i) => {
+                const td = first.children[i];
+                if (td.classList.contains('amount')) th.classList.add('amount');
+                if (td.classList.contains('ctr')) th.classList.add('ctr');
+            });
+        });
+
         // 견본이면 쪽마다 위 오른쪽에 견본 표시를 찍는다. 실고객 문서(is_sample=false)에서는 찍지 않는다
         if (m.is_sample) {
             const st = document.createElement('style');
-            st.textContent = '@page doc { @top-right { content: "SAMPLE · 가상 데이터"; font-family: "함초롬바탕", "바탕", Batang, serif; font-size: 9pt; color: #333; } }';
+            st.textContent = '@page doc { @top-right { content: "SAMPLE · 가상 데이터"; font-family: "Noto Serif KR", "함초롬바탕", "바탕", Batang, serif; font-size: 8.5pt; color: #4a5059; } }';
             document.head.appendChild(st);
         }
 

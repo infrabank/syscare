@@ -1,7 +1,9 @@
 /* security-report-sample.html 전용: 채워서 PDF로 저장하는 서류 용지(계약서식)
-   my-auction의 .doc-sheet(src/app/globals.css 4904~5330행)와 같은 모양이다: 명조 본문, 가운데 정렬 제목과 이중선,
-   가운데 정렬 절 제목, 위아래 굵은 선과 가는 회색 선의 표, 서명란, 쪽 아래 가운데 "- n / N -".
+   my-auction의 .doc-sheet와 같은 문법이다: 명조 본문, 가운데 정렬 제목과 이중선, 가운데 정렬 장 제목,
+   위아래 굵은 선과 가는 회색 선의 표, 서명란, 쪽 아래 가운데 "- n / N -".
    종이에 찍히는 문서라 색은 먹과 회색만 쓴다(점검표 토큰의 녹색, 붉은색, 청흑색은 이 용지 안에서 쓰지 않는다).
+   보고서는 표가 중심이라 계약서식에서 다음을 조정했다: 장 제목을 위아래 선이 있는 띠로, 표 머리칸을 열의 정렬에 맞춤,
+   문단은 왼쪽 정렬, 명조는 웹폰트(Noto Serif KR)를 먼저 쓴다.
    웹 전용 영역(헤더, 샘플 고지, 마지막 칸, 푸터)은 공용 css/checksheet.css, css/sheet-pages.css를 그대로 쓴다. */
 
 /* ── 웹 화면: 책상 위에 놓인 흰 용지 한 장 ──────────────── */
@@ -34,9 +36,11 @@
 .doc-sheet {
     --doc-ink: #111417;
     --doc-rule: #1d2126;
+    --doc-soft: #4a5059;
     --doc-hair: #9aa1ab;
     --doc-shade: #f1f2f4;
     --doc-edge: #c3cad4;
+    --doc-serif: "Noto Serif KR", "함초롬바탕", "HCR Batang", "바탕", Batang, "Nanum Myeongjo", AppleMyungjo, serif;
     max-width: 860px;
     margin: 0 auto;
     background: #fff;
@@ -46,83 +50,96 @@
     box-shadow:
         0 1px 2px rgb(28 36 48 / 0.06),
         0 10px 28px rgb(28 36 48 / 0.08);
-    padding: 64px 72px 72px;
+    padding: 72px 76px 80px;
     position: relative;
-    font-family: "함초롬바탕", "HCR Batang", "바탕", Batang, "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, serif;
+    font-family: var(--doc-serif);
     font-size: 1rem;
-    line-height: 1.85;
+    line-height: 1.8;
     word-break: keep-all;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
 }
 .doc-sheet ::selection { background: #d9e2ef; }
 .doc-sheet p { margin: 0; }
 .doc-sheet h1, .doc-sheet h2, .doc-sheet h3 { font-family: inherit; }
+.doc-sheet strong { font-weight: 700; }
 
-/* 한 장으로 이어진 용지 안의 쪽(장) 경계: 화면에서는 점선, 인쇄에서는 새 쪽 */
+/* 한 장으로 이어진 용지 안의 장 경계: 화면에서는 넉넉한 간격과 장 제목의 띠, 인쇄에서는 새 쪽 */
 .doc-leaf { position: relative; }
-.doc-leaf + .doc-leaf {
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px dashed var(--doc-hair);
-}
+.doc-leaf + .doc-leaf { margin-top: 72px; }
 
 .doc-title {
-    margin: 0 0 30px;
-    padding: 0 0 16px;
+    margin: 0 0 22px;
+    padding: 0 0 18px;
     border-bottom: 5px double var(--doc-rule);
     text-align: center;
-    font-size: 1.75rem;
+    font-size: 2rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
-    text-indent: 0.16em;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
     line-height: 1.4;
     text-wrap: balance;
 }
 
+/* 장 제목: 위 굵은 선과 아래 가는 선 사이의 띠 */
 .doc-section {
-    margin: 0 0 12px;
+    margin: 0;
+    padding: 11px 0 12px;
+    border-top: 2px solid var(--doc-rule);
+    border-bottom: 1px solid var(--doc-rule);
     text-align: center;
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    white-space: pre-wrap;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
     break-after: avoid;
+}
+/* 장 제목 바로 아래의 한 줄 설명 */
+.doc-section + .doc-para {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--doc-soft);
+    text-wrap: balance;
 }
 
 .doc-article {
-    margin: 26px 0 6px;
-    font-size: 1.05rem;
+    margin: 34px 0 0;
+    font-size: 1.0625rem;
     font-weight: 700;
+    line-height: 1.5;
     break-after: avoid;
 }
+.doc-section + .doc-para + .doc-article,
+.sec-body > .doc-article:first-child { margin-top: 28px; }
 
-.doc-para {
-    margin-top: 10px;
-    text-align: justify;
-}
+.doc-para { margin-top: 10px; }
 
 .doc-item {
     display: grid;
-    grid-template-columns: 1.7em minmax(0, 1fr);
-    margin-top: 4px;
-    text-align: justify;
+    grid-template-columns: 1.9em minmax(0, 1fr);
+    margin-top: 2px;
 }
+.doc-article + .doc-item,
+.doc-article + .doc-closing { margin-top: 10px; }
+.doc-item > span:first-child { color: var(--doc-soft); }
 
 /* 맺음 묶음은 쪽 사이에서 갈라지지 않는다 */
 .doc-closing { break-inside: avoid; }
 
 .doc-table {
     width: 100%;
-    margin: 14px 0;
+    margin: 12px 0 0;
     border-collapse: collapse;
     border-top: 2px solid var(--doc-rule);
     border-bottom: 2px solid var(--doc-rule);
-    line-height: 1.6;
+    line-height: 1.55;
     break-inside: avoid;
 }
 .doc-table th,
 .doc-table td {
-    padding: 7px 12px;
+    padding: 9px 12px;
     border-top: 1px solid var(--doc-hair);
     vertical-align: middle;
     text-align: left;
@@ -141,118 +158,140 @@
 }
 .doc-meta th { min-width: 7.5em; }
 
-/* 데이터 표: 머리줄 가운데 정렬, 숫자 칸 오른쪽 정렬. 열이 많아 본문보다 글자를 조금 줄이고 머리칸은 줄바꿈을 허용한다 */
-.doc-ledger { font-size: 0.9rem; }
-.doc-ledger th, .doc-ledger td { padding: 7px 8px; }
+/* 데이터 표: 머리칸은 그 열의 내용과 같은 쪽으로 맞춘다(글은 왼쪽, 숫자는 오른쪽, 상태는 가운데) */
+.doc-ledger { font-size: 0.9375rem; }
+.doc-ledger th, .doc-ledger td { padding: 9px 10px; }
 .doc-ledger tr.head th {
-    text-align: center;
+    font-size: 0.875rem;
     white-space: normal;
     border-bottom: 1px solid var(--doc-rule);
 }
-.doc-ledger td.amount { text-align: right; white-space: nowrap; }
-.doc-ledger td.ctr { text-align: center; }
+.doc-ledger tbody tr:first-child > * { border-top: 0; }
+.doc-ledger .amount { text-align: right; white-space: nowrap; }
+.doc-ledger .ctr { text-align: center; }
 .doc-ledger th { overflow-wrap: normal; }
 .doc-ledger thead { display: table-header-group; }
 .doc-ledger tr { break-inside: avoid; }
 
 /* 서명란: 오른쪽에 붙고 "(인)" 칸이 딸린다 */
 .doc-sign {
-    width: 72%;
-    margin: 20px 0 0 auto;
+    width: 68%;
+    margin: 14px 0 0 auto;
 }
-.doc-sign th { min-width: 5.5em; }
+.doc-sign th { min-width: 6.5em; }
 .doc-sign td { height: 52px; }
 .doc-sign tr.tall td { height: 104px; vertical-align: top; }
 .doc-sign .doc-seal {
     width: 1%;
-    padding: 0 14px;
+    padding: 0 16px;
     border-left: 1px solid var(--doc-hair);
-    color: #4a5059;
-    font-size: 0.85em;
+    color: var(--doc-soft);
+    font-size: 0.875em;
     text-align: center;
     white-space: nowrap;
 }
 
 /* 표지 */
-.cover { min-height: 520px; display: flex; flex-direction: column; overflow: hidden; }
+.cover { min-height: 640px; display: flex; flex-direction: column; overflow: hidden; }
 .doc-brand {
     text-align: center;
-    font-size: 1.05rem; font-weight: 700;
-    letter-spacing: 0.4em; text-indent: 0.4em;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.42em; text-indent: 0.42em;
 }
-.cover .doc-title { margin-top: 96px; }
-.doc-subtitle { text-align: center; color: #4a5059; margin: 0 0 56px; }
-.cover .doc-meta { max-width: 460px; margin-left: auto; margin-right: auto; }
+.cover .doc-title { margin-top: 112px; }
+.doc-para.doc-subtitle { margin: 0 0 64px; text-align: center; color: var(--doc-soft); letter-spacing: 0.02em; }
+.cover .doc-meta { width: 100%; max-width: 440px; margin: 0 auto 56px; }
 .doc-cover-note {
     margin-top: auto;
     padding-top: 14px;
     border-top: 1px solid var(--doc-hair);
-    font-size: 0.85em;
-    line-height: 1.7;
-    color: #4a5059;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: var(--doc-soft);
 }
-.cover .doc-meta + .doc-cover-note { margin-top: auto; }
-.cover .doc-meta { margin-bottom: 40px; }
 .watermark {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 110px; font-weight: 700; color: rgb(17 20 23 / 0.06);
-    transform: rotate(-24deg); pointer-events: none; user-select: none; letter-spacing: 0.1em;
+    font-size: 112px; font-weight: 700; color: rgb(17 20 23 / 0.05);
+    transform: rotate(-24deg); pointer-events: none; user-select: none; letter-spacing: 0.12em;
 }
 
-/* 상태 배지: 색이 아니라 기호, 글자, 테두리 굵기, 채움으로 구분한다. 심각할수록 무겁다 */
-.badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 0.85em; font-weight: 700; line-height: 1.5; padding: 0 7px; border-radius: 0;
-    white-space: nowrap; background-color: #fff; color: var(--doc-ink);
-    border: 1px solid var(--doc-hair);
+/* 상태 배지: 색이 아니라 기호, 글자, 테두리, 채움으로 구분한다. 크기는 모두 같고 심각할수록 무겁다
+   (정상: 테두리 없음, 관찰: 가는 회색 테두리, 주의: 먹 테두리, 조치 필요: 먹 채움, 긴급: 먹 채움에 바깥 선) */
+.badge, .sev {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35em;
+    box-sizing: border-box; min-width: 6.2em; height: 1.9em; padding: 0 0.6em;
+    font-size: 0.8125rem; font-weight: 700; line-height: 1; white-space: nowrap;
+    border: 1px solid transparent; border-radius: 0;
+    background-color: transparent; color: var(--doc-ink);
 }
-.b-ok     { color: #4a5059; font-weight: 400; }                                                  .b-ok::before     { content: "✓"; }
-.b-watch  { border: 1px solid var(--doc-rule); background-color: var(--doc-shade); }             .b-watch::before  { content: "◎"; }
-.b-warn   { border: 2px solid var(--doc-rule); padding: 0 6px; }                                  .b-warn::before   { content: "!"; }
-.b-action { border: 3px solid var(--doc-rule); padding: 0 5px; font-weight: 900; }               .b-action::before { content: "▲"; }
-.b-crit   { border: 3px solid var(--doc-rule); padding: 0 5px; font-weight: 900; background-color: var(--doc-rule); color: #fff; } .b-crit::before { content: "✕"; }
+.badge::before {
+    content: ""; flex: none; width: 0.95em; height: 0.95em; background-color: currentColor;
+    -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat;
+}
+.b-ok     { color: var(--doc-soft); font-weight: 400; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M3 8.6l3.2 3.2L13 4.6'/%3E%3C/svg%3E"); }
+.b-watch  { border-color: var(--doc-hair); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3C/svg%3E"); }
+.b-warn   { border-color: var(--doc-rule); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.8v6.6' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Ccircle cx='8' cy='12.6' r='1.3'/%3E%3C/svg%3E"); }
+.b-action { border-color: var(--doc-rule); background-color: var(--doc-rule); color: #fff; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.6l6.2 10.8H1.8z'/%3E%3C/svg%3E"); }
+.b-crit   { border-color: var(--doc-rule); background-color: var(--doc-rule); color: #fff; outline: 1px solid var(--doc-rule); outline-offset: 2px; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E"); }
 
-.sev { font-weight: 700; }
-.sev-high { font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.sev-mid  { font-weight: 700; }
-.sev-low  { font-weight: 400; color: #4a5059; }
+/* 위험도: 배지와 같은 문법(높음: 먹 채움, 중간: 먹 테두리, 낮음: 테두리 없음) */
+.sev { min-width: 4.2em; }
+.sev-high { border-color: var(--doc-rule); background-color: var(--doc-rule); color: #fff; }
+.sev-mid  { border-color: var(--doc-rule); }
+.sev-low  { color: var(--doc-soft); font-weight: 400; }
 
 /* 웹: 기술 상세 장은 기본 접힘, 인쇄에서는 항상 펼침 */
 .sec-toggle {
-    display: block; width: 100%; margin-top: 14px; min-height: 44px;
-    border: 1px solid var(--doc-rule); border-radius: 0;
-    background-color: var(--doc-shade); color: var(--doc-ink); font-weight: 700; font-size: 0.95rem;
-    cursor: pointer; font-family: inherit;
-    transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+    display: flex; align-items: center; justify-content: center; gap: 0.6em;
+    width: 100%; margin-top: 20px; min-height: 48px; padding: 0 16px;
+    border: 1px solid var(--doc-hair); border-radius: 0;
+    background-color: #fff; color: var(--doc-ink);
+    font-family: inherit; font-weight: 700; font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
-.sec-toggle:hover { background-color: var(--doc-rule); color: #fff; }
+.sec-toggle::before {
+    content: ""; flex: none; width: 0.8em; height: 0.8em; background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 2v12M2 8h12'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 2v12M2 8h12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sec-toggle:hover { background-color: var(--doc-shade); border-color: var(--doc-rule); }
+.sec-toggle:focus-visible { outline: 2px solid var(--doc-rule); outline-offset: 2px; }
 .detail-sec:not(.open) .sec-body { display: none; }
 .detail-sec.open .sec-toggle { display: none; }
 
-/* 모바일: 용지 안에서 읽히도록 넓은 표는 칸으로 나눈 행 묶음으로 바꾼다 */
+/* 모바일: 용지 안에서 읽히도록 넓은 표는 항목별 묶음으로 바꾼다 */
 @media screen and (max-width: 760px) {
-    .doc-sheet { padding: 28px 18px 32px; }
-    .doc-title { font-size: 1.4rem; letter-spacing: 0.08em; text-indent: 0.08em; }
+    .doc-sheet { padding: 36px 20px 40px; font-size: 0.9375rem; }
+    .doc-leaf + .doc-leaf { margin-top: 52px; }
+    .doc-title { font-size: 1.5rem; letter-spacing: 0.06em; text-indent: 0.06em; }
+    .cover { min-height: 0; }
     .cover .doc-title { margin-top: 56px; }
+    .doc-para.doc-subtitle { margin-bottom: 40px; }
+    .cover .doc-meta { margin-bottom: 40px; }
+    .doc-section { font-size: 1.125rem; letter-spacing: 0.03em; }
+    .doc-article { margin-top: 28px; }
     .doc-sign { width: 100%; }
-    .doc-table th, .doc-table td { padding: 6px 8px; }
+    .doc-table th, .doc-table td { padding: 8px 8px; }
     .doc-table th { white-space: normal; }
-    .watermark { font-size: 64px; }
+    .doc-ledger { font-size: 0.875rem; }
+    .doc-ledger tr.head th { font-size: 0.8125rem; }
+    .badge { min-width: 0; }
+    .watermark { font-size: 60px; }
 }
 @media screen and (max-width: 639px) {
-    .doc-table.resp { border-top-width: 2px; }
     .doc-table.resp thead { display: none; }
-    .doc-table.resp tr { display: block; padding: 4px 0; border-top: 1px solid var(--doc-hair); break-inside: avoid; }
+    .doc-table.resp tr { display: block; padding: 8px 0 9px; border-top: 1px solid var(--doc-hair); break-inside: avoid; }
     .doc-table.resp tr:first-child { border-top: 0; }
     .doc-table.resp td {
-        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-        border: 0; padding: 4px 4px; text-align: right;
+        display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; gap: 10px;
+        border: 0; padding: 3px 2px; text-align: left; white-space: normal;
     }
-    .doc-table.resp td::before { content: attr(data-label); color: #4a5059; font-size: 0.85em; font-weight: 700; flex-shrink: 0; text-align: left; }
-    .doc-table.resp td.td-main { font-weight: 700; text-align: left; justify-content: flex-start; }
+    .doc-table.resp td::before { content: attr(data-label); color: var(--doc-soft); font-size: 0.8125rem; }
+    .doc-table.resp td.td-main { display: block; padding-bottom: 5px; font-size: 1rem; font-weight: 700; }
     .doc-table.resp td.td-main::before { display: none; }
-    .doc-ledger td.amount { white-space: normal; }
-    .doc-meta th { min-width: 6em; }
+    .doc-table.resp td .badge, .doc-table.resp td .sev { justify-self: start; }
+    .doc-meta th { min-width: 5.5em; }
 }
 
 /* ── 인쇄 / PDF ─────────────────────────────────────────────
@@ -279,9 +318,9 @@
     }
     @bottom-center {
         content: "- " counter(page) " / " counter(pages) " -";
-        font-family: "함초롬바탕", "바탕", Batang, serif;
-        font-size: 9pt;
-        color: #333;
+        font-family: "Noto Serif KR", "함초롬바탕", "바탕", Batang, serif;
+        font-size: 8.5pt;
+        color: #4a5059;
     }
 }
 
@@ -300,30 +339,39 @@
         border-radius: 0;
         box-shadow: none;
         font-size: 10.5pt;
-        line-height: 1.75;
+        line-height: 1.7;
     }
 
     .doc-leaf { break-after: page; }
     .doc-leaf:last-child { break-after: auto; }
-    .doc-leaf + .doc-leaf { margin-top: 0; padding-top: 0; border-top: 0; }
+    .doc-leaf + .doc-leaf { margin-top: 0; }
 
     .doc-title {
-        margin-bottom: 18pt;
-        padding-bottom: 10pt;
-        font-size: 19pt;
+        margin-bottom: 14pt;
+        padding-bottom: 12pt;
+        font-size: 24pt;
     }
-    .cover { min-height: 235mm; }
-    .cover .doc-title { margin-top: 50mm; }
-    .doc-subtitle { margin-bottom: 36pt; }
-    .doc-article { margin-top: 14pt; }
+    .cover { min-height: 246mm; }
+    .cover .doc-title { margin-top: 58mm; }
+    .doc-para.doc-subtitle { margin-bottom: 44pt; }
+    .cover .doc-meta { max-width: 105mm; }
+    .doc-cover-note { font-size: 8.5pt; }
 
+    .doc-section { font-size: 14pt; padding: 7pt 0 8pt; }
+    .doc-section + .doc-para { margin-top: 8pt; font-size: 9.5pt; }
+    .doc-article { margin-top: 20pt; font-size: 11.5pt; }
+    .doc-section + .doc-para + .doc-article,
+    .sec-body > .doc-article:first-child { margin-top: 16pt; }
+
+    .doc-table { margin-top: 7pt; }
     .doc-table th,
-    .doc-table td { padding: 4pt 8pt; }
+    .doc-table td { padding: 5pt 8pt; }
     .doc-ledger { font-size: 9.5pt; line-height: 1.5; }
-    .doc-ledger th, .doc-ledger td { padding: 4pt 6pt; }
+    .doc-ledger tr.head th { font-size: 9pt; }
+    .doc-ledger th, .doc-ledger td { padding: 5pt 7pt; }
     .doc-sign td { height: 30pt; }
     .doc-sign tr.tall td { height: 70pt; }
-    .badge { font-size: 8.5pt; }
+    .badge, .sev { font-size: 8.5pt; }
 
     .doc-item,
     .doc-para {
@@ -337,6 +385,7 @@
     .doc-table th,
     .doc-title,
     .badge,
+    .sev,
     .watermark {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
