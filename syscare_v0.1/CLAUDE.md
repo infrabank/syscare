@@ -341,7 +341,7 @@ The site is optimized for regional search visibility targeting SMBs in the Sejon
 - 문구는 짧은 명사형 우선 (카드 설명 1줄, "관리합니다/제공합니다"형 서술 지양)
 
 **3. CTA Buttons** (이름 통일 — 혼용 금지)
-- Primary CTA: **"15분 상담 신청"** → diagnosis.html (유일한 전환 CTA 명칭)
+- Primary CTA: **"무료 상담 문의"** → diagnosis.html (유일한 전환 CTA 명칭)
 - Secondary CTA: **"전화 상담"** → tel:010-3861-8079
 - 배치: Hero · 신뢰 구역 이후 1회 · 최종 구역 · 모바일 하단 바 (모든 카드에 CTA 금지)
 - 공포·긴급성 문구(마지막 기회, 한정 특가 등) 사용 금지

@@ -71,7 +71,7 @@ describe('business information in footers', () => {
 });
 
 describe('consultation buttons', () => {
-  const ALLOWED = new Set(['15분 상담 신청', '전화 상담']);
+  const ALLOWED = new Set(['무료 상담 문의', '전화 상담']);
 
   test('buttons to diagnosis.html and tel: links use only the two approved labels', () => {
     const offenders = [];
