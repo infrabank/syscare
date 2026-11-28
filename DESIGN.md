@@ -14,59 +14,60 @@ colors:
   on-ink-soft: "#C9CFDC"
   on-ink-deep-soft: "#B9C0CF"
   placeholder: "#68718A"
+  line: "#BDBFC6"
 typography:
   display:
     fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif"
-    fontSize: "clamp(2.375rem, 11.2vw, 3.5rem)"
-    fontWeight: 900
-    lineHeight: 1.04
-    letterSpacing: "-0.04em"
+    fontSize: "clamp(1.875rem, 8vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
   display-wide:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "clamp(4rem, 9.4vw, 6rem)"
-    fontWeight: 900
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
+    fontSize: "clamp(2.75rem, 4.8vw, 3.375rem)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "clamp(2.125rem, 9.6vw, 4rem)"
-    fontWeight: 900
-    lineHeight: 1.08
-    letterSpacing: "-0.04em"
+    fontSize: "clamp(1.75rem, 7vw, 2.625rem)"
+    fontWeight: 600
+    lineHeight: 1.22
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "clamp(1.875rem, 8.4vw, 2.75rem)"
-    fontWeight: 900
-    lineHeight: 1.12
-    letterSpacing: "-0.035em"
+    fontSize: "clamp(1.5rem, 6.2vw, 2.125rem)"
+    fontWeight: 600
+    lineHeight: 1.28
+    letterSpacing: "-0.025em"
   title:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 900
+    fontSize: "1.125rem"
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   title-wide:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 900
+    fontSize: "1.1875rem"
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   subhead:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 800
-    lineHeight: 1.6
+    fontWeight: 600
+    lineHeight: 1.7
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.7
   label:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 500
-    lineHeight: 1.6
+    fontWeight: 400
+    lineHeight: 1.7
   legal:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     fontSize: "0.8125rem"
@@ -74,25 +75,24 @@ typography:
     lineHeight: 1.7
   button:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 900
-    letterSpacing: "-0.01em"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    letterSpacing: "0"
 rounded:
   none: "0"
   round: "50%"
 spacing:
-  rule: "3px"
-  rule-wide: "4px"
-  rule-thin: "1.5px"
+  rule: "1.5px"
+  rule-thin: "1px"
   pad: "20px"
-  pad-wide: "44px"
+  pad-wide: "48px"
   cell: "14px"
   cell-wide: "20px"
   stack: "22px"
-  block-top: "44px"
-  block-bottom: "48px"
-  block-top-wide: "54px"
-  block-bottom-wide: "72px"
+  block-top: "52px"
+  block-bottom: "56px"
+  block-top-wide: "84px"
+  block-bottom-wide: "92px"
   touch: "44px"
 components:
   button-primary:
@@ -100,8 +100,8 @@ components:
     textColor: "{colors.paper}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
-    height: "56px"
-    padding: "0 28px"
+    height: "52px"
+    padding: "0 26px"
   button-primary-hover:
     backgroundColor: "{colors.ink-deep}"
     textColor: "{colors.paper}"
@@ -110,8 +110,8 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
-    height: "56px"
-    padding: "0 28px"
+    height: "52px"
+    padding: "0 26px"
   button-ghost-hover:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -185,7 +185,7 @@ components:
 
 **Creative North Star: "월간 점검표(The Monthly Inspection Sheet)"**
 
-SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표의 형식을 그대로 화면에 올린다. 방문자는 서비스 설명을 읽기 전에 문서의 생김새를 먼저 본다. 백상지 바탕에 청흑색 잉크로 그은 굵은 괘선, 칸, 체크 칸, 결재란, 도장이 화면의 재료다. 가운데 정렬 제목 아래 같은 크기의 카드를 늘어놓는 업종 기본 배치는 쓰지 않는다.
+SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표의 형식을 그대로 화면에 올린다. 방문자는 서비스 설명을 읽기 전에 문서의 생김새를 먼저 본다. 백상지 바탕에 청흑색 잉크로 그은 가는 괘선, 칸, 체크 칸, 결재란, 도장이 화면의 재료다. 굵고 큰 글자가 아니라 가는 괘선과 넉넉한 여백, 절제된 굵기로 격을 만든다. 가운데 정렬 제목 아래 같은 크기의 카드를 늘어놓는 업종 기본 배치는 쓰지 않는다.
 
 이 체계는 2026년 11월에 랜딩(index.html)에서 시작해 공개 페이지 전체로 넓혔다. index.html, diagnosis.html, diagnosis_success.html, regular-checkup.html, system-check.html, privacy.html, admin-bookings.html, security-report-sample.html이 같은 토큰과 같은 양식 부품을 쓴다. 공용 스타일은 `css/checksheet.css`(토큰, 헤더, 버튼, 구역, 체크 칸, 표, 절차, FAQ, 마지막 칸, 푸터, 하단 바, 모션)와 `css/sheet-pages.css`(서브페이지 양식 부품)에 있고, 페이지마다 필요한 보강 규칙만 `css/page-*.css`에 둔다. Tailwind 유틸리티 클래스는 이 페이지들에서 쓰지 않는다.
 
@@ -197,8 +197,8 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 - 화면은 책상(desk) 위에 놓인 종이(sheet) 한 장이다. 768px 이상에서는 종이가 최대 1120px 폭으로 가운데 놓이고, 그 미만에서는 종이가 화면을 가득 채운다
 - 내용은 카드가 아니라 괘선으로 나눈 양식 부품에 담는다: 머리칸, 체크 칸, 구분과 내용의 표, 이어 붙은 칸, 결재란 같은 절차 칸, 서명란 자리의 잉크 칸
 - 색은 잉크 한 가지가 거의 전부를 맡는다. 녹색은 확인, 붉은색은 도장과 경고에만 쓴다
-- 모서리는 각지고 그림자와 그라디언트가 없다. 위계는 괘선의 굵기(굵은 선과 가는 선)와 글자 굵기로 만든다
-- 제목은 Pretendard의 가장 굵은 굵기(900)로 왼쪽 정렬한다
+- 모서리는 각지고 그림자와 그라디언트가 없다. 위계는 괘선의 농도(잉크색 바깥 선과 옅은 안쪽 선)와 600을 넘지 않는 글자 굵기로 만든다
+- 제목은 굵기 600으로 왼쪽 정렬한다. 로고만 700이고 그보다 굵은 글자는 쓰지 않는다
 - 모든 조작 요소는 44px 이상의 터치 영역을 갖는다
 
 ## Colors
@@ -209,7 +209,7 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 | 이름 | 토큰 | 값 | 쓰는 곳 |
 |---|---|---|---|
-| 청흑 잉크 | `ink` | #14213D | 본문 글자, 모든 괘선, 주 버튼과 헤더 버튼의 바탕, 마지막 잉크 칸의 바탕, 초점 테두리, 글자 선택 영역 |
+| 청흑 잉크 | `ink` | #14213D | 본문 글자, 칸 묶음의 바깥 괘선, 헤더와 구역과 버튼과 입력칸의 1px 선, 주 버튼과 헤더 버튼의 바탕, 마지막 잉크 칸의 바탕, 초점 테두리, 글자 선택 영역 |
 | 짙은 잉크 | `ink-deep` | #0B1529 | 주 버튼의 hover 바탕, 푸터 바탕 |
 | 옅은 잉크 | `ink-soft` | #46506A | 칸 안의 설명, 안내 문구, 도움말 같은 2차 글자. `prefers-contrast: more`에서는 `ink`로 바뀐다 |
 
@@ -231,6 +231,7 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 | 잉크 위 보조 글자 | `on-ink-soft` | #C9CFDC | 마지막 잉크 칸의 보조 문구 |
 | 푸터 보조 글자 | `on-ink-deep-soft` | #B9C0CF | 푸터 본문 |
 | 자리 표시 글자 | `placeholder` | #68718A | 입력칸의 placeholder |
+| 옅은 괘선 | `line` | #BDBFC6 | 칸 묶음 안쪽의 가는 괘선(칸과 행의 구분, 체크 칸 목록과 선택지 행의 위아래), 안내 칸과 접힌 항목과 진행 막대와 보고서 미리보기의 테두리 |
 
 자가진단 결과의 점수 도넛은 채운 부분에 `ok`, `ink`, `seal` 세 색을 쓰고 빈 부분에 #E4E0D4를 쓴다. 결과 창의 뒤 배경은 `ink-deep`을 62% 불투명도로 깐다.
 
@@ -240,7 +241,7 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 **The Check Green Rule.** 녹색(`ok`)은 확인됐다는 뜻으로만 쓴다: 체크 표시, 진행 막대의 채움과 완료 수, "양호" 등급. 버튼 바탕이나 장식 면으로 쓰지 않는다.
 
-**The One Ink Rule.** 그 밖의 모든 글자, 선, 채운 면은 잉크 계열이다. 위계가 더 필요하면 색을 늘리지 않고 괘선 굵기, 글자 굵기, `paper-shade` 음영으로 만든다.
+**The One Ink Rule.** 그 밖의 모든 글자, 선, 채운 면은 잉크 계열이다. 위계가 더 필요하면 색을 늘리지 않고 괘선 농도, 글자 굵기, `paper-shade` 음영으로 만든다.
 
 **The Navy False-Positive Note.** 마지막 잉크 칸과 푸터에서 자동 검출기가 내는 저대비 지적은 빌드 중 확인한 오탐이다. 실제 조합은 잉크 바탕 위의 `paper`(15.3:1), `on-ink-soft`(10.2:1)와 짙은 잉크 바탕 위의 `on-ink-deep-soft`(10.0:1)다. 이 지적을 근거로 색을 바꾸지 않는다.
 
@@ -249,23 +250,23 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 **Display Font:** Pretendard Variable(대체: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif)
 **Body Font:** 같은 서체. jsDelivr의 가변 다이나믹 서브셋(`pretendardvariable-dynamic-subset.min.css`, v1.3.9)으로 불러온다.
 
-**Character:** 서체 하나가 표제부터 법적 표기까지 전부 맡는다. 위계는 서체를 바꾸지 않고 굵기(500, 600, 700, 800, 900)와 크기, 좁힌 자간으로 만든다. 숫자는 `font-variant-numeric: tabular-nums`로 폭을 맞춘다.
+**Character:** 서체 하나가 표제부터 법적 표기까지 전부 맡는다. 위계는 서체를 바꾸지 않고 굵기(400, 500, 600, 로고의 700)와 크기, 좁힌 자간으로 만든다. 숫자는 `font-variant-numeric: tabular-nums`로 폭을 맞춘다.
 
 ### Hierarchy
 
 | 역할 | 토큰 | 굵기와 크기 | 쓰는 곳 |
 |---|---|---|---|
-| Display | `display`, `display-wide` | 900, 768px 미만 clamp(2.375rem, 11.2vw, 3.5rem), 그 이상 clamp(4rem, 9.4vw, 6rem), 자간 -0.04em | 랜딩 H1 한 곳. 최대 폭을 9em(넓은 화면 8.2em)으로 묶어 두 줄로 끊는다 |
-| Page Title | `page-title` | 900, clamp(2.125rem, 9.6vw, 4rem), 줄 간격 1.08 | 서브페이지 H1 |
-| Headline | `headline` | 900, clamp(1.875rem, 8.4vw, 2.75rem), 줄 간격 1.12, 자간 -0.035em | 구역 H2. 마지막 잉크 칸의 H2는 clamp(2rem, 9.4vw, 3.25rem)로 한 단계 크다 |
-| Title | `title`, `title-wide` | 900, 1.25rem(768px 이상 1.375rem), 자간 -0.02em | 칸 안의 제목: 체크 항목, 표의 구분, 지원 방식, 절차, 서비스 유형, 점검 구역 제목 |
-| Subhead | `subhead` | 800, 1.0625rem, 자간 -0.01em | 목록 위 소제목, 입력칸 라벨과 legend, FAQ 질문, 지역 표기 |
-| Body | `body` | 400, 1.0625rem, 줄 간격 1.6 | 본문, FAQ 답변, 약관 본문. 답변은 62ch, 약관은 70ch에서 줄을 끊는다 |
-| Label | `label` | 500, 0.9375rem, `ink-soft` | 칸 안의 설명, 안내 문구, 도움말, 오류 문구(오류는 800, `seal`) |
+| Display | `display`, `display-wide` | 600, 768px 미만 clamp(1.875rem, 8vw, 2.5rem), 그 이상 clamp(2.75rem, 4.8vw, 3.375rem), 줄 간격 1.2(넓은 화면 1.16), 자간 -0.03em | 랜딩 H1 한 곳. 최대 폭을 8em(768px 이상 12em)으로 묶는다 |
+| Page Title | `page-title` | 600, clamp(1.75rem, 7vw, 2.625rem), 줄 간격 1.22, 자간 -0.03em | 서브페이지 H1 |
+| Headline | `headline` | 600, clamp(1.5rem, 6.2vw, 2.125rem), 줄 간격 1.28, 자간 -0.025em | 구역 H2. 마지막 잉크 칸의 H2는 clamp(1.625rem, 6.6vw, 2.25rem)로 한 단계 크다 |
+| Title | `title`, `title-wide` | 600, 1.125rem(768px 이상 1.1875rem), 자간 -0.02em | 칸 안의 제목: 체크 항목, 표의 구분, 지원 방식, 절차, 서비스 유형, 점검 구역 제목 |
+| Subhead | `subhead` | 600, 1.0625rem, 자간 -0.01em | 목록 위 소제목, 입력칸 라벨과 legend, FAQ 질문, 지역 표기 |
+| Body | `body` | 400, 1.0625rem, 줄 간격 1.7 | 본문, FAQ 답변, 약관 본문. 답변은 62ch, 약관은 70ch에서 줄을 끊는다 |
+| Label | `label` | 400, 0.9375rem, `ink-soft` | 칸 안의 설명, 안내 문구, 도움말, 오류 문구(오류는 600, `seal`) |
 | Legal | `legal` | 400, 0.8125rem, 줄 간격 1.7 | 푸터의 사업자 표기 |
-| Button | `button` | 900, 1.25rem(넓은 화면의 큰 버튼 1.375rem), 자간 -0.01em | 본문 버튼 |
+| Button | `button` | 600, 1.0625rem(넓은 화면의 큰 버튼 1.125rem), 자간 0 | 본문 버튼 |
 
-가격처럼 칸 안에서 가장 크게 읽혀야 하는 값은 900에 1.75rem(서비스 유형)이나 clamp(1.625rem, 7.4vw, 2.5rem)(랜딩 비용 기준)을 쓴다. 자가진단 점수는 clamp(2.5rem, 12vw, 4rem)이다.
+가격처럼 칸 안에서 가장 크게 읽혀야 하는 값은 600에 1.375rem(서비스 유형)이나 clamp(1.375rem, 5.6vw, 1.75rem)(랜딩 비용 기준)을 쓴다. 자가진단 점수는 결과 칸에서 clamp(2.25rem, 10vw, 3.25rem), 도넛 안에서 2.75rem이다.
 
 ### Named Rules
 
@@ -275,29 +276,29 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 **The Noun-Phrase Rule.** 칸 안의 설명은 "관리합니다/제공합니다" 같은 서술형이 아니라 가운뎃점으로 이은 짧은 명사구로 쓴다("PC · 계정 · 프린터"). 이전 체계에서 이어받은 문구 규칙이다.
 
-**The Capped-Size Rule.** 글자 확대 125~200% 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만의 로고, 헤더 버튼, 하단 바 글자에 `font-size: min(...)` 상한을 건다(로고 `min(1.25rem, 22px)`, 헤더 버튼 `min(0.9375rem, 16px)`, 하단 바 `min(1rem, 17px)`).
+**The Capped-Size Rule.** 글자 확대 125~200% 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만의 로고, 헤더 버튼, 하단 바 글자에 `font-size: min(...)` 상한을 건다(로고 `min(1.125rem, 20px)`, 헤더 버튼 `min(0.9375rem, 16px)`, 하단 바 `min(1rem, 17px)`).
 
 ## Layout
 
-화면은 종이 한 장(`.sheet`)이다. 768px 미만에서는 종이가 화면을 가득 채우고 좌우 여백은 20px(`pad`)이다. 768px 이상에서는 바깥이 `desk` 색이 되고 종이가 최대 1120px 폭으로 가운데 놓이며 좌우 여백이 44px(`pad-wide`)로 늘어난다. 1160px 이상에서는 종이 위쪽에 28px의 책상이 보인다. 중단점은 768px, 1024px, 1160px 세 개다.
+화면은 종이 한 장(`.sheet`)이다. 768px 미만에서는 종이가 화면을 가득 채우고 좌우 여백은 20px(`pad`)이다. 768px 이상에서는 바깥이 `desk` 색이 되고 종이가 최대 1120px 폭으로 가운데 놓이며 좌우 여백이 48px(`pad-wide`)로 늘어난다. 1160px 이상에서는 종이 위쪽에 28px의 책상이 보인다. 중단점은 768px, 1024px, 1160px 세 개다.
 
-구역(`.block`)은 위쪽에 굵은 괘선을 긋고 시작한다. 안쪽 여백은 위 44px, 아래 48px이고 768px 이상에서 위 54px, 아래 72px다. 구역 제목과 첫 내용 사이는 24px(넓은 화면 28px)이다. 제목과 내용은 모두 왼쪽 정렬이다.
+구역(`.block`)은 위쪽에 1px 잉크 선을 긋고 시작한다. 안쪽 여백은 위 52px, 아래 56px이고 768px 이상에서 위 84px, 아래 92px다. 구역 제목과 첫 내용 사이는 24px(넓은 화면 36px)이다. 머리칸의 위아래 여백은 40px와 48px(768px 이상 72px와 64px), 서브페이지 머리는 40px와 40px(768px 이상 72px와 64px)다. 제목과 내용은 모두 왼쪽 정렬이다.
 
 내용은 격자가 아니라 표의 칸으로 나눈다. 모바일에서 세로로 쌓이던 칸이 768px 이상에서 가로로 이어 붙는다: 머리칸은 세 칸, 지원 방식은 2×2에서 네 칸, 절차는 세 칸, 서비스 유형은 세 칸, 산정 항목은 두 칸에서 네 칸. 칸 사이에는 간격을 두지 않고 가는 괘선 하나만 둔다. 랜딩의 비용 기준 줄은 1024px 이상에서 구분, 값, 버튼의 세 칸으로 펼쳐진다.
 
 양식과 약관은 읽기 편하도록 폭을 더 줄인다. 양식은 760px(`.narrow`), 약관 본문은 70ch(`.prose`), 서브페이지 머리의 안내 문장은 46ch다. 입력칸 사이 간격은 22px(`stack`)이다.
 
-헤더는 `position: sticky`다. 높이는 58px(768px 이상 68px)이고 아래쪽에 굵은 괘선이 있다. `position: fixed`로 바꾸면 첫 화면을 가리는 문제가 다시 생기므로 sticky를 유지한다. 앵커로 이동할 때 헤더에 가리지 않도록 구역에 `scroll-margin-top: 84px`를 둔다. 헤더와 하단 바는 `env(safe-area-inset-*)`로 노치와 홈 인디케이터 영역을 피한다.
+헤더는 `position: sticky`다. 높이는 58px(768px 이상 68px)이고 아래쪽에 1px 잉크 선이 있다. `position: fixed`로 바꾸면 첫 화면을 가리는 문제가 다시 생기므로 sticky를 유지한다. 앵커로 이동할 때 헤더에 가리지 않도록 구역에 `scroll-margin-top: 84px`를 둔다. 헤더와 하단 바는 `env(safe-area-inset-*)`로 노치와 홈 인디케이터 영역을 피한다.
 
 모바일 하단 고정 바는 index.html과 regular-checkup.html에 있다. 이 바가 있는 페이지는 `body.has-cta-bar`가 푸터 아래 여백을 `calc(96px + env(safe-area-inset-bottom))`으로 늘려 내용이 가리지 않게 한다.
 
 ## Elevation & Depth
 
-그림자를 쓰지 않는다. `box-shadow`는 공용 스타일과 페이지 스타일 어디에도 없다. 그라디언트와 반투명 흐림 배경도 없다. 깊이는 세 가지 수단으로만 표현한다: 책상 위의 종이라는 바탕색 차이, 굵은 괘선과 가는 괘선의 대비, 칸의 제목 자리에 까는 `paper-shade` 음영.
+그림자를 쓰지 않는다. `box-shadow`는 공용 스타일과 페이지 스타일 어디에도 없다. 그라디언트와 반투명 흐림 배경도 없다. 깊이는 세 가지 수단으로만 표현한다: 책상 위의 종이라는 바탕색 차이, 1.5px 잉크 괘선과 옅은 안쪽 선의 대비, 칸의 제목 자리에 까는 `paper-shade` 음영.
 
 가장 강한 강조는 종이 안쪽에 놓인 잉크 칸(`.signoff`)이다. 떠 있는 면이 아니라 잉크로 채운 칸이며, 그 안의 버튼은 색이 뒤집힌다.
 
-결과 창(`dialog`)도 그림자 없이 굵은 괘선의 테두리와 어두운 뒤 배경으로 구분한다.
+결과 창(`dialog`)도 그림자 없이 1.5px 잉크 테두리(`.result`)와 어두운 뒤 배경으로 구분한다.
 
 ### Named Rules
 
@@ -307,19 +308,19 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 모서리는 모두 직각이다(`border-radius: 0`). 입력칸과 버튼은 브라우저 기본 모양을 지우고 직각으로 다시 그린다. 둥근 모양은 두 곳뿐이다: 원형 도장과 라디오 버튼(둘 다 50%).
 
-선은 두 굵기다. 굵은 괘선(`rule`, 3px, 768px 이상 4px)은 종이의 큰 구획에 쓴다: 헤더 아래, 구역 위, 표와 칸 묶음의 바깥 테두리, 본문 버튼의 테두리, 하단 바 위. 가는 괘선(`rule-thin`, 1.5px)은 묶음 안에서 칸과 행을 나눈다. 헤더의 전화 버튼, 하단 바 버튼, 입력칸, 창 닫기 버튼처럼 작은 조작 요소는 2px 테두리를 쓰고, 체크박스와 라디오, 등급 표시는 3px 테두리를 쓴다.
+선은 세 종류다. 바깥 괘선(`rule`, 모든 폭에서 1.5px, 잉크색)은 표와 칸 묶음, 머리칸, 상담 칸, 신청서, 점검 구역, 결과 칸의 바깥 테두리에 쓴다. 안쪽 괘선(`rule-thin`, 1px)은 `line` 색(#BDBFC6)으로 묶음 안의 칸과 행을 나누고 체크 칸 목록과 선택지 행의 위아래에도 쓴다. 헤더 아래, 구역 사이, FAQ 위, 마지막 칸 위, 하단 바 위의 구획선과 버튼, 입력칸, 체크박스와 라디오, 헤더의 전화 버튼, 창 닫기 버튼의 테두리는 1px 잉크색이다. 등급 표시는 1.5px 테두리, 오류가 난 입력칸은 2px `seal` 테두리를 쓴다. 3px는 초점 외곽선에만 남아 있다.
 
 점선은 한 곳에서만 쓴다: 랜딩의 보고서 미리보기 안에서 목차 항목을 나누는 1px 점선이다. 작은 종이 안의 목차라는 뜻이며 다른 곳으로 넓히지 않는다.
 
-체크 칸은 34×34 viewBox의 정사각형(선 굵기 3)과 그 밖으로 살짝 삐져나오는 체크(선 굵기 5, 끝이 각진 선)다. 체크가 칸을 벗어나 그려지는 것이 손으로 표시한 느낌을 만든다. 아이콘은 모두 인라인 SVG이며 아이콘 폰트를 쓰지 않는다.
+체크 칸은 정사각형(선 굵기 2, 26px, 768px 이상 28px)과 그 밖으로 살짝 삐져나오는 체크(선 굵기 4, 끝이 각진 선)다. 체크가 칸을 벗어나 그려지는 것이 손으로 표시한 느낌을 만든다. 아이콘은 모두 인라인 SVG이며 아이콘 폰트를 쓰지 않는다.
 
-도장은 붉은 이중 원이다. 바깥 굵은 원과 안쪽 가는 원 사이에 두 줄 글자가 들어가고, -11도 기울어 있으며 `mix-blend-mode: multiply`로 아래 괘선이 비친다. 바탕을 칠하지 않는다.
+도장은 붉은 이중 원이다. 바깥 원(글자 크기의 0.14em, 768px 이상 0.12em)과 안쪽 가는 원(0.05em) 사이에 두 줄 글자가 들어가고, -11도 기울어 있으며 `mix-blend-mode: multiply`로 아래 괘선이 비친다. 바탕을 칠하지 않는다.
 
 ## Components
 
 ### Buttons
 
-각지고 굵은 블록이다. 높이 56px, 좌우 여백 28px, 굵은 괘선 테두리, 글자 굵기 900. 768px 이상에서 머리칸, 상담 칸, 마지막 칸의 버튼은 높이 66px, 좌우 여백 46px, 글자 1.375rem으로 커진다.
+각지고 단정한 블록이다. 높이 52px, 좌우 여백 26px, 1px 잉크 테두리, 글자 굵기 600에 1.0625rem. 768px 이상에서 머리칸, 상담 칸, 마지막 칸의 버튼은 높이 56px, 좌우 여백 36px, 글자 1.125rem으로 커진다.
 
 주 버튼은 잉크 바탕에 종이색 글자이고 hover에서 바탕과 테두리가 `ink-deep`으로 짙어진다. 보조 버튼은 바탕 없이 테두리만 있고 hover에서 잉크로 채운다. 눌렀을 때 1px 내려간다. 전환은 0.18초이며 색과 위치만 바뀐다.
 
@@ -331,7 +332,7 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 ### Navigation
 
-헤더는 종이색 바탕에 아래쪽 굵은 괘선을 둔 띠다. 왼쪽에 로고(900, 자간 0.02em, 잉크색), 가운데에 앵커 네 개(관리 범위, 신뢰 근거, 지원·비용, FAQ), 오른쪽에 전화 버튼(44×44px, 2px 테두리)과 채운 버튼(높이 44px)이 놓인다. 768px 미만에서는 앵커를 숨긴다. 앵커의 hover는 3px 굵기의 밑줄이다.
+헤더는 종이색 바탕에 아래쪽 1px 잉크 선을 둔 띠다. 왼쪽에 로고(700, 자간 0.08em, 잉크색), 가운데에 앵커 네 개(관리 범위, 신뢰 근거, 지원·비용, FAQ), 오른쪽에 전화 버튼(44×44px, 1px 테두리)과 채운 버튼(높이 44px)이 놓인다. 768px 미만에서는 앵커를 숨긴다. 앵커의 hover는 1px 굵기의 밑줄이다.
 
 서브페이지에서는 로고가 `index.html`로, 앵커가 `index.html#scope`처럼 페이지 경로를 붙여 간다. 상담 신청 페이지 자신의 헤더에서는 채운 버튼 자리가 "홈으로"가 된다.
 
@@ -341,21 +342,21 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 ### 머리칸과 도장(Signature Component)
 
-랜딩 첫 화면의 세 칸짜리 정의 목록이다. 굵은 테두리 안에 "관리 대상", "담당", "경력"이 라벨과 값으로 들어간다. 모바일에서는 라벨이 왼쪽 음영 칸, 값이 오른쪽에 오는 세 줄이고, 768px 이상에서는 세 칸이 가로로 이어진다.
+랜딩 첫 화면의 세 칸짜리 정의 목록이다. 1.5px 잉크 테두리 안에 "관리 대상", "담당", "경력"이 라벨과 값으로 들어간다. 모바일에서는 라벨이 왼쪽 음영 칸, 값이 오른쪽에 오는 세 줄이고, 768px 이상에서는 세 칸이 가로로 이어진다.
 
 도장은 머리칸의 오른쪽 위 모서리에 걸쳐 찍힌다(모바일에서는 제목 오른쪽). 첫 화면에서 한 번 찍히는 모션이 있다: 0.25초 뒤에 1.5배 크기에서 내려앉으며 0.55초 동안 선명해진다. 도장은 사이트 전체에서 이 한 곳에만 쓴다.
 
 ### 체크 칸
 
-정사각형 칸과 제목, 한 줄 설명으로 된 행이다. 행 위아래에 가는 괘선이 있다. 빈 칸은 관리되지 않는 항목을, 녹색 체크가 든 칸은 관리 범위에 드는 항목을 뜻한다. `data-draw`가 붙은 목록은 화면에 들어올 때 체크가 140ms 간격으로 차례로 그려진다(0.5초). 스크립트가 없거나 모션을 줄인 환경에서는 처음부터 다 그려져 있다.
+정사각형 칸과 제목, 한 줄 설명으로 된 행이다. 행 위아래에 옅은 선(`line`)이 있다. 빈 칸은 관리되지 않는 항목을, 녹색 체크가 든 칸은 관리 범위에 드는 항목을 뜻한다. `data-draw`가 붙은 목록은 화면에 들어올 때 체크가 140ms 간격으로 차례로 그려진다(0.5초). 스크립트가 없거나 모션을 줄인 환경에서는 처음부터 다 그려져 있다.
 
 서비스 유형 칸, 자가진단 결과의 권장 조치처럼 좁은 자리에서는 칸을 24px로 줄여 쓴다. 접수 완료 페이지는 큰 체크 칸(44px, 넓은 화면 64px)을 제목 옆에 둔다.
 
 ### 표와 칸 묶음
 
-모두 굵은 바깥 테두리 안에서 가는 괘선으로 나뉜다.
+모두 1.5px 잉크 바깥 테두리 안에서 옅은 선(`line`)으로 나뉜다.
 
-구분과 내용의 표(`.ledger`)는 굵은 구분과 옅은 내용이 한 줄을 이룬다. 768px 이상에서는 구분 칸이 11em 폭으로 고정된다.
+구분과 내용의 표(`.ledger`)는 구분(600)과 `ink-soft` 내용(400)이 한 줄을 이룬다. 768px 이상에서는 구분 칸이 11em 폭으로 고정된다.
 
 이어 붙은 칸(`.cells`, `.chips`, `.plans`)은 같은 종류의 항목을 나란히 놓는다. 칸마다 제목과 한 줄 설명이 들어간다. 서비스 유형 칸은 제목, 가격, 기준, 체크 칸 목록의 순서다.
 
@@ -365,23 +366,23 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 데이터 표(`.sheet-table`)는 머리 칸에 음영을 깔고, 좁은 화면에서는 테두리 안에서 가로로 스크롤한다.
 
-상담 칸(`.ask`)과 안내 칸(`.notice`)은 `paper-shade` 바탕의 테두리 칸이다. 상담 칸은 굵은 테두리, 안내 칸은 가는 테두리다.
+상담 칸(`.ask`)과 안내 칸(`.notice`)은 `paper-shade` 바탕의 테두리 칸이다. 상담 칸은 1.5px 잉크 테두리, 안내 칸은 1px `line` 테두리다.
 
 ### Inputs / Fields
 
-입력칸은 흰 바탕에 2px 잉크 테두리, 높이 52px 이상, 글자 굵기 600이다. select는 기본 화살표를 지우고 각진 SVG 화살표를 그린다. 초점은 3px 잉크 외곽선(간격 2px)이다. 오류가 난 칸(`aria-invalid="true"`)은 테두리가 3px `seal`로 바뀌고 아래에 굵기 800의 붉은 오류 문구가 나온다.
+입력칸은 흰 바탕에 1px 잉크 테두리, 높이 52px 이상, 글자 굵기 400이다. select는 기본 화살표를 지우고 각진 SVG 화살표를 그린다. 초점은 3px 잉크 외곽선(간격 2px)이다. 오류가 난 칸(`aria-invalid="true"`)은 테두리가 2px `seal`로 바뀌고 아래에 굵기 600의 붉은 오류 문구가 나온다.
 
 라벨은 `<label for>`와 `id`를 명시적으로 짝짓고, 필수 표시는 붉은 `*`다. 다중 선택은 `<fieldset>`과 `<legend>`로 묶는다.
 
-선택지는 점검표의 체크 칸으로 그린다. 행마다 가는 괘선이 있고(높이 52px 이상), 30px 정사각형 칸(라디오는 원)에 3px 테두리를 두며, 선택하면 녹색 체크가 들어간다. 행 hover는 `paper-shade`다.
+선택지는 점검표의 체크 칸으로 그린다. 행마다 옅은 선이 있고(높이 52px 이상), 30px 정사각형 칸(라디오는 원)에 1px 잉크 테두리를 두며, 선택하면 녹색 체크가 들어간다. 행 hover는 `paper-shade`다.
 
-동의 칸은 굵은 테두리 칸 안에 체크 칸과 문장을 둔다. 필수가 아닌 항목 묶음은 `<details>`로 접어 두며, 음영 깔린 summary와 45도 돌아가는 더하기 표시를 쓴다.
+동의 칸은 1.5px 잉크 테두리 칸 안에 체크 칸과 문장을 둔다. 필수가 아닌 항목 묶음은 `<details>`로 접어 두며, 음영 깔린 summary와 45도 돌아가는 더하기 표시를 쓴다.
 
-상담 신청서는 신청서 한 장(`.form-sheet`)으로 묶는다: 굵은 바깥 테두리 안에서 입력칸마다 가는 괘선으로 칸을 나눈다. 버튼은 높이 60px이고 모바일에서 폭을 가득 채운다.
+상담 신청서는 신청서 한 장(`.form-sheet`)으로 묶는다: 1.5px 잉크 바깥 테두리 안에서 입력칸마다 옅은 선으로 칸을 나눈다. 버튼은 높이 56px이고 모바일에서 폭을 가득 채운다.
 
 ### FAQ
 
-네이티브 `<details>/<summary>`다. 위쪽 굵은 괘선으로 시작해 질문마다 가는 괘선으로 나뉜다. 질문은 높이 60px 이상(넓은 화면 68px), 굵기 800이다. 오른쪽의 더하기 표시가 열릴 때 45도 돌아 가위표가 된다(0.25초). 질문 hover는 `paper-shade`다.
+네이티브 `<details>/<summary>`다. 위쪽 1px 잉크 선으로 시작해 질문마다 옅은 선으로 나뉜다. 질문은 높이 60px 이상(넓은 화면 68px), 굵기 600이다. 오른쪽의 더하기 표시가 열릴 때 45도 돌아 가위표가 된다(0.25초). 질문 hover는 `paper-shade`다.
 
 ### 마지막 잉크 칸(Signature Component)
 
@@ -389,15 +390,15 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 ### 모바일 하단 바
 
-768px 미만에서 화면 아래에 고정되는 두 버튼 바다. 종이색 바탕에 위쪽 굵은 괘선, 왼쪽은 테두리만 있는 "전화 상담", 오른쪽은 잉크로 채운 "15분 상담 신청"이다. 버튼 높이는 48px이다.
+768px 미만에서 화면 아래에 고정되는 두 버튼 바다. 종이색 바탕에 위쪽 1px 잉크 선, 왼쪽은 1px 테두리만 있는 "전화 상담", 오른쪽은 잉크로 채운 "15분 상담 신청"이다. 버튼 높이는 48px이다.
 
 본문의 CTA 묶음(머리칸의 버튼, 마지막 잉크 칸의 버튼)이 화면에 절반 이상 보이는 동안에는 바가 아래로 내려가 숨는다(`is-tucked`, 0.3초). 같은 버튼이 화면에 두 번 보이지 않게 하기 위해서다. `js/main.js`의 `initCtaBarTuck()`이 맡으며, 스크립트가 없으면 바는 항상 보인다.
 
 ### 자가진단의 점검 구역과 결과
 
-점검 구역(`.part`)은 굵은 테두리 칸이다. 음영 깔린 제목 칸(아이콘과 제목)과 본문 칸으로 나뉜다. 맨 위 구역은 진행 상황을 보여 준다: 가는 테두리의 흰 막대(높이 18px)를 녹색이 채우고 오른쪽에 녹색 완료 수가 나온다.
+점검 구역(`.part`)은 1.5px 잉크 테두리 칸이다. 음영 깔린 제목 칸(아이콘과 제목)과 본문 칸으로 나뉜다. 맨 위 구역은 진행 상황을 보여 준다: 가는 테두리의 흰 막대(높이 18px)를 녹색이 채우고 오른쪽에 녹색 완료 수가 나온다.
 
-결과는 창(`dialog`, 최대 720px)으로 뜬다. 행마다 가는 괘선으로 나뉜 칸에 점수 도넛, 위험도 등급, 권장 사항, 다음 단계가 들어간다. 등급 표시(`.grade`)는 3px 테두리의 각진 칸이며 테두리와 글자가 같은 색이다: 양호는 `ok`, 주의는 `ink`, 위험은 `seal`. 등급은 색과 낱말을 함께 쓴다.
+결과는 창(`dialog`, 최대 720px)으로 뜬다. 행마다 옅은 선으로 나뉜 칸에 점수 도넛, 위험도 등급, 권장 사항, 다음 단계가 들어간다. 등급 표시(`.grade`)는 1.5px 테두리의 각진 칸이며 테두리와 글자가 같은 색이다: 양호는 `ok`, 주의는 `ink`, 위험은 `seal`. 등급은 색과 낱말을 함께 쓴다.
 
 ### 모션
 
@@ -407,8 +408,8 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 ### Do:
 - **Do** 새 내용을 괘선으로 나눈 양식 부품(표, 이어 붙은 칸, 체크 칸, 절차 칸)에 담는다.
-- **Do** 굵은 괘선은 바깥 테두리와 구역 경계에, 가는 괘선은 안쪽 구분에 쓴다.
-- **Do** 제목은 굵기 900으로 왼쪽 정렬한다.
+- **Do** 1.5px 잉크 괘선은 칸 묶음의 바깥 테두리에, 1px 잉크 선은 구역 경계와 헤더에, 옅은 `line` 선은 안쪽 구분에 쓴다.
+- **Do** 제목은 굵기 600으로 왼쪽 정렬하고 600보다 굵은 글자를 쓰지 않는다. 로고만 700이다.
 - **Do** 헤더는 `position: sticky`를 유지한다.
 - **Do** 전환 CTA는 "15분 상담 신청"과 "전화 상담" 두 이름만 쓴다.
 - **Do** 모든 조작 요소를 44px 이상의 터치 영역으로 만든다.
@@ -434,7 +435,7 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 
 security-report-sample.html은 고객에게 실제로 전달하는 A4 인쇄 문서의 견본이다. 웹 전용 영역(헤더, 가상 샘플 고지, 마지막 잉크 칸, 푸터)은 다른 서브페이지와 같은 공용 마크업과 클래스를 쓰고, 인쇄할 때는 `web-only`로 모두 숨는다. 마지막 잉크 칸의 버튼은 "15분 상담 신청"과 "전화 상담"이고, 샘플 PDF 내려받기는 칸 아래의 글자 링크다. 보고서 본문에는 CTA와 연락처 반복을 두지 않는다.
 
-용지는 이 사이트의 점검표 체계가 아니라 계약서식이다. 다른 프로젝트(my-auction)가 채워서 PDF로 저장하는 서류에 쓰는 `.doc-sheet`와 같은 모양으로 `css/page-report.css`에 옮겼다. 본문 글꼴은 사이트와 같은 Pretendard(화면과 인쇄 PDF 모두, 원래 계약서식의 명조는 쓰지 않는다), 가운데 정렬 제목과 그 아래 5px 이중선, 위 2px 선과 아래 1px 선 사이에 놓인 가운데 정렬 장 제목, 굵은 조문식 소제목, 위아래 2px 선과 가는 회색 선으로 된 표, 옅은 회색 머리칸, 오른쪽에 붙는 서명란과 "(인)" 칸이 특징이다. 점검표의 Pretendard, 청흑 잉크, 3px 굵은 괘선은 이 용지 안에서 쓰지 않는다.
+용지는 이 사이트의 점검표 체계가 아니라 계약서식이다. 다른 프로젝트(my-auction)가 채워서 PDF로 저장하는 서류에 쓰는 `.doc-sheet`와 같은 모양으로 `css/page-report.css`에 옮겼다. 본문 글꼴은 사이트와 같은 Pretendard(화면과 인쇄 PDF 모두, 원래 계약서식의 명조는 쓰지 않는다), 가운데 정렬 제목과 그 아래 3px 이중선, 위 1.5px 선과 아래 1px 선 사이에 놓인 가운데 정렬 장 제목, 굵은 조문식 소제목, 위아래 1.5px 선과 옅은 회색 선으로 된 표, 옅은 회색 머리칸, 오른쪽에 붙는 서명란과 "(인)" 칸이 특징이다. 점검표의 Pretendard, 청흑 잉크, 굵은 괘선은 이 용지 안에서 쓰지 않는다.
 
 | 부품 | 클래스 | 보고서에서 쓰는 곳 |
 |---|---|---|
@@ -446,7 +447,7 @@ security-report-sample.html은 고객에게 실제로 전달하는 A4 인쇄 문
 | 문장, 목록 | `.doc-para`, `.doc-item` | 설명 문장, 번호 목록 |
 | 표 | `.doc-table`, `.doc-meta`, `.doc-ledger`, `.doc-sign` | 표지 메타 표, 데이터 표, 8장 확인 영역 |
 
-색은 먹과 회색만 쓴다. 용지 안의 변수는 `.doc-sheet`에서 정한 `--doc-ink`(#111417), `--doc-rule`(#1d2126), `--doc-hair`(#9aa1ab), `--doc-shade`(#f1f2f4), `--doc-edge`(#c3cad4)이고, 점검표 토큰은 용지 바깥(책상 `desk`, "PDF로 저장" 버튼, 웹 전용 영역)에서만 쓴다.
+색은 먹과 회색만 쓴다. 용지 안의 변수는 `.doc-sheet`에서 정한 `--doc-ink`(#111417), `--doc-rule`(#1d2126), `--doc-hair`(#c2c6cd), `--doc-shade`(#f1f2f4), `--doc-edge`(#c3cad4)이고, 점검표 토큰은 용지 바깥(책상 `desk`, "PDF로 저장" 버튼, 웹 전용 영역)에서만 쓴다.
 
 화면에서는 책상 위에 흰 용지 한 장이 이어진 모양이다. 테두리 1px, 모서리 2px, 옅은 그림자 두 겹이고, 장과 장 사이는 넉넉한 간격과 장 제목의 띠로 나눈다. 용지 위쪽에는 웹 전용 "PDF로 저장" 줄이 있고 버튼은 공용 `.btn .btn-primary`다. 누르면 `window.print()`가 열리고 대상을 "PDF로 저장"으로 고르면 A4 9쪽 PDF가 된다. 모바일(639px 이하)에서는 넓은 표가 칸으로 나눈 행 묶음으로 바뀐다.
 
@@ -457,7 +458,7 @@ security-report-sample.html은 고객에게 실제로 전달하는 A4 인쇄 문
 | 상태 | 표시 | 모양 |
 |---|---|---|
 | 정상 | 체크 | 테두리 없음, 회색 글자, 보통 굵기 |
-| 관찰 | 겹원 | 1px 회색 테두리, 굵은 글자 |
+| 관찰 | 겹원 | 1px 중간 회색(#8d949e) 테두리, 굵은 글자 |
 | 주의 | 느낌표 | 1px 먹 테두리, 굵은 글자 |
 | 조치 필요 | 세모 | 먹 바탕, 흰 글자 |
 | 긴급 | 가위표 | 먹 바탕과 흰 글자에 2px 떨어진 바깥 선 |
@@ -467,6 +468,8 @@ security-report-sample.html은 고객에게 실제로 전달하는 A4 인쇄 문
 **The Color-Plus-Mark Rule.** 상태를 색만으로 구분하지 않는다. 배지는 테두리, 표시, 낱말을 항상 함께 쓴다.
 
 랜딩의 "보고서 미리보기"(점검표 체계 안의 작은 종이)는 이 문서를 가리키는 그림이며 `.report-page`를 쓴다.
+
+용지 안의 가장 굵은 글자는 600이다(SAMPLE 워터마크만 700). 사이트의 점검표와 같은 방향으로, 굵은 글자와 두꺼운 선 대신 가는 선과 여백으로 위계를 만든다.
 
 ## 이전 파란색 체계(기록)
 
