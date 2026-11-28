@@ -241,12 +241,21 @@
                 </dl>
 
                 <div class="report">
-                    <a class="pages" href="security-report-sample.html" aria-label="월간 점검보고 샘플 보기">
+                    <!-- 샘플 보고서 발췌: 값은 tools/report_data/sample.json의 종합 상태와 같다(가상 데이터) -->
+                    <div class="pages">
                         <img class="pg pg-back" src="images/report-cover.webp" width="720" height="1018" alt="" loading="lazy" decoding="async">
                         <img class="pg pg-mid" src="images/report-infra.webp" width="720" height="1018" alt="" loading="lazy" decoding="async">
-                        <img class="pg pg-front" src="images/report-summary.webp" width="720" height="1018" alt="월간 점검보고 샘플의 경영 요약 쪽: 종합 상태, 이번 달 핵심 요약, 주요 위험, 고객 결정사항 표" loading="lazy" decoding="async">
-                    </a>
-                    <p><a href="security-report-sample.html" class="report-link">보고서 샘플 보기</a></p>
+                        <div class="pg pg-front excerpt">
+                            <p class="x-top"><span>샘플 주식회사</span><span>SAMPLE · 가상 데이터</span></p>
+                            <h3>월간 점검보고 · 경영 요약</h3>
+                            <table>
+                                <thead><tr><th scope="col">영역</th><th scope="col">상태</th><th scope="col" class="xnote">핵심 판단</th></tr></thead>
+                                <tbody><tr><th scope="row">서버</th><td><span class="xb xb-warn">주의</span></td><td class="xnote">시스템 디스크 여유 공간 부족</td></tr><tr><th scope="row">네트워크</th><td><span class="xb xb-ok">정상</span></td><td class="xnote">장애 및 오류 증가 없음</td></tr><tr><th scope="row">백업</th><td><span class="xb xb-warn">주의</span></td><td class="xnote">NAS 백업 1회 실패 후 정상화</td></tr><tr><th scope="row">계정·보안</th><td><span class="xb xb-ok">정상</span></td><td class="xnote">퇴사자 계정 정리 완료</td></tr><tr><th scope="row">수명·만료</th><td><span class="xb xb-action">조치 필요</span></td><td class="xnote">VPN 인증서 45일 후 만료</td></tr></tbody>
+                            </table>
+                            <p class="x-foot">주요 위험 3건 · 고객 결정사항 3건</p>
+                        </div>
+                    </div>
+                    <p><a href="security-report-sample.html" class="btn btn-ghost report-link">보고서 샘플 전체 보기</a></p>
                 </div>
             </div>
 

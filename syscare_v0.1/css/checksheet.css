@@ -193,15 +193,30 @@ section, h2[id] { scroll-margin-top: 84px; }
 
 /* 보고서 미리보기: 작은 종이 한 장 */
 .report { margin-top: 36px; display: grid; gap: 22px; }
-/* 실제 샘플 보고서의 쪽을 겹쳐 놓은 그림(가상 데이터, SAMPLE 표시가 찍힌 쪽 그대로) */
-.pages { display: block; position: relative; aspect-ratio: 10 / 11; max-width: 420px; }
-.pg { position: absolute; display: block; width: 66%; height: auto; background-color: #fff; border: 1px solid var(--line); transition: transform 0.35s var(--ease-out); }
-.pg-back { left: 0; top: 4%; transform: rotate(-5deg); }
-.pg-mid { left: 17%; top: 1%; transform: rotate(2.5deg); }
-.pg-front { left: 32%; top: 9%; border-color: var(--ink); }
-.pages:hover .pg-back { transform: rotate(-7deg) translateX(-6px); }
-.pages:hover .pg-mid { transform: rotate(3.5deg) translateY(-4px); }
-.report-link { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+/* 샘플 보고서: 뒤에는 실제 쪽 그림 두 장, 앞에는 경영 요약을 읽을 수 있는 크기로 옮겨 적은 발췌 한 장 */
+.pages { position: relative; padding: 34px 0 0 44px; max-width: 520px; }
+.pg { background-color: #fff; border: 1px solid var(--line); }
+img.pg { position: absolute; display: block; width: 58%; height: auto; }
+.pg-back { left: 0; top: 0; transform: rotate(-4deg); }
+.pg-mid { left: 12%; top: 4px; transform: rotate(2deg); }
+.excerpt { position: relative; border-color: var(--ink); padding: 16px 16px 14px; color: #111417; }
+.excerpt .x-top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-soft); }
+.excerpt .x-top span:first-child { font-weight: 600; color: #111417; }
+.excerpt h3 { margin-top: 14px; padding: 8px 0 9px; border-top: 1.5px solid #1d2126; border-bottom: 1px solid #1d2126; text-align: center; font-weight: 600; font-size: 1.0625rem; }
+.excerpt table { width: 100%; margin-top: 12px; border-collapse: collapse; border-top: 1.5px solid #1d2126; border-bottom: 1.5px solid #1d2126; font-size: 0.9375rem; }
+.excerpt th, .excerpt td { padding: 8px 8px; text-align: left; vertical-align: middle; border-top: 1px solid var(--line); }
+.excerpt thead th { border-top: 0; border-bottom: 1px solid #1d2126; background-color: #f1f2f4; font-size: 0.8125rem; font-weight: 600; }
+.excerpt tbody th { font-weight: 600; white-space: nowrap; }
+.excerpt td:nth-child(2), .excerpt thead th:nth-child(2) { text-align: center; white-space: nowrap; }
+.excerpt .xnote { display: none; }
+.excerpt .x-foot { margin-top: 10px; font-size: 0.8125rem; color: var(--ink-soft); }
+/* 보고서 용지와 같은 문법의 상태 표시(먹과 회색, 테두리와 채움으로 단계) */
+.xb { display: inline-flex; align-items: center; justify-content: center; min-width: 5.4em; height: 1.9em; padding: 0 0.6em; border: 1px solid transparent; font-size: 0.8125rem; font-weight: 600; line-height: 1; }
+.xb-ok { color: #4a5059; font-weight: 400; }
+.xb-watch { border-color: #8d949e; }
+.xb-warn { border-color: #1d2126; }
+.xb-action, .xb-crit { border-color: #1d2126; background-color: #1d2126; color: #fff; }
+.report-link { min-height: 48px; padding: 0 22px; font-size: 1rem; }
 
 /* 신뢰 구역 뒤 상담 칸 */
 .ask { margin-top: 40px; border: var(--rule) solid var(--ink); background-color: var(--paper-shade); padding: 24px 18px; display: grid; gap: 14px; justify-items: start; }
@@ -295,7 +310,7 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
 
 /* ── 모션: 체크가 그려지고 도장이 한 번 찍힌다 ───────────── */
 @media (prefers-reduced-motion: reduce) {
-    .mobile-cta-bar, .pg { transition: none; }
+    .mobile-cta-bar { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -360,6 +375,9 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
     .ledger dt { padding: 16px 18px; font-size: 1.1875rem; }
     .ledger dd { padding: 16px 18px 16px 0; font-size: 1.0625rem; }
     .report { margin-top: 0; }
+    .pages { padding: 44px 0 0 64px; }
+    .excerpt { padding: 20px 22px 18px; }
+    .excerpt .xnote { display: table-cell; }
     .ask { margin-top: 56px; padding: 28px 32px; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; }
     .ask p:first-child { font-size: 1.375rem; }
     .ask .btn { width: auto; grid-row: span 2; min-height: 56px; padding: 0 36px; font-size: 1.125rem; }
