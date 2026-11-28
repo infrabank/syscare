@@ -56,9 +56,8 @@
 /* "PDF로 저장" 줄: 용지 위쪽, 웹에서만 보인다 */
 .report-tools {
     max-width: 860px; margin: 0 auto 16px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+    display: flex; justify-content: flex-end;
 }
-.report-tools p { font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); flex: 1 1 280px; }
 .report-tools .btn { flex: none; }
 
 .doc-sheet {
