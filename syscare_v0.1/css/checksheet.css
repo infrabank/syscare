@@ -138,11 +138,23 @@ section, h2[id] { scroll-margin-top: 84px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); }
 .map { order: 5; margin-top: 30px; max-width: 480px; }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.map text { font-size: 17px; font-weight: 500; fill: var(--ink); }
-.map .map-cap { font-size: 14px; font-weight: 400; fill: var(--ink-soft); }
-.map-wire path { fill: none; stroke: var(--ink); stroke-width: 1; }
-.map-wire .map-flow { stroke-dasharray: 4 4; }
-.map-node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.map text { font-size: 15px; font-weight: 500; fill: var(--ink); }
+.map text.mid { text-anchor: middle; }
+.map .map-cap { font-size: 13px; font-weight: 400; fill: var(--ink-soft); }
+/* 등각 투영으로 그린 장비: 윗면은 종이색, 두 옆면은 음영 두 단계, 선은 잉크색 */
+.map polygon, .map path, .map circle { vector-effect: non-scaling-stroke; }
+.map .it, .map .ia, .map .ib, .map .iu, .map .iscr, .map .iport { stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.map .it { fill: var(--paper); }
+.map .ia { fill: var(--paper-shade); }
+.map .ib { fill: #E2DED2; }
+.map .iu, .map .iscr { fill: var(--paper); }
+.map .iport { fill: var(--ink); stroke: none; }
+.map .if { fill: none; stroke: var(--line); stroke-width: 1; }
+.map .il, .map .ilead { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.map .ilead { stroke: var(--ink-soft); }
+.map .idash { stroke-dasharray: 4 4; }
+.map .idot { fill: var(--ink); }
+.map .iled { fill: var(--ok); }
 .map-check { fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-linecap: square; stroke-dasharray: 20; stroke-dashoffset: 0; }
 
 /* 지원 방식 칸의 선 아이콘 */
@@ -175,13 +187,14 @@ section, h2[id] { scroll-margin-top: 84px; }
 
 /* 보고서 미리보기: 작은 종이 한 장 */
 .report { margin-top: 36px; display: grid; gap: 22px; }
-.report-page { border: var(--rule-thin) solid var(--line); background-color: #fff; padding: 18px 18px 6px; position: relative; }
-.report-page h3 { font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
-.report-page p { font-size: 0.9375rem; color: var(--ink-soft); font-weight: 400; padding: 10px 0; border-bottom: var(--rule-thin) solid var(--line); }
-.report-page ol { counter-reset: sec; }
-.report-page li { counter-increment: sec; display: flex; align-items: baseline; gap: 12px; padding: 11px 0; font-weight: 500; font-size: 1rem; border-bottom: 1px dashed rgba(20, 33, 61, 0.45); }
-.report-page li:last-child { border-bottom: 0; }
-.report-page li::before { content: counter(sec) "."; font-weight: 500; color: var(--ink-soft); min-width: 1.2em; }
+/* 실제 샘플 보고서의 쪽을 겹쳐 놓은 그림(가상 데이터, SAMPLE 표시가 찍힌 쪽 그대로) */
+.pages { display: block; position: relative; aspect-ratio: 10 / 11; max-width: 420px; }
+.pg { position: absolute; display: block; width: 66%; height: auto; background-color: #fff; border: 1px solid var(--line); transition: transform 0.35s var(--ease-out); }
+.pg-back { left: 0; top: 4%; transform: rotate(-5deg); }
+.pg-mid { left: 17%; top: 1%; transform: rotate(2.5deg); }
+.pg-front { left: 32%; top: 9%; border-color: var(--ink); }
+.pages:hover .pg-back { transform: rotate(-7deg) translateX(-6px); }
+.pages:hover .pg-mid { transform: rotate(3.5deg) translateY(-4px); }
 .report-link { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 신뢰 구역 뒤 상담 칸 */
@@ -276,7 +289,7 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
 
 /* ── 모션: 체크가 그려지고 도장이 한 번 찍힌다 ───────────── */
 @media (prefers-reduced-motion: reduce) {
-    .mobile-cta-bar { transition: none; }
+    .mobile-cta-bar, .pg { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -311,7 +324,7 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
 
     .hero { padding-top: 72px; padding-bottom: 64px; }
     .hero .region { margin-top: 20px; font-size: 1.1875rem; align-self: start; }
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 40px; }
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 32px; }
     .hero h1 { grid-column: 1; align-self: end; }
     .hero .region { grid-column: 1; }
     .map { order: 0; grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
