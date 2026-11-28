@@ -14,18 +14,6 @@ colors:
   on-ink-soft: "#C9CFDC"
   on-ink-deep-soft: "#B9C0CF"
   placeholder: "#68718A"
-  report-navy: "#1e293b"
-  report-navy-line: "#334155"
-  report-ink: "#111827"
-  report-muted: "#6b7280"
-  report-line: "#e5e7eb"
-  report-bg: "#f3f4f6"
-  report-blue: "#2563eb"
-  status-ok: "#15803d"
-  status-watch: "#475569"
-  status-warn: "#a16207"
-  status-action: "#c2410c"
-  status-crit: "#b91c1c"
 typography:
   display:
     fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif"
@@ -92,9 +80,6 @@ typography:
 rounded:
   none: "0"
   round: "50%"
-  report-document: "4px"
-  report-button: "10px"
-  report-badge: "999px"
 spacing:
   rule: "3px"
   rule-wide: "4px"
@@ -202,9 +187,9 @@ components:
 
 SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표의 형식을 그대로 화면에 올린다. 방문자는 서비스 설명을 읽기 전에 문서의 생김새를 먼저 본다. 백상지 바탕에 청흑색 잉크로 그은 굵은 괘선, 칸, 체크 칸, 결재란, 도장이 화면의 재료다. 가운데 정렬 제목 아래 같은 크기의 카드를 늘어놓는 업종 기본 배치는 쓰지 않는다.
 
-이 체계는 2026년 11월에 랜딩(index.html)에서 시작해 공개 페이지 전체로 넓혔다. index.html, diagnosis.html, diagnosis_success.html, regular-checkup.html, system-check.html, privacy.html, admin-bookings.html이 같은 토큰과 같은 양식 부품을 쓴다. 공용 스타일은 `css/checksheet.css`(토큰, 헤더, 버튼, 구역, 체크 칸, 표, 절차, FAQ, 마지막 칸, 푸터, 하단 바, 모션)와 `css/sheet-pages.css`(서브페이지 양식 부품)에 있고, 페이지마다 필요한 보강 규칙만 `css/page-*.css`에 둔다. Tailwind 유틸리티 클래스는 이 페이지들에서 쓰지 않는다.
+이 체계는 2026년 11월에 랜딩(index.html)에서 시작해 공개 페이지 전체로 넓혔다. index.html, diagnosis.html, diagnosis_success.html, regular-checkup.html, system-check.html, privacy.html, admin-bookings.html, security-report-sample.html이 같은 토큰과 같은 양식 부품을 쓴다. 공용 스타일은 `css/checksheet.css`(토큰, 헤더, 버튼, 구역, 체크 칸, 표, 절차, FAQ, 마지막 칸, 푸터, 하단 바, 모션)와 `css/sheet-pages.css`(서브페이지 양식 부품)에 있고, 페이지마다 필요한 보강 규칙만 `css/page-*.css`에 둔다. Tailwind 유틸리티 클래스는 이 페이지들에서 쓰지 않는다.
 
-월간 보고서 샘플(security-report-sample.html)은 이 체계에 속하지 않는다. 인쇄 문서로서 자체 `<style>` 블록과 자체 CSS 변수를 유지하며, 아래 "보고서 문서" 절에서 따로 다룬다. 2026년 7월 신뢰성 개편 때의 파란색 Tailwind 체계는 "이전 파란색 체계" 절에 기록으로만 남긴다.
+월간 보고서 샘플(security-report-sample.html)도 같은 토큰을 쓴다. A4 종이 안의 표, 배지, 인쇄 규칙만 `css/page-report.css`에서 따로 정하며, 아래 "보고서 문서" 절에서 다룬다. 2026년 7월 신뢰성 개편 때의 파란색 Tailwind 체계는 "이전 파란색 체계" 절에 기록으로만 남긴다.
 
 라이트 모드만 지원한다. `:root { color-scheme: light; }`로 고정했고, 종이와 잉크라는 재료 자체가 밝은 바탕을 전제로 한다.
 
@@ -445,35 +430,46 @@ SYSCARE의 공개 사이트는 고객이 계약 뒤 매달 받게 될 점검표�
 - **Don't** 실시간 카운터, 남은 슬롯 게이지, 이탈 방지 팝업처럼 긴급성을 조작하는 부품을 만들지 않는다.
 - **Don't** 검증할 수 없는 수치, 후기, 인증 배지를 넣지 않는다.
 
-## 보고서 문서(별도 문법)
+## 보고서 문서
 
-security-report-sample.html은 점검표 체계로 옮기지 않았다. 고객에게 실제로 전달하는 A4 인쇄 문서의 견본이므로 자체 `<style>` 블록과 자체 CSS 변수를 유지한다. 이 절의 내용은 이전 DESIGN.md의 서술을 이어받은 것이다.
+security-report-sample.html은 고객에게 실제로 전달하는 A4 인쇄 문서의 견본이다. 웹 전용 영역(헤더, 가상 샘플 고지, 마지막 잉크 칸, 푸터)은 다른 서브페이지와 같은 공용 마크업과 클래스를 쓰고, 인쇄할 때는 `web-only`로 모두 숨는다. 마지막 잉크 칸의 버튼은 "15분 상담 신청"과 "전화 상담"이고, 샘플 PDF 내려받기는 칸 아래의 글자 링크다. 보고서 본문에는 CTA와 연락처 반복을 두지 않는다.
 
-변수 이름이 점검표 체계와 일부 겹치지만(`--ink`, `--paper`, `--ok`) 값이 다르다. 두 문법은 파일이 달라 서로 영향을 주지 않으며, 한 페이지에 두 스타일을 함께 불러오지 않는다.
+종이는 `css/page-report.css`의 `.doc-page`다. 랜딩 미리보기의 `.report-page`(checksheet.css)와 이름이 겹치지 않게 따로 불렀다. 색은 점검표 토큰을 그대로 쓰고 보고서만의 변수를 만들지 않는다.
 
-| 변수 | 토큰 | 값 | 쓰는 곳 |
-|---|---|---|---|
-| `--navy` | `report-navy` | #1e293b | 장 제목, 표지 제목, 웹 전용 영역의 채운 칸 |
-| `--navy-line` | `report-navy-line` | #334155 | 표 위쪽의 강조 선 |
-| `--ink` | `report-ink` | #111827 | 본문 |
-| `--muted` | `report-muted` | #6b7280 | 캡션, 메타 정보 |
-| `--line` | `report-line` | #e5e7eb | 종이 테두리, 표 선 |
-| `--bg` | `report-bg` | #f3f4f6 | 종이 바깥 바탕 |
-| `--blue` | `report-blue` | #2563eb | 링크, 웹 전용 헤더의 로고와 버튼 |
+| 쓰는 곳 | 토큰 | 값 |
+|---|---|---|
+| 종이(웹) | `paper` | #FBFAF6 |
+| 종이(인쇄) | 흰색 | #FFFFFF |
+| 종이 바깥 바탕 | `desk` | #D9D5CA |
+| 본문, 장 제목, 모든 괘선 | `ink` | #14213D |
+| 캡션, 메타 정보, 쪽 꼬리말 | `ink-soft` | #46506A |
+| 표 머리, 표지 항목 칸, 확인 영역 항목 칸, 강조 칸 | `paper-shade` | #F1EFE7 |
 
-상태 배지는 다섯 단계다: 정상(`status-ok`), 관찰(`status-watch`), 주의(`status-warn`), 조치 필요(`status-action`), 긴급(`status-crit`). "관찰"은 경고처럼 보이지 않도록 슬레이트 계열을 쓴다. 배지는 알약 모양(999px)이고 상태색의 옅은 바탕, 옅은 테두리, 진한 글자를 쓴다. 다섯 단계 밖의 상태를 새로 만들지 않는다.
+모서리는 모두 직각이고 그림자와 그라디언트가 없다. 표와 칸은 굵은 괘선(3px) 바깥 테두리 안에서 가는 괘선(1.5px)으로 나뉜다. 종이는 가는 괘선 테두리로 한 장임을 나타내고, 인쇄할 때는 테두리를 없애고 `break-after: page`로 쪽을 나눈다. 모바일에서는 넓은 표가 칸으로 나눈 행 묶음으로 바뀐다. 견본에는 SAMPLE 워터마크(잉크색 6% 불투명도)와 가상 데이터 고지를 유지한다.
 
-**The Color-Plus-Mark Rule.** 상태를 색만으로 구분하지 않는다. 배지는 색, 표시, 낱말을 항상 함께 쓴다.
+상태 배지는 다섯 단계이며 각진 테두리 칸이다. 새 상태색을 만들지 않고, 녹색과 붉은색은 점검표의 두 규칙을 따른다.
 
-모양도 따로다. 종이(`.report-page`)는 4px, 웹 전용 버튼은 10px 반경에 1px 테두리를 쓴다. 웹에서 보이는 헤더는 반투명 흰 바탕의 이전 헤더 그대로다. 종이는 그림자 없이 1px 테두리로 한 장임을 나타내고, 인쇄할 때는 테두리를 없애고 `break-after: page`로 쪽을 나눈다. 견본에는 SAMPLE 워터마크와 가상 데이터 고지를 유지한다.
+| 상태 | 표시 | 모양 |
+|---|---|---|
+| 정상 | ✓ | `ok` 테두리와 글자, 흰 바탕 |
+| 관찰 | ◎ | `ink-soft` 가는 테두리와 글자, `paper-shade` 바탕 |
+| 주의 | ! | `ink` 굵은 테두리(3px), 흰 바탕 |
+| 조치 필요 | ▲ | `seal` 테두리와 글자, 흰 바탕 |
+| 긴급 | ✕ | `seal` 바탕, `paper` 글자 |
 
-랜딩의 "보고서 미리보기"(점검표 체계 안의 작은 종이)는 이 문서를 가리키는 그림일 뿐이고 이 문법을 따르지 않는다.
+위험도 글자는 "높음"이 `seal`, "중간"이 `ink`, "낮음"이 `ink-soft`다. 다섯 단계 밖의 상태를 새로 만들지 않는다.
+
+**The Color-Plus-Mark Rule.** 상태를 색만으로 구분하지 않는다. 배지는 테두리, 표시, 낱말을 항상 함께 쓴다.
+
+**The Ruled-Callout Rule.** 보고서의 강조 칸(`.callout`)은 왼쪽 색 띠가 아니라 가는 괘선의 전체 테두리와 `paper-shade` 바탕으로 만든다.
+
+랜딩의 "보고서 미리보기"(점검표 체계 안의 작은 종이)는 이 문서를 가리키는 그림이며 `.report-page`를 쓴다.
 
 ## 이전 파란색 체계(기록)
 
 2026년 7월 신뢰성 개편부터 2026년 11월까지 쓴 체계다. North Star는 "증빙 서류함(The Verifiable Ledger)"이었고, Tailwind 유틸리티 클래스로 작성했다. 지금은 이관한 페이지 어디에서도 `css/tailwind.css`와 `css/style.css`를 불러오지 않는다. 새 화면의 근거로 삼지 않는다.
 
-당시의 값은 다음과 같다. 강조색은 파란색 하나(#2563eb, hover #1d4ed8)였고 회색조(#111827, #374151, #6b7280, #e5e7eb, #f9fafb)로 위계를 만들었다. 모서리는 8px, 12px, 16px, 9999px의 네 단계였고 카드에 옅은 그림자 한 단계를 썼다. 헤더는 반투명 흰 바탕에 1px 테두리였다. 이 가운데 지금도 화면에 남은 것은 보고서 문서의 웹 전용 헤더와 링크의 파란색뿐이다.
+당시의 값은 다음과 같다. 강조색은 파란색 하나(#2563eb, hover #1d4ed8)였고 회색조(#111827, #374151, #6b7280, #e5e7eb, #f9fafb)로 위계를 만들었다. 모서리는 8px, 12px, 16px, 9999px의 네 단계였고 카드에 옅은 그림자 한 단계를 썼다. 헤더는 반투명 흰 바탕에 1px 테두리였다. 지금은 공개 페이지 어디에도 이 값이 남아 있지 않다.
 
 점검표 체계가 이어받은 결정은 그대로 유효하다: sticky 헤더, 44px 터치 영역, `keep-all` 줄바꿈, 글자 크기 상한, 라이트 모드 고정, 짧은 명사구 문구, CTA 이름 두 가지, 모바일 하단 바, 긴급성 조작과 검증 불가 수치의 금지, 명시적 라벨과 fieldset 구조.
 
@@ -492,5 +488,5 @@ booking.html과 consultation.html은 diagnosis.html로 대체된 옛 페이지�
 - regular-checkup.html은 하단 바가 있으나 `js/main.js`를 불러오지 않는다. 그래서 본문 CTA가 보이는 동안에도 바가 숨지 않는다.
 - regular-checkup.html의 서비스 유형 세 칸은 칸마다 "15분 상담 신청" 버튼을 둔다. 칸마다 CTA를 두지 않는다는 랜딩의 배치 원칙과 맞지 않는다.
 - 자가진단 결과에서 도넛 색의 경계(80점, 60점)와 등급의 경계(70점, 40점)가 다르다. 점수에 따라 도넛은 붉은데 등급은 "주의"로 나올 수 있다.
-- 보고서 문서의 상태 배지는 표시를 글자 기호로 그린다. 새 화면의 표시는 인라인 SVG로 그린다.
+- 보고서 문서의 상태 배지는 표시를 글자 기호(✓ ◎ ! ▲ ✕)로 그린다. 새 화면의 표시는 인라인 SVG로 그린다.
 - `css/checksheet.css` 첫머리의 주석은 이 파일을 랜딩 전용이라고 적고 있으나 실제로는 모든 공개 페이지가 함께 쓴다.

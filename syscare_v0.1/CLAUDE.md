@@ -59,7 +59,7 @@ npx serve .
 
 ### Dependencies
 - **CSS (2026-11 점검표 개편)** - 공개 페이지는 Tailwind를 쓰지 않는다. `css/checksheet.css`(토큰·헤더·버튼·구역·체크 칸·푸터·하단 바)와 `css/sheet-pages.css`(서브페이지 양식 부품)를 차례로 불러오고, 페이지 전용 규칙은 `css/page-*.css`에 둔다. 시각 규칙의 기준 문서는 저장소 루트의 `DESIGN.md`다. 새 마크업에 Tailwind 유틸리티 클래스를 쓰지 않는다.
-- **Tailwind CSS (구 체계)** - `css/tailwind.css`와 `css/style.css`는 리다이렉트 전용 레거시 페이지(booking.html, consultation.html)만 참조한다. `npm run build:css`는 남아 있으나 이관된 페이지에는 영향이 없다. `security-report-sample.html`은 자체 `<style>` 블록을 유지한다.
+- **Tailwind CSS (구 체계)** - `css/tailwind.css`와 `css/style.css`는 리다이렉트 전용 레거시 페이지(booking.html, consultation.html)만 참조한다. `npm run build:css`는 남아 있으나 이관된 페이지에는 영향이 없다. `security-report-sample.html`도 같은 공용 CSS에 `css/page-report.css`를 더해 쓴다.
 - **Chart.js** - Pinned to `chart.js@4` via jsDelivr with `defer` (system-check.html only)
 - **Icons** - Inline hand-written SVG (24 viewBox, line/solid to match source), no icon font. Font Awesome has been removed from every active page.
 - **Pretendard Variable** - Korean-optimized variable font, loaded as the dynamic subset (`pretendardvariable-dynamic-subset.min.css`) instead of the static per-weight build

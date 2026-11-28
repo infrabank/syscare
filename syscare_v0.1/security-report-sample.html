@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%2314213D%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-weight=%27bold%27 font-family=%27sans-serif%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>월간 전산 유지보수 보고서 샘플 - SYSCARE</title>
     <meta name="description" content="SYSCARE 월간 전산 유지보수 보고서 샘플. 경영 요약, 위험·우선순위, 백업 복구검증, 고객 결정사항까지 — 매월 고객사에 제출하는 관리 보고서 형식을 확인하세요.">
@@ -15,273 +15,76 @@
     <!-- SEO: Canonical URL -->
     <link rel="canonical" href="https://syscare.co.kr/security-report-sample.html">
 
-    <style>
-        /* ============ 기본 ============ */
-        :root {
-            --navy: #1e293b;
-            --navy-line: #334155;
-            --ink: #111827;
-            --muted: #6b7280;
-            --line: #e5e7eb;
-            --paper: #ffffff;
-            --bg: #f3f4f6;
-            --blue: #2563eb;
-            --ok: #15803d;
-            --watch: #475569;
-            --warn: #a16207;
-            --action: #c2410c;
-            --crit: #b91c1c;
-            color-scheme: light;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-            background: var(--bg);
-            color: var(--ink);
-            line-height: 1.5;
-            word-break: keep-all;
-            overflow-wrap: break-word;
-            font-size: 16px;
-        }
-        a { color: var(--blue); }
-
-        /* ============ 웹 전용 상단/하단 ============ */
-        .site-header {
-            position: sticky; top: 0; z-index: 50;
-            background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
-            border-bottom: 1px solid var(--line);
-            padding-top: env(safe-area-inset-top);
-        }
-        .site-header .inner {
-            max-width: 1100px; margin: 0 auto; padding: 0 16px;
-            height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        }
-        .logo { font-size: min(1.25rem, 22px); font-weight: 800; color: var(--blue); text-decoration: none; }
-        .header-actions { display: flex; gap: 8px; }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            height: 44px; padding: 0 16px; border-radius: 10px;
-            font-weight: 700; text-decoration: none; font-size: min(0.875rem, 15px);
-        }
-        .btn-primary { background: var(--blue); color: #fff; }
-        .btn-outline { border: 1px solid var(--line); color: #374151; background: #fff; }
-
-        .sample-banner {
-            background: #fefce8; border-bottom: 1px solid #fde68a;
-            color: #854d0e; font-size: 14px; text-align: center; padding: 10px 16px;
-        }
-
-        /* ============ 보고서 문서 ============ */
-        .report-wrap { max-width: 860px; margin: 24px auto 0; padding: 0 12px; }
-        .report-page {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            padding: 32px 24px;
-            margin-bottom: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        @media (min-width: 768px) { .report-page { padding: 48px 56px; } }
-
-        /* 표지 */
-        .cover { min-height: 520px; display: flex; flex-direction: column; }
-        .cover .brand { font-weight: 800; color: var(--navy); letter-spacing: .02em; }
-        .cover .doc-title { font-size: 30px; font-weight: 800; color: var(--navy); margin: 96px 0 8px; line-height: 1.25; }
-        .cover .doc-sub { color: var(--muted); font-size: 15px; margin-bottom: 56px; }
-        .cover-meta { width: 100%; max-width: 420px; border-top: 2px solid var(--navy); font-size: 14.5px; margin: 0; }
-        .cover-meta div { display: flex; border-bottom: 1px solid var(--line); padding: 9px 2px; }
-        .cover-meta dt { width: 110px; color: var(--muted); flex-shrink: 0; }
-        .cover-meta dd { margin: 0; font-weight: 600; }
-        .watermark {
-            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-            font-size: 110px; font-weight: 800; color: rgba(30, 41, 59, 0.06);
-            transform: rotate(-24deg); pointer-events: none; user-select: none; letter-spacing: .1em;
-        }
-        .cover-note { margin-top: auto; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
-
-        /* 섹션 제목 */
-        .sec-title {
-            font-size: 20px; font-weight: 800; color: var(--navy);
-            border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin: 0 0 6px;
-        }
-        .sec-caption { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
-        .sub-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 26px 0 10px; }
-
-        /* 상태 배지: 색+아이콘+텍스트 (색상만으로 구분하지 않음) */
-        .badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-            white-space: nowrap; border: 1px solid transparent;
-        }
-        .badge::before { font-size: 11px; }
-        .b-ok     { color: var(--ok);     background: #f0fdf4; border-color: #bbf7d0; } .b-ok::before     { content: "✓"; }
-        .b-watch  { color: var(--watch);  background: #f8fafc; border-color: #cbd5e1; } .b-watch::before  { content: "◎"; }
-        .b-warn   { color: var(--warn);   background: #fefce8; border-color: #fde68a; } .b-warn::before   { content: "!"; }
-        .b-action { color: var(--action); background: #fff7ed; border-color: #fed7aa; } .b-action::before { content: "▲"; }
-        .b-crit   { color: var(--crit);   background: #fef2f2; border-color: #fecaca; } .b-crit::before   { content: "✕"; }
-
-        .sev { font-weight: 700; }
-        .sev-high { color: var(--action); }
-        .sev-mid  { color: var(--warn); }
-        .sev-low  { color: var(--watch); }
-
-        /* 표 */
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        thead { display: table-header-group; }
-        th {
-            text-align: left; background: #f8fafc; color: #334155;
-            font-weight: 700; padding: 8px 10px; border-top: 1.5px solid var(--navy-line);
-            border-bottom: 1px solid var(--line); font-size: 12.5px;
-        }
-        td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-        td.ctr, th.ctr { text-align: center; }
-        tr { break-inside: avoid; page-break-inside: avoid; }
-        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
-
-        .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
-        .callout {
-            border-left: 3px solid var(--navy); background: #f8fafc;
-            padding: 12px 16px; font-size: 14px; margin-top: 14px;
-        }
-
-        /* 웹: 기술 상세 섹션 기본 접힘 (인쇄 시엔 항상 펼침) */
-        .sec-toggle {
-            display: block; width: 100%; margin-top: 14px;
-            height: 44px; border: 1px dashed #cbd5e1; border-radius: 8px;
-            background: #f8fafc; color: #334155; font-weight: 700; font-size: 14px;
-            cursor: pointer; font-family: inherit;
-        }
-        .detail-sec:not(.open) .sec-body { display: none; }
-        .detail-sec.open .sec-toggle { display: none; }
-
-        /* 페이지 하단 문서 정보 (웹에서도 문서 느낌 유지) */
-        .page-foot {
-            margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line);
-            font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-        }
-
-        /* 승인 영역 */
-        .sign-box { border: 1px solid var(--line); margin-top: 14px; }
-        .sign-box > div { display: flex; border-bottom: 1px solid var(--line); }
-        .sign-box > div:last-child { border-bottom: 0; }
-        .sign-box dt { width: 120px; background: #f8fafc; padding: 12px 14px; font-size: 13px; color: #334155; font-weight: 700; flex-shrink: 0; }
-        .sign-box dd { margin: 0; padding: 12px 14px; flex: 1; min-height: 44px; font-size: 13.5px; color: var(--muted); }
-
-        /* 웹 CTA */
-        .cta-section { max-width: 860px; margin: 8px auto 48px; padding: 0 12px; }
-        .cta-inner {
-            background: var(--navy); border-radius: 12px; color: #fff;
-            padding: 32px 24px; text-align: center;
-        }
-        .cta-inner h2 { margin: 0 0 6px; font-size: 22px; }
-        .cta-inner p { margin: 0 0 20px; opacity: .85; font-size: 14.5px; }
-        .cta-buttons { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
-        .cta-buttons .btn { height: 48px; font-size: 16px; }
-        .btn-white { background: #fff; color: var(--navy); }
-        .btn-ghost { border: 1px solid rgba(255,255,255,.45); color: #fff; }
-
-        .site-footer {
-            background: var(--navy); color: #94a3b8; text-align: center;
-            font-size: 13px; padding: 32px 16px; line-height: 1.7;
-        }
-        .site-footer a { color: #cbd5e1; }
-
-        /* ============ 모바일: 넓은 표 → 카드 전환 ============ */
-        @media (max-width: 639px) {
-            table.resp { font-size: 14px; }
-            table.resp thead { display: none; }
-            table.resp tr {
-                display: block; border: 1px solid var(--line); border-radius: 8px;
-                margin-bottom: 10px; padding: 6px 12px;
-            }
-            table.resp td {
-                display: flex; justify-content: space-between; gap: 12px;
-                border-bottom: 1px dashed #eef0f3; padding: 7px 0; text-align: right;
-            }
-            table.resp td:last-child { border-bottom: 0; }
-            table.resp td::before {
-                content: attr(data-label);
-                color: var(--muted); font-size: 12.5px; font-weight: 600;
-                flex-shrink: 0; text-align: left;
-            }
-            table.resp td.td-main { font-weight: 700; text-align: left; justify-content: flex-start; }
-            table.resp td.td-main::before { display: none; }
-        }
-
-        /* ============ 인쇄 / PDF ============ */
-        @page { size: A4; margin: 16mm 15mm; }
-        @media print {
-            .site-header, .site-footer, .web-only, .cta-section, .sample-banner, .mobile-cta-bar { display: none !important; }
-            body { background: #fff; color: #111; font-size: 10pt; }
-            .report-wrap { max-width: none; margin: 0; padding: 0; }
-            .report-page {
-                border: 0; border-radius: 0; padding: 0; margin: 0;
-                break-after: page; overflow: visible;
-            }
-            .report-page:last-of-type { break-after: auto; }
-            .cover { min-height: 240mm; }
-            .cover .doc-title { font-size: 26pt; margin-top: 60mm; }
-            .sec-title { font-size: 14pt; }
-            table { font-size: 8.8pt; }
-            th { font-size: 8.3pt; }
-            .badge { font-size: 8pt; border: 1px solid #999; }
-            .detail-sec .sec-body { display: block !important; }
-            .sec-toggle { display: none !important; }
-            .watermark { color: rgba(30,41,59,0.07); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            th, .badge, .callout, .sign-box dt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            a { color: inherit; text-decoration: none; }
-            .page-foot { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/checksheet.css">
+    <link rel="stylesheet" href="css/sheet-pages.css">
+    <link rel="stylesheet" href="css/page-report.css">
 </head>
 <body>
+<div class="sheet">
     <!-- 웹 전용 헤더 -->
     <header class="site-header web-only">
-        <div class="inner">
-            <a href="index.html" class="logo">SYSCARE</a>
+        <div class="bar">
+            <a href="index.html" class="header-logo">SYSCARE</a>
+            <nav class="site-nav" aria-label="주요 메뉴">
+                <a href="index.html#scope">관리 범위</a>
+                <a href="index.html#trust">신뢰 근거</a>
+                <a href="index.html#support">지원·비용</a>
+                <a href="index.html#faq">FAQ</a>
+            </nav>
             <div class="header-actions">
-                <a href="tel:010-3861-8079" class="btn btn-outline" aria-label="전화 상담 010-3861-8079">전화 상담</a>
-                <a href="diagnosis.html" class="btn btn-primary">15분 상담 신청</a>
+                <a href="tel:010-3861-8079" aria-label="전화 상담 010-3861-8079" class="header-phone"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></a>
+                <a href="diagnosis.html" class="header-cta">15분 상담 신청</a>
             </div>
         </div>
     </header>
 
     <!-- 샘플 고지 -->
-    <div class="sample-banner web-only">
+    <div class="sample-banner wrap web-only">
         본 문서는 보고서 형식을 설명하기 위한 <strong>가상 샘플</strong>입니다. 회사명·장비명·수치·장애 내역은 실제 고객 데이터가 아닙니다.
     </div>
 
     <main class="report-wrap" id="report"><!-- JS가 REPORT_DATA로 렌더링 --></main>
 
     <noscript>
-        <p style="max-width:860px;margin:24px auto;padding:0 16px;">
+        <p class="noscript-note">
             보고서 샘플을 표시하려면 JavaScript가 필요합니다.
             <a href="files/syscare-monthly-report-sample.pdf">PDF 샘플 내려받기</a>
         </p>
     </noscript>
 
-    <!-- 웹 전용 CTA -->
-    <section class="cta-section web-only">
-        <div class="cta-inner">
+    <!-- 웹 전용 마지막 칸 -->
+    <section class="closing wrap web-only" id="cta">
+        <div class="signoff">
             <h2>이런 보고서를 매달 받고 싶다면</h2>
-            <p>보고서 항목은 고객 환경(서버·NAS·네트워크 구성)에 맞춰 조정됩니다.</p>
-            <div class="cta-buttons">
-                <a href="diagnosis.html" class="btn btn-white">15분 상담 신청</a>
-                <a href="files/syscare-monthly-report-sample.pdf" class="btn btn-ghost" download>샘플 PDF 내려받기</a>
+            <p class="lead">보고서 항목은 고객 환경(서버·NAS·네트워크 구성)에 맞춰 조정됩니다.</p>
+            <div class="actions">
+                <a href="diagnosis.html" class="btn btn-primary">15분 상담 신청</a>
+                <a href="tel:010-3861-8079" class="btn btn-ghost"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.09l-4.423-1.107a1.125 1.125 0 00-1.173.417l-.97 1.293a.75.75 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143.75.75 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 상담</a>
             </div>
+            <div class="more"><a href="files/syscare-monthly-report-sample.pdf" download>샘플 PDF 내려받기</a></div>
         </div>
     </section>
 
     <!-- 웹 전용 푸터 -->
-    <footer class="site-footer web-only">
-        <div><strong style="color:#e2e8f0;">SYSCARE</strong> · 세종·대전·충청권 중소기업 전산 유지보수</div>
-        <div><a href="privacy.html">개인정보처리방침</a></div>
-        <div style="font-size:12px;">SYSCARE는 (주)마이로켓(대표 제현우, 사업자등록번호 216-88-00409)이 운영하는 서비스입니다.</div>
-        <div style="font-size:12px;">&copy; 2025 SYSCARE. All rights reserved.</div>
+    <footer class="site-footer wrap web-only">
+        <div class="name">SYSCARE</div>
+        <ul>
+            <li><a href="diagnosis.html">상담 신청</a></li>
+            <li><a href="regular-checkup.html">서비스 비용</a></li>
+            <li><a href="security-report-sample.html">보고서 샘플</a></li>
+            <li><a href="system-check.html">자가진단</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+        <p class="contact"><span class="nb">010-3861-8079 (평일 09:00~18:00)</span> <span class="nb">jhw@mlkit.co.kr</span></p>
+        <p>세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
+        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
+        <div class="legal">
+            <p><span class="nb">상호: (주)마이로켓</span> | <span class="nb">대표자: 제현우</span> | <span class="nb">사업자등록번호: 216-88-00409</span> | <span class="nb">통신판매업신고: 2018-세종아름-0019</span></p>
+            <p>주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | <span class="nb">전화: 010-3861-8079</span> | <span class="nb">개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)</span></p>
+            <p>&copy; 2025 SYSCARE. All rights reserved.</p>
+        </div>
     </footer>
+</div>
 
     <script>
     /* =====================================================================
@@ -441,7 +244,7 @@
         const d = REPORT_DATA;
         const html = `
         <!-- 0. 표지 -->
-        <section class="report-page cover">
+        <section class="doc-page cover">
             ${m.is_sample ? '<div class="watermark" aria-hidden="true">SAMPLE</div>' : ''}
             <div class="brand">SYSCARE</div>
             <h1 class="doc-title">월간 전산 유지보수 보고서</h1>
@@ -462,7 +265,7 @@
         </section>
 
         <!-- 1. 경영 요약 -->
-        <section class="report-page">
+        <section class="doc-page">
             <h2 class="sec-title">1. 경영 요약</h2>
             <p class="sec-caption">이 페이지만으로 현재 상태와 필요한 결정을 파악할 수 있습니다.</p>
 
@@ -501,7 +304,7 @@
         </section>
 
         <!-- 2. 서비스 수행 현황 -->
-        <section class="report-page">
+        <section class="doc-page">
             <h2 class="sec-title">2. 서비스 수행 현황</h2>
             <p class="sec-caption">${m.is_sample ? '아래 수치는 가상 데이터입니다.' : ''}</p>
 
@@ -529,7 +332,7 @@
         </section>
 
         <!-- 3. 점검 대상과 자산 현황 (웹: 기본 접힘) -->
-        <section class="report-page detail-sec">
+        <section class="doc-page detail-sec">
             <h2 class="sec-title">3. 점검 대상과 자산 현황</h2>
             <p class="sec-caption">SYSCARE가 이번 달 점검·관리한 범위입니다.</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-assets">자산 현황 상세 펼치기</button>
@@ -552,7 +355,7 @@
         </section>
 
         <!-- 4. 인프라 상태 상세 (웹: 기본 접힘) -->
-        <section class="report-page detail-sec">
+        <section class="doc-page detail-sec">
             <h2 class="sec-title">4. 인프라 상태 상세</h2>
             <p class="sec-caption">${m.inspection_basis}</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-infra">인프라 상태 상세 펼치기</button>
@@ -586,7 +389,7 @@
         </section>
 
         <!-- 5. 백업·복구검증 -->
-        <section class="report-page">
+        <section class="doc-page">
             <h2 class="sec-title">5. 백업·복구검증</h2>
             <p class="sec-caption">백업 성공과 복구 가능성은 별도로 검증합니다.</p>
 
@@ -638,7 +441,7 @@
         </section>
 
         <!-- 6. 수명·만료·예산 계획 (웹: 기본 접힘) -->
-        <section class="report-page detail-sec">
+        <section class="doc-page detail-sec">
             <h2 class="sec-title">6. 수명·만료·예산 계획</h2>
             <p class="sec-caption">예산 등급: 즉시 · 3개월 이내 · 6개월 이내 · 차년도 계획 (가격 미확정 항목은 "견적 필요")</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
@@ -659,7 +462,7 @@
         </section>
 
         <!-- 7. 미결 과제와 개선계획 -->
-        <section class="report-page">
+        <section class="doc-page">
             <h2 class="sec-title">7. 미결 과제·다음 계획</h2>
             <p class="sec-caption">미결 과제는 담당·기한·차단 요인까지 추적합니다.</p>
 
@@ -685,7 +488,7 @@
         </section>
 
         <!-- 8. 고객 확인·승인 -->
-        <section class="report-page">
+        <section class="doc-page">
             <h2 class="sec-title">8. 고객 확인·승인</h2>
             <p class="sec-caption">아래 항목은 고객사의 회신이 필요한 내용입니다. 이 문서의 확인란은 서면 기록용이며 전자 승인 기능이 아닙니다.</p>
 

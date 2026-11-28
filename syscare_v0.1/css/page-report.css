@@ -1,0 +1,161 @@
+/* security-report-sample.html 전용: A4 보고서 종이와 인쇄 규칙
+   공용 토큰(css/checksheet.css)을 그대로 쓰고, 종이 안의 표, 배지, 칸만 여기서 정한다.
+   checksheet.css의 .report-page(랜딩 미리보기)와 겹치지 않도록 이 페이지의 종이는 .doc-page로 부른다. */
+
+/* ── 웹 화면: 책상 위에 놓인 A4 종이 ───────────────────── */
+.report-wrap {
+    background-color: var(--desk);
+    padding: 24px 12px 4px;
+}
+.doc-page {
+    --doc-rule: 3px;
+    --doc-thin: 1.5px;
+    background-color: var(--paper);
+    color: var(--ink);
+    border: var(--doc-thin) solid var(--ink);
+    max-width: 860px;
+    margin: 0 auto 20px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+@media (min-width: 768px) {
+    .report-wrap { padding: 32px 24px 12px; }
+    .doc-page { padding: 48px 56px; }
+}
+
+.sample-banner {
+    background-color: var(--paper-shade);
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-size: 0.9375rem; font-weight: 500;
+    padding-top: 12px; padding-bottom: 12px;
+}
+.sample-banner strong { font-weight: 900; }
+
+.noscript-note { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+
+/* 표지 */
+.cover { min-height: 520px; display: flex; flex-direction: column; }
+.cover .brand { font-weight: 900; letter-spacing: 0.02em; }
+.cover .doc-title { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; margin: 96px 0 8px; line-height: 1.25; }
+.cover .doc-sub { color: var(--ink-soft); font-weight: 500; font-size: 15px; margin-bottom: 56px; }
+.cover-meta { margin-bottom: 24px; width: 100%; max-width: 420px; border: var(--doc-rule) solid var(--ink); font-size: 14.5px; }
+.cover-meta div { display: flex; border-bottom: var(--doc-thin) solid var(--ink); }
+.cover-meta div:last-child { border-bottom: 0; }
+.cover-meta dt { width: 110px; flex-shrink: 0; padding: 9px 12px; background-color: var(--paper-shade); border-right: var(--doc-thin) solid var(--ink); font-weight: 700; }
+.cover-meta dd { padding: 9px 12px; font-weight: 700; }
+.watermark {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 110px; font-weight: 900; color: rgba(20, 33, 61, 0.06);
+    transform: rotate(-24deg); pointer-events: none; user-select: none; letter-spacing: 0.1em;
+}
+.cover-note { margin-top: auto; font-size: 12.5px; color: var(--ink-soft); font-weight: 500; border-top: var(--doc-thin) solid var(--ink); padding-top: 14px; }
+
+/* 장 제목 */
+.sec-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; border-bottom: var(--doc-rule) solid var(--ink); padding-bottom: 8px; margin: 0 0 6px; }
+.sec-caption { font-size: 13px; color: var(--ink-soft); font-weight: 500; margin: 0 0 18px; }
+.sub-title { font-size: 15px; font-weight: 800; margin: 26px 0 10px; }
+
+/* 상태 배지: 색이 아니라 테두리, 표시, 낱말로 구분한다. 녹색은 정상, 빨강은 조치 필요와 긴급에만 쓴다 */
+.badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 800; padding: 2px 8px; border-radius: 0;
+    white-space: nowrap; border: var(--doc-thin) solid var(--ink); background-color: #fff; color: var(--ink);
+}
+.badge::before { font-size: 11px; }
+.b-ok     { color: var(--ok); border-color: var(--ok); }                                            .b-ok::before     { content: "✓"; }
+.b-watch  { color: var(--ink-soft); border-color: var(--ink-soft); background-color: var(--paper-shade); } .b-watch::before  { content: "◎"; }
+.b-warn   { border-width: var(--doc-rule); padding: 0 6px; }                                         .b-warn::before   { content: "!"; }
+.b-action { color: var(--seal); border-color: var(--seal); }                                        .b-action::before { content: "▲"; }
+.b-crit   { color: var(--paper); background-color: var(--seal); border-color: var(--seal); }        .b-crit::before   { content: "✕"; }
+
+.sev { font-weight: 800; }
+.sev-high { color: var(--seal); }
+.sev-mid  { color: var(--ink); }
+.sev-low  { color: var(--ink-soft); }
+
+/* 표: 굵은 바깥 선, 가는 안쪽 선 */
+.doc-page table { width: 100%; border-collapse: collapse; font-size: 13.5px; border: var(--doc-rule) solid var(--ink); }
+.doc-page thead { display: table-header-group; }
+.doc-page th, .doc-page td { border-bottom: var(--doc-thin) solid var(--ink); border-right: var(--doc-thin) solid var(--ink); }
+.doc-page th { text-align: left; background-color: var(--paper-shade); color: var(--ink); font-weight: 800; padding: 8px 10px; font-size: 12.5px; }
+.doc-page td { padding: 9px 10px; vertical-align: top; }
+.doc-page tr > :last-child { border-right: 0; }
+.doc-page td.num, .doc-page th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.doc-page td.ctr, .doc-page th.ctr { text-align: center; }
+.doc-page tr { break-inside: avoid; page-break-inside: avoid; }
+.avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+.doc-page .note { font-size: 12px; margin-top: 8px; }
+.callout { border: var(--doc-thin) solid var(--ink); background-color: var(--paper-shade); padding: 12px 16px; font-size: 14px; margin-top: 14px; }
+
+/* 웹: 기술 상세 장은 기본 접힘, 인쇄에서는 항상 펼침 */
+.sec-toggle {
+    display: block; width: 100%; margin-top: 14px; min-height: 44px;
+    border: var(--doc-thin) solid var(--ink); border-radius: 0;
+    background-color: var(--paper-shade); color: var(--ink); font-weight: 800; font-size: 14px;
+    cursor: pointer; font-family: inherit;
+    transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+.sec-toggle:hover { background-color: var(--ink); color: var(--paper); }
+.detail-sec:not(.open) .sec-body { display: none; }
+.detail-sec.open .sec-toggle { display: none; }
+
+/* 쪽 꼬리말 */
+.page-foot {
+    margin-top: 28px; padding-top: 10px; border-top: var(--doc-thin) solid var(--ink);
+    font-size: 11.5px; color: var(--ink-soft); font-weight: 500;
+    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+
+/* 확인 영역 */
+.sign-box { border: var(--doc-rule) solid var(--ink); margin-top: 14px; }
+.sign-box > div { display: flex; border-bottom: var(--doc-thin) solid var(--ink); }
+.sign-box > div:last-child { border-bottom: 0; }
+.sign-box dt { width: 120px; flex-shrink: 0; background-color: var(--paper-shade); border-right: var(--doc-thin) solid var(--ink); padding: 12px 14px; font-size: 13px; font-weight: 800; }
+.sign-box dd { flex: 1; min-height: 44px; padding: 12px 14px; font-size: 13.5px; color: var(--ink-soft); }
+
+/* 모바일: 넓은 표는 칸으로 나눈 행 묶음으로 바꾼다 */
+@media (max-width: 639px) {
+    .doc-page table.resp { font-size: 14px; border: 0; }
+    .doc-page table.resp thead { display: none; }
+    .doc-page table.resp tr { display: block; border: var(--doc-thin) solid var(--ink); margin-bottom: 10px; padding: 6px 12px; }
+    .doc-page table.resp td {
+        display: flex; justify-content: space-between; gap: 12px;
+        border-right: 0; border-bottom: var(--doc-thin) solid var(--ink); padding: 7px 0; text-align: right;
+    }
+    .doc-page table.resp td:last-child { border-bottom: 0; }
+    .doc-page table.resp td::before { content: attr(data-label); color: var(--ink-soft); font-size: 12.5px; font-weight: 700; flex-shrink: 0; text-align: left; }
+    .doc-page table.resp td.td-main { font-weight: 800; text-align: left; justify-content: flex-start; }
+    .doc-page table.resp td.td-main::before { display: none; }
+}
+
+/* ── 인쇄 / PDF ─────────────────────────────────────────── */
+@page { size: A4; margin: 16mm 15mm; }
+@media print {
+    .web-only { display: none !important; }
+    body { background-color: #fff; color: #111; font-size: 10pt; }
+    .sheet { max-width: none; margin: 0; background-color: #fff; }
+    .report-wrap { background: none; padding: 0; }
+    .doc-page {
+        max-width: none; background-color: #fff;
+        border: 0; padding: 0; margin: 0;
+        break-after: page; overflow: visible; font-size: 10pt;
+    }
+    .doc-page:last-of-type { break-after: auto; }
+    .cover { min-height: 240mm; }
+    .cover .doc-title { font-size: 26pt; margin-top: 60mm; }
+    .sec-title { font-size: 14pt; }
+    .doc-page table { font-size: 8.8pt; }
+    .doc-page th { font-size: 8.3pt; }
+    .badge { font-size: 8pt; }
+    .detail-sec .sec-body { display: block !important; }
+    .sec-toggle { display: none !important; }
+    .watermark { color: rgba(20, 33, 61, 0.07); }
+    .doc-page th, .badge, .callout, .sign-box dt, .cover-meta dt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .watermark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+    .page-foot { display: none; }
+}
