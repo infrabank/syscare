@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SYSCARE is a Korean IT system management service landing page focused on prevention rather than recovery ("복구가 아니라, 애초에 막는 게 전산의 일입니다"). The main application is a static website built with HTML5, CSS3, vanilla JavaScript, Tailwind CSS, and Chart.js.
+SYSCARE is a Korean IT system management service landing page focused on prevention rather than recovery ("복구가 아니라, 애초에 막는 게 전산의 일입니다"). The main application is a static website built with HTML5, CSS3, vanilla JavaScript, and a hand-written stylesheet set (`css/checksheet.css`, `css/sheet-pages.css`, `css/page-*.css`; the design system is recorded in the root `DESIGN.md`). The self-check score ring is inline SVG; there is no external chart library. Tailwind CSS is only used by legacy pages (see Building CSS).
 
 **Repository Structure:**
 - `syscare_v0.1/` - Main web application (see [syscare_v0.1/CLAUDE.md](syscare_v0.1/CLAUDE.md) for detailed documentation)
@@ -40,12 +40,14 @@ npx serve .
 ### Operator Tools
 루트에서 실행한다. 스크립트는 `tools/`에 있고 Chrome이 필요한 것은 `puppeteer-core`와 시스템 Chrome(경로는 환경변수 `CHROME_PATH`로 지정 가능)을 쓴다.
 ```bash
-npm run build:report   # sample.json을 샘플 페이지에 반영하고 샘플 PDF와 랜딩 쪽 그림 재생성
+npm run build:report   # sample.json을 샘플 페이지에 반영(화면용 본문 미리 쓰기), 샘플 PDF와 랜딩 쪽 그림 재생성, 응답 헤더 해시 갱신
+npm run build:headers  # _headers의 CSP 해시만 다시 계산 (인라인 스크립트를 고친 뒤)
 npm run report -- --data <json> --out <폴더>   # 실제 고객 보고서 report.html + report.pdf (저장소 밖 경로만)
 npm run check:site     # 전화번호, 사업자 정보, 상담 버튼, 링크, 사이트맵, 이미지 속성 점검(jest)
 npm run build:sitemap  # sitemap.xml의 lastmod를 git 마지막 수정일로 갱신
 npm run shots [-- 쪽이름]   # 공개 페이지 1440px, 390px 전체 캡처 (.impeccable/review/shots/)
 npm run check:deploy [-- --wait 초]   # 운영 사이트와 HEAD 파일 비교
+npm run check:live     # 배포 뒤에 운영 사이트를 실제 브라우저로 열어 보안 헤더, 콘솔 오류와 CSP 위반, 인라인 스크립트 실행 여부 확인
 ```
 
 ### Building CSS
@@ -60,9 +62,14 @@ npm run watch:css   # rebuild on change while editing
 
 ### Testing Architecture
 - **Framework**: Jest 29.7.0
-- **Test Location**: `__tests__/calculateScore.test.js`
-- **Module Under Test**: `syscare_v0.1/js/system-check.js` - Risk assessment scoring algorithm
-- **Test Coverage**: Score calculation, risk level classification, and recommendation generation
+- **Test Location**: `__tests__/` (7 files, 89 tests)
+  - `calculateScore.test.js`, `assessmentHandoff.test.js`: scoring and the hand-off summary to the consult form
+  - `systemCheckPage.test.js`: self-check progress (10 questions, result button opens at 8) and the inline SVG ring
+  - `reportPrerender.test.js`: `build:report` prerendered body between the `REPORT_HTML` markers
+  - `contentIntegrity.test.js`, `siteConsistency.test.js`: site copy, links, sitemap, images
+  - `publicSiteQuality.test.js`: required-field disclosure, service regions, skip links, footer, `_headers` CSP hash match
+- **Main Module Under Test**: `syscare_v0.1/js/system-check.js` - Risk assessment scoring algorithm
+- **Test Coverage**: Score calculation, risk level classification, recommendation generation, plus page-level checks of the built HTML, CSS and `_headers`
 
 ### Key Test Scenarios
 1. **Low Risk**: High-scoring configurations (score: 100, enterprise-grade security)
@@ -123,7 +130,7 @@ When adding tests for new features in `syscare_v0.1/`:
 - The root `package.json` is for testing only - the web app has no build dependencies
 - All web application code resides in `syscare_v0.1/` - refer to [syscare_v0.1/CLAUDE.md](syscare_v0.1/CLAUDE.md) for:
   - Form submission workflows (dual Formspree + REST API)
-  - Chart.js implementation details
+  - Self-check score ring (inline SVG) implementation details
   - Admin dashboard CRUD operations
   - SEO and regional optimization strategy
   - Complete file structure and page descriptions

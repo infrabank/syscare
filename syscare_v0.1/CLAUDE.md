@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SYSCARE is a Korean IT system management service landing page focused on prevention rather than recovery ("복구가 아니라, 애초에 막는 게 전산의 일입니다"). Static website built with HTML5, CSS3, vanilla JavaScript, Tailwind CSS, and Chart.js.
+SYSCARE is a Korean IT system management service landing page focused on prevention rather than recovery ("복구가 아니라, 애초에 막는 게 전산의 일입니다"). Static website built with HTML5, CSS3 and vanilla JavaScript. The public pages use the hand-written check-sheet stylesheets (see Dependencies); the self-check score ring is inline SVG and no external chart library is loaded.
 
 ## Current Security State (Authoritative)
 
@@ -12,6 +12,7 @@ SYSCARE is a Korean IT system management service landing page focused on prevent
 - The public site does not load GA4 or other analytics. Add analytics only with an accurate privacy disclosure and an explicit consent/default-denied design.
 - Placeholder Google Search Console verification tags are not shipped. Add only a real verification value.
 - Consultation submissions use Formspree. The former unauthenticated `tables/diagnosis_requests` admin flow is disabled and must not be restored without a protected backend.
+- Response headers live in `_headers` (nosniff, Referrer-Policy, X-Frame-Options, Content-Security-Policy, short cache lifetimes). The CSP allows the two inline scripts (diagnosis.html, security-report-sample.html) by SHA-256 hash. After editing an inline script run `python tools/build_headers.py` from the repo root (also `npm run build:headers`; `npm run build:report` runs it last); `__tests__/publicSiteQuality.test.js` fails when a hash is stale. After a deploy run `npm run check:live` to open the live site in a real browser and check the headers, console errors, CSP violations and that the inline scripts ran. The jsDelivr font CSS carries no SRI hash on purpose: it is generated dynamically and jsDelivr advises against SRI for it.
 - Any later sections describing the old admin dashboard, GA4, GSC placeholder, or RESTful Table API are historical implementation notes, not active architecture.
 
 ## Development Commands
@@ -27,19 +28,20 @@ npx serve .
 ```
 
 ### Testing Checklist
-- Form submissions: Test both Formspree and REST API backends complete successfully
+- Form submissions: Test that the Formspree submission completes; after a server error or a timeout there is no resend, only a network failure triggers one multipart retry
 - Responsive design: Validate at 768px (tablet) and 1024px (desktop) breakpoints
 - Admin dashboard: Test all CRUD operations (GET, POST, PATCH, DELETE) against RESTful Table API
-- Chart.js: Verify cost comparison and risk analysis charts render correctly
+- Self-check score ring: Verify the inline SVG ring fills and changes colour at 80 and 60 points (no external chart library)
+- Reflow: No horizontal scroll at 320-1440px with text at 100/150/200%; keyboard focus is not hidden behind the sticky header or the mobile bar
 - Cross-browser: Chrome, Safari, Firefox, Edge
 
 ## Architecture & Key Files
 
 ### Conversion Flow (Active Pages)
-- **index.html** - Main landing page with hero section and Chart.js cost comparison chart
+- **index.html** - Main landing page (H1 "전산 담당자가 필요할 때, SYSCARE")
 - **diagnosis.html** - **PRIMARY CONVERSION FUNNEL** - All major CTAs lead here (unified diagnosis form)
 - **diagnosis_success.html** - Post-submission success page
-- **system-check.html** - Interactive 20-question self-assessment with risk scoring and Chart.js visualization
+- **system-check.html** - Interactive 10-question self-assessment (the result button opens after 8 answers) with risk scoring and an inline SVG score ring; nothing is sent to a server
 
 ### Admin & Support Pages
 - **admin-bookings.html** - Disabled security notice. A real dashboard requires server-side authentication and per-operation authorization.
@@ -52,7 +54,7 @@ npx serve .
 
 ### Core Assets
 - **css/style.css** - Custom animations, ripple effects, brand-specific component styles
-- **js/main.js** - Landing page functionality, Chart.js integration, scroll animations, counter animations
+- **js/main.js** - Landing page functionality (`initCtaBarTuck`, `initCheckDraw`, `initCTATracking`)
 - **js/system-check.js** - Assessment tool logic with progress tracking and score calculation
 
 ## Technical Stack
@@ -60,46 +62,23 @@ npx serve .
 ### Dependencies
 - **CSS (2026-11 점검표 개편)** - 공개 페이지는 Tailwind를 쓰지 않는다. `css/checksheet.css`(토큰·헤더·버튼·구역·체크 칸·푸터·하단 바)와 `css/sheet-pages.css`(서브페이지 양식 부품)를 차례로 불러오고, 페이지 전용 규칙은 `css/page-*.css`에 둔다. 시각 규칙의 기준 문서는 저장소 루트의 `DESIGN.md`다. 새 마크업에 Tailwind 유틸리티 클래스를 쓰지 않는다.
 - **Tailwind CSS (구 체계)** - `css/tailwind.css`와 `css/style.css`는 리다이렉트 전용 레거시 페이지(booking.html, consultation.html)만 참조한다. `npm run build:css`는 남아 있으나 이관된 페이지에는 영향이 없다. `security-report-sample.html`도 같은 공용 CSS에 `css/page-report.css`를 더해 쓴다.
-- **Chart.js** - Pinned to `chart.js@4` via jsDelivr with `defer` (system-check.html only)
+- **Charts** - None. The self-check score ring is inline SVG drawn by `js/system-check.js` (two circles, `stroke-dasharray`; 80+ points `ok`, 60+ `ink`, below `seal`). The Chart.js script tag was removed in 2026-11.
 - **Icons** - Inline hand-written SVG (24 viewBox, line/solid to match source), no icon font. Font Awesome has been removed from every active page.
 - **Pretendard Variable** - Korean-optimized variable font, loaded as the dynamic subset (`pretendardvariable-dynamic-subset.min.css`) instead of the static per-weight build
 
-### Backend Integration - Dual Submission Strategy
+### Backend Integration - Formspree Only
 
-**IMPORTANT**: All forms use dual submission for reliability:
-
-1. **Formspree** (Backup/Email notification)
-   - Primary endpoint: `https://formspree.io/f/xldprrkd` (diagnosis form)
-   - Secondary endpoint: `https://formspree.io/f/xeqyrkrw` (legacy forms)
-
-2. **RESTful Table API** (Primary data storage for admin dashboard)
-   - Base URL: Relative paths from document root (e.g., `tables/diagnosis_requests`)
-   - Active table: `diagnosis_requests`
-   - Legacy table: `booking_requests` (no longer used)
-   - Operations: GET (with filters), POST, PATCH, DELETE
-   - No authentication shown in code (likely handled via API key in production)
+현재 상담 신청(diagnosis.html)은 Formspree 한 곳(`https://formspree.io/f/xldprrkd`)으로만 보낸다. 서버 측 저장소(RESTful Table API)와 관리자 화면은 쓰지 않는다. 아래 "Form Submission Pattern"의 옛 이중 전송 예시는 삭제했고, 과거 기록은 git 이력에서 확인한다.
 
 ### Form Submission Pattern
-```javascript
-// Standard dual submission pattern used across the site
-try {
-  // 1. Submit to Formspree for email notification
-  await fetch('https://formspree.io/f/xldprrkd', {
-    method: 'POST',
-    body: formData,
-    headers: { 'Accept': 'application/json' }
-  });
-
-  // 2. Submit to REST API for admin dashboard
-  await fetch('tables/diagnosis_requests', {
-    method: 'POST',
-    body: JSON.stringify(data),
-    headers: { 'Content-Type': 'application/json' }
-  });
-} catch (error) {
-  // Fallback: Retry Formspree if REST API fails
-}
-```
+- 전송은 `post()` 한 곳을 거치며 15초(`TIMEOUT_MS = 15000`) 뒤 `AbortController`로 끊는다.
+- 첫 전송은 JSON(`Content-Type: application/json`)이다.
+- 서버가 준 실패 응답(4xx, 5xx)과 시간 초과 뒤에는 중복 접수를 막으려고 다시 보내지 않고, 신청서 아래의 오류 안내(`#submitError`)를 보인다.
+- 응답을 받지 못한 네트워크 오류(연결 실패, 사전 요청 거부)일 때만 `FormData`(multipart)로 한 번 더 보낸다.
+- 필수 항목은 회사명, 담당자명, 연락처, 사업장 지역, 불편한 문제이고, 개인정보 동의 칸과 `privacy.html`의 표에 같은 목록이 적혀 있다. 이 목록을 바꾸면 세 곳을 함께 고친다.
+- 칸별 오류 문구는 `aria-invalid`, `aria-describedby`로 연결하고 값을 고치면 바로 지운다. 묶음(불편한 문제, 동의)의 오류는 묶음 전체에 표시한다.
+- 사업장 지역 선택지에 아산이 있다.
+- 자가진단 결과를 신청서에 붙이는 것은 사용자가 체크했을 때뿐이다(`assessment_summary`).
 
 ## Business Logic & Data Flow
 
@@ -143,7 +122,7 @@ Diagnosis requests move through 4 stages:
 ### JavaScript Architecture
 - Vanilla ES6+ JavaScript (no frameworks)
 - Progressive enhancement (core functionality works without JS)
-- Chart.js initialized in `initCostChart()` with custom Korean labels and tooltips
+- The self-check score ring is inline SVG updated by `createScoreChart(score)` in `js/system-check.js` (no chart library)
 - Intersection Observer API for scroll animations and lazy loading
 - Counter animations use `requestAnimationFrame` with easeOutCubic easing
 
@@ -182,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function() {
 - Phone: **010-3861-8079** (평일 09:00~18:00)
 - Email: **jhw@mlkit.co.kr**
 - Service Area: **세종·대전·충청권** (원격지원 우선, 충청권 방문지원 병행)
-- Primary Target: 세종특별자치시, 대전광역시, 천안시, 청주시 중소기업
+- Primary Target: 세종특별자치시, 대전광역시, 천안시, 아산시, 청주시 중소기업
 
 ### Core Value Proposition
 경력 엔지니어가 직접 운영하는 충청권 중소기업 전산 유지보수 서비스:
@@ -191,8 +170,8 @@ document.addEventListener('DOMContentLoaded', function() {
 - 월간 점검표·장애보고서 등 문서화된 결과물 제공
 - 검증 불가능한 수치·후기·인증은 게시하지 않음 (증빙 확보 후에만 추가)
 
-### Chart.js Implementation
-1. **Risk Analysis** (system-check.html) - Doughnut chart showing self-assessment score
+### Score Ring Implementation (formerly Chart.js)
+1. **Risk Analysis** (system-check.html) - inline SVG ring (`#scoreDial`, two circles with `pathLength="100"`) showing the self-assessment score; no external library
 - index.html의 비용 비교 차트는 근거 없는 수치(300만원 vs 100만원)로 2026-07 개편에서 제거됨
 
 ## Design System
@@ -258,11 +237,10 @@ fetch(`tables/diagnosis_requests/${id}`, {
 
 ## Performance Considerations
 
-- All external resources from CDNs (jsDelivr for Pretendard, Font Awesome CDN)
-- Chart.js uses `maintainAspectRatio: false` for responsive sizing
+- The only external resource is the Pretendard font CSS from jsDelivr (allowed in the CSP); no chart library or icon font
 - Lazy image loading via Intersection Observer
 - Minimal JavaScript execution on initial page load
-- Mobile-optimized Chart.js animations (reduced motion on small screens)
+- The score ring fill is a CSS transition and is skipped under `prefers-reduced-motion`
 - Admin dashboard pagination prevents loading thousands of records
 
 ## Common Maintenance Tasks
@@ -273,10 +251,10 @@ fetch(`tables/diagnosis_requests/${id}`, {
 3. Update admin-bookings.html detail modal to display new field
 4. Update data schema documentation above
 
-### Modifying Chart.js Visualizations
-- Cost comparison chart config: `js/main.js` - `initCostChart()`
-- Risk analysis chart: `js/system-check.js` - search for `new Chart()`
-- Always use Korean labels and format numbers with `toLocaleString('ko-KR')`
+### Modifying the Score Ring
+- Ring markup: `system-check.html` (`#scoreDial`); drawing and colour class: `js/system-check.js` (`createScoreChart`, class `is-low` / `is-medium` / `is-high`)
+- Ring styles: `css/page-system-check.css` (`.dial-*`)
+- Grade thresholds (80, 60) live in `calculateScore`; keep the ring colours aligned with them and run `npm test`
 
 ### Changing CTA Destinations
 - All major CTAs point to `diagnosis.html` (青diagnosis icon: `fa-stethoscope`)
@@ -288,17 +266,18 @@ Files to update when contact details change:
 - index.html (footer, contact section, JSON-LD schema)
 - diagnosis.html (support info)
 - admin-bookings.html (emergency contact)
-- security-report-sample.html (표지 cover-note — 연락처는 표지에만 1회 표기)
+- security-report-sample.html (머리 묶음의 고지 cover-note — 연락처는 여기에만 1회 표기)
 
 ### Monthly Report Template (security-report-sample.html, 2026-07 재설계, 2026-11 계약서식 용지)
-- 데이터 기반 템플릿: 데이터는 `tools/report_data/sample.json`(항목 설명은 같은 폴더의 README.md)이고, 페이지 안의 `REPORT_DATA`는 `REPORT_DATA:BEGIN/END` 주석 사이를 `npm run build:report`가 다시 쓴다(직접 고치지 않는다). 실고객 보고서는 `npm run report -- --data <json> --out <폴더>`로 용지만 있는 `report.html`과 `report.pdf`를 만든다. 공개 저장소 보호를 위해 `is_sample=false`이고 경로가 저장소 안이면 거부한다
-- 구성(고정): 표지 → 1.경영 요약 → 2.수행 현황 → 3.자산 → 4.인프라 상세 → 5.백업·복구검증 → 6.수명·만료 → 7.미결 과제 → 8.고객 확인 (표지 한 쪽은 없고 첫 쪽 위에 머리 묶음이 놓인다. 쪽 수는 고정하지 않으며 인쇄할 때 내용 길이에 맞춰 정해진다. 샘플은 A4 4쪽)
-- 웹에서는 3·4·6장이 기본 접힘(.detail-sec), 인쇄 시 자동 펼침 — 이 동작을 제거하지 말 것
+- 데이터 기반 템플릿: 데이터는 `tools/report_data/sample.json`(항목 설명은 같은 폴더의 README.md)이고, 페이지 안의 `REPORT_DATA`는 `REPORT_DATA:BEGIN/END` 주석 사이를, 화면용 본문은 `REPORT_HTML:BEGIN/END` 주석 사이를 `npm run build:report`가 다시 쓴다(직접 고치지 않는다). 화면용 본문을 미리 써넣으므로 스크립트가 꺼져도 본문이 보이고, noscript 스타일이 접힌 장을 펼치고 펼침 버튼을 숨긴다. 실고객 보고서는 `npm run report -- --data <json> --out <폴더>`로 용지만 있는 `report.html`과 `report.pdf`를 만들며, 이때 미리 써넣은 본문은 비운다. 공개 저장소 보호를 위해 `is_sample=false`이고 경로가 저장소 안이면 거부한다
+- 구성(고정): 머리 묶음(고객사, 제목, 문서 정보) → 1.경영 요약 → 2.수행 현황 → 3.자산 → 4.인프라 상세 → 5.백업·복구검증 → 6.수명·만료 → 7.미결 과제 → 8.고객 확인 (표지 한 쪽은 없고 첫 쪽 위에 머리 묶음이 놓인다. 쪽 수는 고정하지 않으며 인쇄할 때 내용 길이에 맞춰 정해진다. 샘플은 A4 4쪽)
+- 웹에서는 3·4·6장이 기본 접힘(.detail-sec), 인쇄 시 자동 펼침 — 이 동작을 제거하지 말 것. 접힌 장의 버튼(`.sec-toggle`)은 펼침과 접기를 오가는 토글이고 `aria-expanded`를 갱신하며 누른 뒤에도 초점이 버튼에 남는다
+- 표 머리칸은 `scope="col"`, 행 이름 칸은 `th scope="row"`다(`__tests__/reportPrerender.test.js`가 확인한다)
 - 용지: my-auction의 채워서 PDF로 저장하는 서류(계약서식 `.doc-sheet`)와 같은 모양. 마크업은 `.doc-title`, `.doc-section`, `.doc-article`, `.doc-para`, `.doc-item`, `.doc-table`(`.doc-meta`, `.doc-ledger`, `.doc-sign`)이고 규칙은 `css/page-report.css`에 있다. 용지 안에서는 먹과 회색만 쓴다
 - 웹 전용 "PDF로 저장" 버튼(`#print-btn`, 공용 `.btn`)이 `window.print()`를 연다. 정적 PDF 내려받기 링크는 그대로 둔다
-- 쪽 번호: `@page doc`의 `@bottom-center`가 "- n / N -"을 찍고, 렌더 스크립트가 `is_sample`일 때 `@top-right`에 "SAMPLE · 가상 데이터"를 덧붙인다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
+- 쪽 번호: `@page` 여백 상자가 아니라 용지 안의 `.doc-leaf::after`가 CSS 카운터로 "- n / N -"을 아래 가운데에 찍는다. `is_sample`일 때는 렌더 스크립트가 넘긴 변수로 위 오른쪽에 "SAMPLE · 가상 데이터"를 찍는다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
 - PDF 생성: 인쇄 CSS + puppeteer-core page.pdf(tools/build_report_pdf.js) → files/syscare-monthly-report-sample.pdf (샘플은 A4 4쪽)
-- 보고서 표지 왼쪽 위와 각 쪽 머리에 고객사가 들어간다. 데이터의 `meta.customer_logo`(선택, 로고 파일 경로)가 있으면 표지에 로고, 없으면 상호(`meta.customer`)가 찍힌다. 고객용 생성기는 로고 파일을 결과 HTML 안에 넣는다
+- 첫 쪽 머리 묶음의 왼쪽 위와 둘째 쪽부터 각 쪽 머리에 고객사가 들어간다. 데이터의 `meta.customer_logo`(선택, 로고 파일 경로)가 있으면 머리 묶음에 로고, 없으면 상호(`meta.customer`)가 찍힌다. 고객용 생성기는 로고 파일을 결과 HTML 안에 넣는다
 - 로고(표식과 직접 그린 SYSCARE 글자)는 `python tools/logo.py`가 모든 페이지의 헤더·푸터와 `images/logo.svg`에 써넣는다. HTML의 로고 SVG를 손으로 고치지 않는다
 - 샘플 PDF는 `npm run build:report`로 다시 만든다(PDF 쪽 수가 렌더 스크립트가 나눈 쪽 수와 다르면 오류로 끝나고 기존 파일을 바꾸지 않는다). 이 명령이 `python tools/report_pages.py`까지 실행해 랜딩의 보고서 쪽 그림(images/report-*.webp)도 다시 만든다. 랜딩 머리칸의 구성도 SVG는 `python tools/hero_map.py syscare_v0.1/index.html`로 다시 만든다
 - 인쇄: `@page` 여백은 0이고 여백은 `.doc-leaf` 안쪽 여백으로 만든다(인쇄 창의 여백 설정과 무관). 인쇄 직전에 렌더 스크립트의 `preparePrint()`가 용지에 `.pm` 클래스를 붙이고(인쇄용 치수: 본문 11pt, 표 10pt), 소제목 묶음의 높이를 재서 A4 쪽을 위에서부터 채운다. 마지막 쪽이 3분의 1도 차지 않으면 간격과 글자를 조금 줄여(글자는 7%까지) 쪽 수를 하나 줄이고, 줄지 않으면 쪽마다 고르게 나눈다. 인쇄가 끝나면 화면용 구조로 되돌린다. PDF 도구는 찍기 전에 `window.preparePrint()`를 부른다. 용지 폭을 넘는 요소가 있으면 Chrome이 문서 전체를 축소해 찍으므로(SAMPLE 표시가 그랬다) 넘치는 요소를 만들지 않는다
@@ -311,7 +290,7 @@ Files to update when contact details change:
 ## SEO & Regional Optimization
 
 ### Local SEO Strategy
-**Target Region**: 세종특별자치시, 대전광역시, 충청남도, 충청북도
+**Target Region**: 세종특별자치시, 대전광역시, 충청남도(천안, 아산), 충청북도(청주)
 
 The site is optimized for regional search visibility targeting SMBs in the Sejong-Daejeon-Chungcheong area:
 
@@ -321,20 +300,21 @@ The site is optimized for regional search visibility targeting SMBs in the Sejon
 - Location: `<head>` section after custom CSS
 - Type: `LocalBusiness` schema
 - Critical fields:
-  - `areaServed`: Array of cities (세종, 대전, 천안, 청주)
+  - `areaServed`: Array of cities (세종특별자치시, 대전광역시, 천안시, 아산시, 청주시)
   - `address`: 세종특별자치시 집현중앙7로 6, B동 609호
   - `openingHours`: Mo-Fr 09:00-18:00
   - `knowsAbout`: 전산 유지보수, 서버 점검, 네트워크 관리, 백업 및 복구검증
 - **DO NOT** add `aggregateRating` or review counts without real, verifiable review data
 - **DO NOT** modify schema structure without validating at schema.org/validator
 
-**2. Page Structure** (2026-07 모바일 전환형 개편 — Hero 포함 6구역 유지, 구역 추가 금지)
-- `#hero`: 라벨 + H1 "중소기업 전산 통합관리" + 배지 3개 + CTA 2개 (100vh 금지)
-- `#scope`: 관리 공백 진단 (문제 3 리스트 + 범위 4 카드)
-- `#trust`: 검증 가능한 운영 (근거 3 + 결과물 4 + 신뢰 후 CTA 1회)
-- `#support`: 지원 방식 4 + 비용 기준 요약 (상세는 regular-checkup.html)
-- `#process`: 상담 절차 3단계 + FAQ 4개 (`<details>` 아코디언, id="faq")
-- `#cta`: 최종 CTA. 그 외 sticky 헤더(.site-header) + 모바일 하단 고정 바(.mobile-cta-bar)
+**2. Page Structure** (2026-11 전산 담당자 부재 중심 개편 — 구역 추가 금지)
+- `#hero`: H1 "전산 담당자가 필요할 때, SYSCARE" + 머리칸 + CTA 2개 + 보고서 샘플 글자 링크 (100vh 금지)
+- `#scope` H2 "담당자가 없으면 생기는 일": 고충과 맡는 일
+- `#trust` H2 "검증 가능한 운영": 근거, 보고서 발췌, 신뢰 후 CTA 1회
+- `#support` H2 "필요한 만큼만 맡길 수 있습니다": 지원 방식과 비용 기준(금액은 적지 않고 "환경 확인 후 견적 안내", 상세는 regular-checkup.html)
+- `#process` H2 "시작하는 방법": 상담 절차 3단계. 이어서 `#faq` H2 "자주 묻는 질문"(`<details>` 9개)
+- `#cta` H2 "회사 정보와 가장 불편한 점을 남겨 주세요": 최종 CTA. 그 외 sticky 헤더(.site-header) + 모바일 하단 고정 바(.mobile-cta-bar)
+- 모든 페이지 첫머리에 "본문으로 건너뛰기" 링크(`.skip-link`)가 있고 `main`은 `id="main"`, `tabindex="-1"`이다
 - 헤더는 `position: sticky` — fixed로 되돌리면 Hero 가림 버그 재발
 - 가상 후기·기관 배지 섹션은 제거됨. 실제 고객 동의를 받은 후기와 증빙 가능한
   인증만 추가할 것 (익명 사례는 "익명 사례"임을 명시)
@@ -349,18 +329,18 @@ The site is optimized for regional search visibility targeting SMBs in the Sejon
 ### SEO Maintenance Guidelines
 
 **When adding new content:**
-1. Include regional keywords naturally: 세종, 대전, 충청도, 천안, 청주
+1. Include regional keywords naturally: 세종, 대전, 충청도, 천안, 청주, 아산
 2. Maintain semantic HTML hierarchy (H1 → H2 → H3)
 3. Update JSON-LD schema if business info changes
 
 **Title & Meta Description Pattern:**
 - Title format: `SYSCARE | [서비스] [지역] [타겟고객]`
 - Meta description: Include region + value prop + CTA within 155 characters
-- Current title: "세종·대전 중소기업 전산 유지보수·서버·백업 관리 | SYSCARE"
+- Current title: "세종·대전·청주·천안·아산 중소기업 전산 담당 | 전산 유지보수 SYSCARE"
 
 **Regional Keyword Density:**
 - Primary: 세종, 대전, 충청도
-- Secondary: 천안, 청주, 세종특별자치시, 대전광역시
+- Secondary: 천안, 청주, 아산, 세종특별자치시, 대전광역시
 - Target density: 1-2% (natural integration, avoid keyword stuffing)
 
 ### AI Search Engine Optimization

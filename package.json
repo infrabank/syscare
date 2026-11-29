@@ -12,7 +12,8 @@
     "build:sitemap": "node tools/build_sitemap.js",
     "shots": "node tools/shots.js",
     "check:deploy": "node tools/check_deploy.js",
-    "build:headers": "python tools/build_headers.py"
+    "build:headers": "python tools/build_headers.py",
+    "check:live": "node tools/check_live.js"
   },
   "devDependencies": {
     "jest": "^29.7.0",

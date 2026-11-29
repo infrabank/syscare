@@ -83,6 +83,15 @@
         ],
         "createdAt": "2026-11-28T06:18:45.637Z",
         "reason": "agent decided: detector resolves the navy sections (.signoff #14213D, .site-footer #0B1529, navy buttons) as white; the finish reviewer confirmed from captures and CSS that this text sits on navy"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "syscare_v0.1/security-report-sample.html"
+        ],
+        "createdAt": "2026-11-29T10:03:08.843Z",
+        "reason": "agent decided: detector reads light text (#c9cfdc, #fbfaf6) as sitting on white; the real background is the navy last cell of the report table, confirmed from CSS and captures"
       }
     ]
   }

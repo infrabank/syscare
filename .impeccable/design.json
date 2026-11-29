@@ -12,11 +12,21 @@
       "paper": { "role": "neutral", "displayName": "백상지", "canonical": "#FBFAF6", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
       "paper-shade": { "role": "neutral", "displayName": "종이 음영", "canonical": "#F1EFE7", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
       "desk": { "role": "neutral", "displayName": "책상", "canonical": "#D9D5CA", "tonalRamp": ["#2B2924", "#5A564C", "#8C877A", "#B5B0A2", "#D9D5CA", "#E4E0D4", "#F1EFE7", "#FBFAF6"] },
-      "field-white": { "role": "neutral", "displayName": "입력칸 흰색", "canonical": "#FFFFFF" },
+      "white": { "role": "neutral", "displayName": "흰색(CSS 변수 없이 #fff 직접값)", "canonical": "#FFFFFF" },
       "on-ink-soft": { "role": "neutral", "displayName": "잉크 위 보조 글자", "canonical": "#C9CFDC" },
       "on-ink-deep-soft": { "role": "neutral", "displayName": "푸터 보조 글자", "canonical": "#B9C0CF" },
       "placeholder": { "role": "neutral", "displayName": "자리 표시 글자", "canonical": "#68718A" },
-      "line": { "role": "neutral", "displayName": "옅은 괘선", "canonical": "#BDBFC6" }
+      "line": { "role": "neutral", "displayName": "옅은 괘선", "canonical": "#BDBFC6" },
+      "dial-track": { "role": "neutral", "displayName": "점수 고리의 빈 부분", "canonical": "#E4E0D4" },
+      "paper-deep": { "role": "neutral", "displayName": "구성도 장비 옆면 음영", "canonical": "#E2DED2" },
+      "logo-check-on-ink": { "role": "secondary", "displayName": "푸터 로고의 체크(짙은 바탕 위)", "canonical": "#6FCF9A" },
+      "doc-ink": { "role": "neutral", "displayName": "보고서 문서 먹(문서 전용)", "canonical": "#111417" },
+      "doc-rule": { "role": "neutral", "displayName": "보고서 문서 괘선(문서 전용)", "canonical": "#1d2126" },
+      "doc-soft": { "role": "neutral", "displayName": "보고서 문서 보조 글자(문서 전용)", "canonical": "#4a5059" },
+      "doc-hair": { "role": "neutral", "displayName": "보고서 문서 옅은 선(문서 전용)", "canonical": "#c2c6cd" },
+      "doc-shade": { "role": "neutral", "displayName": "보고서 문서 머리칸 음영(문서 전용)", "canonical": "#f1f2f4" },
+      "doc-edge": { "role": "neutral", "displayName": "보고서 용지 테두리(문서 전용)", "canonical": "#c3cad4" },
+      "doc-mid": { "role": "neutral", "displayName": "보고서 관찰 배지 테두리(문서 전용)", "canonical": "#8d949e" }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "랜딩 H1 한 곳(768px 미만)." },
@@ -31,7 +41,9 @@
       "legal": { "displayName": "Legal", "purpose": "푸터의 사업자 표기." },
       "button": { "displayName": "Button", "purpose": "본문 버튼." }
     },
-    "shadows": [],
+    "shadows": [
+      { "name": "doc-sheet", "value": "0 1px 2px rgb(28 36 48 / 0.06), 0 10px 28px rgb(28 36 48 / 0.08)", "purpose": "보고서 용지(.doc-sheet) 한 곳에만 있는 옅은 그림자. 인쇄에서는 꺼진다. 점검표 부품에는 쓰지 않는다." }
+    ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "체계 전체의 유일한 감속 곡선(--ease-out)." },
       { "name": "color-transition", "value": "background-color 0.18s, color 0.18s, transform 0.18s", "purpose": "버튼과 헤더 버튼의 hover, 눌렀을 때 1px 내려감." },
@@ -39,12 +51,15 @@
       { "name": "stamp", "value": "0.55s, 지연 0.25s, scale(1.5) rotate(-4deg) blur(3px)에서 scale(1) rotate(-11deg)로", "purpose": "랜딩 첫 화면에서 도장이 한 번 찍힌다." },
       { "name": "fold-rotate", "value": "transform 0.25s, rotate(45deg)", "purpose": "FAQ와 접힌 항목의 더하기 표시가 열릴 때 돈다." },
       { "name": "bar-tuck", "value": "transform 0.3s, translateY(105%)", "purpose": "본문 CTA 묶음이 보이는 동안 모바일 하단 바가 내려가 숨는다." },
-      { "name": "progress-fill", "value": "width 0.3s", "purpose": "자가진단 진행 막대." }
+      { "name": "progress-fill", "value": "width 0.3s", "purpose": "자가진단 진행 막대." },
+      { "name": "dial-fill", "value": "stroke-dasharray 0.7s ease-out", "purpose": "자가진단 점수 고리(인라인 SVG)의 채움." }
     ],
     "breakpoints": [
       { "name": "tablet", "value": "768px" },
       { "name": "desktop", "value": "1024px" },
-      { "name": "sheet-lift", "value": "1160px" }
+      { "name": "sheet-lift", "value": "1160px" },
+      { "name": "container-nav", "value": "53.75rem(헤더 컨테이너 폭, 글자 100%에서 860px)", "purpose": "헤더 앵커 메뉴 표시. FAQ 항목(.nav-wide)은 64rem(1024px) 이상." },
+      { "name": "container-narrow", "value": "22.5rem, 16rem, 14rem, 10rem(컨테이너 폭, rem)", "purpose": "헤더 압축(22.5rem), 신뢰 구역 한 열(41.5rem), 보고서 발췌 축소(16rem, 10rem), 산정 항목 한 줄씩(14rem). 글자 확대에서 가로 스크롤을 막는다." }
     ]
   },
   "components": [
@@ -142,7 +157,7 @@
       "refersTo": "status-badge",
       "description": "보고서 용지(계약서식) 안의 다섯 단계 배지. 먹과 회색만 쓰고 기호, 낱말, 테두리, 먹 채움으로 심각도를 나눈다. 크기는 모두 같다. 정상은 테두리 없는 회색 글자, 관찰은 1px 회색 테두리, 주의는 1px 먹 테두리, 조치 필요는 먹 바탕에 흰 글자, 긴급은 먹 바탕에 바깥 선을 더한다.",
       "html": "<span class=\"ds-badge ds-badge-ok\">정상</span> <span class=\"ds-badge ds-badge-watch\">관찰</span> <span class=\"ds-badge ds-badge-warn\">주의</span> <span class=\"ds-badge ds-badge-action\">조치 필요</span> <span class=\"ds-badge ds-badge-crit\">긴급</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 6.2em; height: 1.9em; padding: 0 0.6em; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: 0.8125rem; font-weight: 700; line-height: 1; border: 1px solid transparent; color: #111417; white-space: nowrap; } .ds-badge-ok { color: #4a5059; font-weight: 400; } .ds-badge-watch { border-color: #9aa1ab; } .ds-badge-warn { border-color: #1d2126; } .ds-badge-action { border-color: #1d2126; background: #1d2126; color: #fff; } .ds-badge-crit { border-color: #1d2126; background: #1d2126; color: #fff; outline: 1px solid #1d2126; outline-offset: 2px; }"
+      "css": ".ds-badge { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 6.2em; height: 1.9em; padding: 0 0.6em; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: 0.8125rem; font-weight: 600; line-height: 1; border: 1px solid transparent; color: #111417; white-space: nowrap; } .ds-badge-ok { color: #4a5059; font-weight: 400; } .ds-badge-watch { border-color: #8d949e; } .ds-badge-warn { border-color: #1d2126; } .ds-badge-action { border-color: #1d2126; background: #1d2126; color: #fff; } .ds-badge-crit { border-color: #1d2126; background: #1d2126; color: #fff; outline: 1px solid #1d2126; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -152,7 +167,7 @@
       "화면은 책상(desk) 위에 놓인 종이(sheet) 한 장이다. 768px 이상에서는 종이가 최대 1120px 폭으로 가운데 놓이고, 그 미만에서는 종이가 화면을 가득 채운다",
       "내용은 카드가 아니라 괘선으로 나눈 양식 부품에 담는다: 머리칸, 체크 칸, 구분과 내용의 표, 이어 붙은 칸, 결재란 같은 절차 칸, 서명란 자리의 잉크 칸",
       "색은 잉크 한 가지가 거의 전부를 맡는다. 녹색은 확인, 붉은색은 도장과 경고에만 쓴다",
-      "모서리는 각지고 그림자와 그라디언트가 없다. 위계는 괘선의 농도(잉크색 바깥 선과 옅은 안쪽 선)와 600을 넘지 않는 글자 굵기로 만든다",
+      "모서리는 각지고 그라디언트가 없으며, 그림자는 보고서 용지 한 곳에만 있다. 위계는 괘선의 농도(잉크색 바깥 선과 옅은 안쪽 선)와 600을 넘지 않는 글자 굵기로 만든다",
       "제목은 굵기 600으로 왼쪽 정렬한다. 로고만 700이고 그보다 굵은 글자는 쓰지 않는다",
       "모든 조작 요소는 44px 이상의 터치 영역을 갖는다"
     ],
@@ -165,8 +180,11 @@
       { "name": "The No-Kicker Rule", "body": "제목 위에 작은 문구를 얹지 않는다. 랜딩의 지역 표기도 H1 아래에 둔다. 칸 안에서 항목 이름을 적는 라벨(머리칸의 \"관리 대상\", \"담당\", \"경력\")은 양식 고유의 부품이므로 이 금지에 해당하지 않는다.", "section": "typography" },
       { "name": "The Noun-Phrase Rule", "body": "칸 안의 설명은 \"관리합니다/제공합니다\" 같은 서술형이 아니라 가운뎃점으로 이은 짧은 명사구로 쓴다(\"PC · 계정 · 프린터\"). 이전 체계에서 이어받은 문구 규칙이다.", "section": "typography" },
       { "name": "The Capped-Size Rule", "body": "글자 확대 125~200% 환경에서도 헤더와 하단 바가 한 줄을 유지하도록, 768px 미만의 로고, 헤더 버튼, 하단 바 글자에 font-size: min(...) 상한을 건다(로고 min(1.125rem, 20px), 헤더 버튼 min(0.9375rem, 16px), 하단 바 min(1rem, 17px)).", "section": "typography" },
-      { "name": "The Ruled-Not-Raised Rule", "body": "면을 띄우지 않고 선으로 나눈다. 구분이 필요하면 괘선을 긋거나 paper-shade를 깐다. 그림자, 그라디언트, 흐림 배경을 더하지 않는다.", "section": "elevation" },
-      { "name": "The Color-Plus-Mark Rule", "body": "상태를 색만으로 구분하지 않는다. 배지는 색, 표시, 낱말을 항상 함께 쓴다.", "section": "colors" }
+      { "name": "The Ruled-Not-Raised Rule", "body": "면을 띄우지 않고 선으로 나눈다. 구분이 필요하면 괘선을 긋거나 paper-shade를 깐다. 그림자, 그라디언트, 흐림 배경을 더하지 않는다. 보고서 용지의 그림자는 계약서식을 화면에 옮기기 위한 예외이며 점검표 부품에는 가져오지 않는다.", "section": "elevation" },
+      { "name": "The Color-Plus-Mark Rule", "body": "상태를 색만으로 구분하지 않는다. 배지는 테두리, 표시, 낱말을 항상 함께 쓴다.", "section": "colors" },
+      { "name": "The Reflow Rule", "body": "칸의 배치는 화면 폭이 아니라 컨테이너 폭을 rem으로 재서 정한다. 새 부품은 320~1440px 폭과 글자 100·150·200%에서 가로 스크롤이 생기지 않아야 하고, 글자를 키워 칸이 좁아지면 한 줄씩 쌓이거나 보조 열을 숨긴다. px로 잰 화면 폭 쿼리만으로 이 조건을 맞추지 않는다.", "section": "layout" },
+      { "name": "The Skip-Link Rule", "body": "모든 공개 페이지는 헤더보다 앞에 \"본문으로 건너뛰기\" 링크(.skip-link)를 둔다. 새 페이지도 main에 id=\"main\"과 tabindex=\"-1\"을 달아 갈 곳을 만든다. html에는 scroll-padding-top 84px, 768px 미만에서 scroll-padding-bottom을 두어 초점이 고정 헤더와 하단 바에 가려지지 않게 한다.", "section": "layout" },
+      { "name": "The Field-Error Rule", "body": "오류는 칸마다 표시한다: aria-invalid, 칸 아래의 오류 문구, aria-describedby 연결을 한 벌로 두고 값이 고쳐지면 바로 지운다. 묶음 오류는 묶음 전체에 표시한다. 오류를 색만으로 알리지 않는다.", "section": "components" }
     ],
     "dos": [
       "Do 새 내용을 괘선으로 나눈 양식 부품(표, 이어 붙은 칸, 체크 칸, 절차 칸)에 담는다.",
@@ -180,7 +198,7 @@
       "Do 모션을 넣을 때 prefers-reduced-motion과 스크립트 없는 환경에서 완성된 상태가 보이게 한다."
     ],
     "donts": [
-      "Don't 그림자, 그라디언트, 흐림 배경을 쓰지 않는다.",
+      "Don't 그림자, 그라디언트, 흐림 배경을 쓰지 않는다(보고서 용지 .doc-sheet의 옅은 그림자만 예외).",
       "Don't 모서리를 둥글리지 않는다. 예외는 원형 도장과 라디오 버튼뿐이다.",
       "Don't 떠 있는 카드나 같은 크기 카드의 격자를 만들지 않는다. 칸은 괘선으로 이어 붙인다.",
       "Don't 제목 위에 작은 문구를 얹지 않는다.",
