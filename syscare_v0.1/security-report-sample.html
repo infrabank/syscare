@@ -18,10 +18,16 @@
     <link rel="stylesheet" href="css/checksheet.css">
     <link rel="stylesheet" href="css/sheet-pages.css">
     <link rel="stylesheet" href="css/page-report.css">
+    <noscript><style>
+        /* 스크립트가 꺼지면 접힌 장을 모두 펼치고, 스크립트가 있어야 쓰는 버튼은 숨긴다 */
+        .detail-sec .sec-body { display: block !important; }
+        .sec-toggle, .report-tools { display: none !important; }
+    </style></noscript>
 </head>
 <body>
 <div class="sheet">
     <!-- 웹 전용 헤더 -->
+    <a class="skip-link" href="#report">본문으로 건너뛰기</a>
     <header class="site-header web-only">
         <div class="bar">
             <a href="index.html" class="header-logo" aria-label="SYSCARE 홈"><svg class="logo" viewBox="-1.2 -5.5 191.1 32" aria-hidden="true" focusable="false"><rect class="logo-box" x="0" y="0" width="24" height="24"/><g class="logo-word"><path transform="translate(39.0 0)" d="M13.7 4.5C12.6 1.5 10.4 -0.3 7.5 -0.3C4.2 -0.3 1.7 2 1.7 5.4C1.7 8.9 4.3 10.4 7.7 11.6C11.3 12.9 14 14.5 14 18.2C14 21.8 11.2 24.3 7.6 24.3C4.4 24.3 2 22.5 0.9 19.4"/><path transform="translate(59.5 0)" d="M0 0L8.5 12.6L17 0M8.5 12.6V24"/><path transform="translate(80.7 0)" d="M13.7 4.5C12.6 1.5 10.4 -0.3 7.5 -0.3C4.2 -0.3 1.7 2 1.7 5.4C1.7 8.9 4.3 10.4 7.7 11.6C11.3 12.9 14 14.5 14 18.2C14 21.8 11.2 24.3 7.6 24.3C4.4 24.3 2 22.5 0.9 19.4"/><path transform="translate(102.0 0)" d="M21.4 4.5A12.3 12.3 0 1 0 21.4 19.5"/><path transform="translate(127.4 0)" d="M0 24L9.7 0H11.3L21 24M3.8 15.4H17.2"/><path transform="translate(153.8 0)" d="M0 24V0H8.8A6.2 6.2 0 0 1 8.8 12.4H0M8.2 12.4L15.6 24"/><path transform="translate(176.0 0)" d="M12.6 0H0V24H12.6M0 11.8H10.8"/></g><path class="logo-check" d="M5.6 12.4l5.2 5.4L25.4 -3.4"/></svg></a>
@@ -51,11 +57,432 @@
         <div><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><rect class="g-paper" x="6" y="16" width="84" height="40"/><rect class="g-shade" x="6" y="16" width="24" height="40"/><path class="g-inkline" d="M30 16v40M6 36h84"/><path class="g-rule" d="M38 27h26M38 47h34"/><circle class="g-seal" cx="76" cy="26" r="9"/><circle class="g-seal" cx="76" cy="26" r="6.4"/></svg><p><strong>고객 확인란</strong><span>결정이 필요한 항목은 마지막 장에서 회신합니다.</span></p></div>
     </section>
 
-    <main class="report-wrap" id="report"><!-- JS가 REPORT_DATA로 렌더링 --></main>
+    <main class="report-wrap" id="report" tabindex="-1"><!-- REPORT_HTML:BEGIN (화면용으로 그려진 본문입니다. 스크립트가 꺼진 환경과 검색엔진을 위한 것이며 npm run build:report가 다시 씁니다. 직접 고치지 않습니다) -->
+        <div class="report-tools web-only">
+            <button type="button" class="btn btn-primary" id="print-btn">PDF로 저장</button>
+        </div>
+        <div class="doc-sheet doc-page" aria-label="월간 전산 유지보수 보고서 용지" style="--leaf-mark: &quot;SAMPLE · 가상 데이터&quot;;">
+
+        <!-- 0. 표지 -->
+        <header class="doc-head">
+            <div class="watermark" aria-hidden="true">SAMPLE</div>
+            <div class="doc-top">
+                <p class="doc-client">샘플 주식회사</p>
+                <p class="doc-brand">SYSCARE</p>
+            </div>
+            <h1 class="doc-title">월간 전산 유지보수 보고서</h1>
+            <dl class="doc-facts">
+                <div><dt>보고 기간</dt><dd>2026.06.01 ~ 2026.06.30</dd></div>
+                <div><dt>보고서 번호</dt><dd>SC-MR-2026-06-SAMPLE</dd></div>
+                <div><dt>작성일</dt><dd>2026.07.03</dd></div>
+                <div><dt>작성자</dt><dd>SYSCARE 책임 엔지니어</dd></div>
+                <div><dt>문서 등급</dt><dd>고객사 내부용</dd></div>
+                <div><dt>버전</dt><dd>v1.0</dd></div>
+            </dl>
+            <p class="doc-cover-note">본 문서는 SYSCARE 월간 유지보수 보고서의 형식을 설명하기 위한 가상 샘플입니다. 회사명·장비명·수치·장애 내역은 실제 고객 데이터가 아닙니다.<br> 문의: SYSCARE · 010-3861-8079 · jhw@mlkit.co.kr</p>
+        </header>
+
+        <!-- 1. 경영 요약 -->
+        <section class="doc-chap">
+            <h2 class="doc-section">1. 경영 요약</h2>
+            <p class="doc-para">이 페이지만으로 현재 상태와 필요한 결정을 파악할 수 있습니다.</p>
+
+            <div class="duo duo-wide"><div class="doc-block" data-no="1.1"><h3 class="doc-article">1.1 종합 상태</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th scope="col" style="width:22%">영역</th><th scope="col" style="width:22%" class="ctr">상태</th><th scope="col">핵심 판단</th></tr></thead>
+                <tbody><tr><th scope="row"><strong>서버</strong></th><td class="ctr"><span class="badge b-warn">주의</span></td><td>시스템 디스크 여유 공간 부족</td></tr><tr><th scope="row"><strong>네트워크</strong></th><td class="ctr"><span class="badge b-ok">정상</span></td><td>장애 및 오류 증가 없음</td></tr><tr><th scope="row"><strong>백업</strong></th><td class="ctr"><span class="badge b-warn">주의</span></td><td>NAS 백업 1회 실패 후 정상화</td></tr><tr><th scope="row"><strong>계정·보안</strong></th><td class="ctr"><span class="badge b-ok">정상</span></td><td>퇴사자 계정 정리 완료</td></tr><tr><th scope="row"><strong>수명·만료</strong></th><td class="ctr"><span class="badge b-action">조치 필요</span></td><td>VPN 인증서 45일 후 만료</td></tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="1.2"><h3 class="doc-article">1.2 이번 달 핵심 요약</h3>
+            <div class="doc-item"><span>1.</span><span>백업 실패 원인 조치</span></div><div class="doc-item"><span>2.</span><span>퇴사자 계정 3개 비활성화</span></div><div class="doc-item"><span>3.</span><span>공유폴더 권한 정리</span></div><div class="doc-item"><span>4.</span><span>방화벽 관리자 계정 변경</span></div>
+
+            </div></div><div class="doc-block" data-no="1.3"><h3 class="doc-article">1.3 주요 위험 (최대 3건)</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:14%" class="ctr">우선순위</th><th scope="col" style="width:28%">위험</th><th scope="col" style="width:26%">업무 영향</th><th scope="col">권고</th></tr></thead>
+                <tbody><tr>
+                    <td class="ctr" data-label="우선순위"><span class="sev sev-high">높음</span></td>
+                    <td class="td-main" data-label="위험">서버 디스크 18% 잔여</td>
+                    <td data-label="업무 영향">ERP 중단 가능성</td>
+                    <td data-label="권고">30일 이내 정리·증설</td>
+                </tr><tr>
+                    <td class="ctr" data-label="우선순위"><span class="sev sev-high">높음</span></td>
+                    <td class="td-main" data-label="위험">VPN 인증서 만료 예정</td>
+                    <td data-label="업무 영향">외부접속 중단</td>
+                    <td data-label="권고">만료 30일 전 갱신</td>
+                </tr><tr>
+                    <td class="ctr" data-label="우선순위"><span class="sev sev-mid">중간</span></td>
+                    <td class="td-main" data-label="위험">노후 스위치 보증 만료</td>
+                    <td data-label="업무 영향">장애 시 복구 지연</td>
+                    <td data-label="권고">교체 예산 검토</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="1.4"><h3 class="doc-article">1.4 고객 결정사항</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:30%">결정 요청</th><th scope="col" style="width:20%">권장 기한</th><th scope="col">선택안</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="결정 요청">서버 디스크 증설</td>
+                    <td data-label="권장 기한">2026.07.15</td>
+                    <td data-label="선택안">데이터 정리 / 디스크 증설</td>
+                </tr><tr>
+                    <td class="td-main" data-label="결정 요청">백업 보존기간</td>
+                    <td data-label="권장 기한">2026.07.20</td>
+                    <td data-label="선택안">30일 / 90일 / 1년</td>
+                </tr><tr>
+                    <td class="td-main" data-label="결정 요청">노후 스위치 교체</td>
+                    <td data-label="권장 기한">2026.07.31</td>
+                    <td data-label="선택안">유지 / 예비장비 / 교체</td>
+                </tr></tbody>
+            </table>
+        </div></section>
+
+        <!-- 2. 서비스 수행 현황 -->
+        <section class="doc-chap">
+            <h2 class="doc-section">2. 서비스 수행 현황</h2>
+            <p class="doc-para">아래 수치는 가상 데이터입니다.</p>
+
+            <div class="doc-block" data-no="2.1"><h3 class="doc-article">2.1 월간 활동 요약</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th scope="col">구분</th><th scope="col" class="amount">건수</th><th scope="col" class="amount">완료</th><th scope="col" class="amount">진행</th><th scope="col">비고</th></tr></thead>
+                <tbody><tr>
+                    <th scope="row"><strong>사용자 요청</strong></th><td class="amount">7</td><td class="amount">7</td><td class="amount">0</td><td>PC·프린터·계정</td>
+                </tr><tr>
+                    <th scope="row"><strong>장애 처리</strong></th><td class="amount">3</td><td class="amount">3</td><td class="amount">0</td><td>서버·NAS·네트워크</td>
+                </tr><tr>
+                    <th scope="row"><strong>정기 점검</strong></th><td class="amount">12</td><td class="amount">12</td><td class="amount">0</td><td>계획 대비 100%</td>
+                </tr><tr>
+                    <th scope="row"><strong>변경 작업</strong></th><td class="amount">4</td><td class="amount">4</td><td class="amount">0</td><td>권한·계정·방화벽</td>
+                </tr><tr>
+                    <th scope="row"><strong>미결 과제</strong></th><td class="amount">3</td><td class="amount">0</td><td class="amount">3</td><td>고객 결정 대기</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="2.2"><h3 class="doc-article">2.2 주요 처리 내역</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:10%">일자</th><th scope="col" style="width:14%">대상</th><th scope="col" style="width:20%">요청·증상</th><th scope="col" style="width:18%">원인</th><th scope="col" style="width:22%">조치</th><th scope="col" style="width:10%" class="ctr">상태</th></tr></thead>
+                <tbody><tr>
+                    <td data-label="일자">06.05</td>
+                    <td class="td-main" data-label="대상">직원 PC</td>
+                    <td data-label="요청·증상">ERP 실행 오류</td>
+                    <td data-label="원인">로컬 캐시 손상</td>
+                    <td data-label="조치">캐시 초기화</td>
+                    <td class="ctr" data-label="상태">완료</td>
+                </tr><tr>
+                    <td data-label="일자">06.12</td>
+                    <td class="td-main" data-label="대상">NAS 백업</td>
+                    <td data-label="요청·증상">백업 실패</td>
+                    <td data-label="원인">네트워크 지연</td>
+                    <td data-label="조치">재연결·재실행</td>
+                    <td class="ctr" data-label="상태">완료</td>
+                </tr><tr>
+                    <td data-label="일자">06.18</td>
+                    <td class="td-main" data-label="대상">파일서버</td>
+                    <td data-label="요청·증상">권한 요청</td>
+                    <td data-label="원인">조직 변경</td>
+                    <td data-label="조치">그룹 권한 수정</td>
+                    <td class="ctr" data-label="상태">완료</td>
+                </tr><tr>
+                    <td data-label="일자">06.24</td>
+                    <td class="td-main" data-label="대상">방화벽</td>
+                    <td data-label="요청·증상">관리자 변경</td>
+                    <td data-label="원인">담당자 퇴사</td>
+                    <td data-label="조치">계정 변경</td>
+                    <td class="ctr" data-label="상태">완료</td>
+                </tr></tbody>
+            </table>
+        </div></section>
+
+        <!-- 3. 점검 대상과 자산 현황 (웹: 기본 접힘) -->
+        <section class="doc-chap detail-sec">
+            <h2 class="doc-section">3. 점검 대상과 자산 현황</h2>
+            <p class="doc-para">SYSCARE가 이번 달 점검·관리한 범위입니다.</p>
+            <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-assets">자산 현황 상세 펼치기</button>
+            <div class="sec-body" id="sec-body-assets">
+            <div class="duo"><div class="doc-block" data-no="3.1"><h3 class="doc-article">3.1 관리 대상 요약</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th scope="col">자산 유형</th><th scope="col" class="amount">수량</th><th scope="col" class="amount">점검 대상</th><th scope="col">비고</th></tr></thead>
+                <tbody><tr><th scope="row"><strong>업무용 PC</strong></th><td class="amount">28</td><td class="amount">28</td><td>Windows 11</td></tr><tr><th scope="row"><strong>물리 서버</strong></th><td class="amount">2</td><td class="amount">2</td><td>ERP·파일서버</td></tr><tr><th scope="row"><strong>가상머신</strong></th><td class="amount">5</td><td class="amount">5</td><td>VMware</td></tr><tr><th scope="row"><strong>NAS</strong></th><td class="amount">1</td><td class="amount">1</td><td>백업 저장소</td></tr><tr><th scope="row"><strong>방화벽</strong></th><td class="amount">1</td><td class="amount">1</td><td>VPN 포함</td></tr><tr><th scope="row"><strong>스위치</strong></th><td class="amount">3</td><td class="amount">3</td><td>1대 보증 만료</td></tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="3.2"><h3 class="doc-article">3.2 전월 대비 변동 내역</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th scope="col">구분</th><th scope="col" class="amount">변경 전</th><th scope="col" class="amount">변경 후</th><th scope="col">사유</th></tr></thead>
+                <tbody><tr><th scope="row"><strong>사용자 계정</strong></th><td class="amount">42</td><td class="amount">39</td><td>퇴사자 3명 정리</td></tr><tr><th scope="row"><strong>업무용 PC</strong></th><td class="amount">27</td><td class="amount">28</td><td>신규 입사자</td></tr><tr><th scope="row"><strong>백업 대상 VM</strong></th><td class="amount">4</td><td class="amount">5</td><td>신규 서비스 추가</td></tr></tbody>
+            </table>
+            </div></div></div>
+        </section>
+
+        <!-- 4. 인프라 상태 상세 (웹: 기본 접힘) -->
+        <section class="doc-chap detail-sec">
+            <h2 class="doc-section">4. 인프라 상태 상세</h2>
+            <p class="doc-para">점검 기준: 2026.06.30 17:00 / 수치는 최근 30일 최대값</p>
+            <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-infra">인프라 상태 상세 펼치기</button>
+            <div class="sec-body" id="sec-body-infra">
+            <div class="doc-block" data-no="4.1"><h3 class="doc-article">4.1 서버·가상화</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:20%">대상</th><th scope="col" style="width:16%" class="ctr">상태</th><th scope="col" style="width:10%" class="amount">CPU</th><th scope="col" style="width:12%" class="amount">메모리</th><th scope="col" style="width:14%" class="amount">디스크</th><th scope="col">핵심 내용</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="대상">ERP-SRV01</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-warn">주의</span></td>
+                    <td class="amount" data-label="CPU">32%</td>
+                    <td class="amount" data-label="메모리">68%</td>
+                    <td class="amount" data-label="디스크">18% 잔여</td>
+                    <td data-label="핵심 내용">디스크 증설 검토</td>
+                </tr><tr>
+                    <td class="td-main" data-label="대상">FILE-SRV01</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td class="amount" data-label="CPU">14%</td>
+                    <td class="amount" data-label="메모리">42%</td>
+                    <td class="amount" data-label="디스크">53% 잔여</td>
+                    <td data-label="핵심 내용">이상 없음</td>
+                </tr><tr>
+                    <td class="td-main" data-label="대상">VMHOST01</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td class="amount" data-label="CPU">38%</td>
+                    <td class="amount" data-label="메모리">61%</td>
+                    <td class="amount" data-label="디스크">46% 잔여</td>
+                    <td data-label="핵심 내용">경고 없음</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="duo"><div class="doc-block" data-no="4.2"><h3 class="doc-article">4.2 네트워크·방화벽</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:26%">항목</th><th scope="col" style="width:18%" class="ctr">상태</th><th scope="col">결과</th><th scope="col" style="width:20%">조치</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="항목">인터넷 회선</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">주요 단절 없음</td>
+                    <td data-label="조치">없음</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">스위치 포트 오류</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">오류 증가 없음</td>
+                    <td data-label="조치">없음</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">VPN</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-warn">주의</span></td>
+                    <td data-label="결과">인증서 만료 45일</td>
+                    <td data-label="조치">갱신 예정</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">방화벽 관리자</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">퇴사자 계정 제거</td>
+                    <td data-label="조치">완료</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">외부 노출</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-watch">관찰</span></td>
+                    <td data-label="결과">불필요 포트 없음</td>
+                    <td data-label="조치">유지</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="4.3"><h3 class="doc-article">4.3 계정·권한·보안</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:26%">항목</th><th scope="col" style="width:18%" class="ctr">상태</th><th scope="col">결과</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="항목">퇴사자 계정</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">3개 비활성화</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">관리자 계정</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-warn">주의</span></td>
+                    <td data-label="결과">MFA 미적용 — 7월 적용 계획</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">공유폴더 권한</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">부서 변경 반영</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">보안 업데이트</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">중요 업데이트 완료</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">백신</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                    <td data-label="결과">미적용 단말 없음</td>
+                </tr></tbody>
+            </table>
+            </div></div></div>
+        </section>
+
+        <!-- 5. 백업·복구검증 -->
+        <section class="doc-chap">
+            <h2 class="doc-section">5. 백업·복구검증</h2>
+            <p class="doc-para">백업 성공과 복구 가능성은 별도로 검증합니다.</p>
+
+            <div class="doc-block" data-no="5.1"><h3 class="doc-article">5.1 백업 작업 현황</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:18%">백업 작업</th><th scope="col" style="width:15%">대상</th><th scope="col" style="width:9%">주기</th><th scope="col" style="width:9%" class="amount">성공</th><th scope="col" style="width:9%" class="amount">실패</th><th scope="col" style="width:16%">최근 성공</th><th scope="col" style="width:14%" class="ctr">상태</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="백업 작업">ERP 일일백업</td>
+                    <td data-label="대상">ERP-SRV01</td>
+                    <td data-label="주기">매일</td>
+                    <td class="amount" data-label="성공">30</td>
+                    <td class="amount" data-label="실패">0</td>
+                    <td data-label="최근 성공">06.30 23:10</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                </tr><tr>
+                    <td class="td-main" data-label="백업 작업">파일서버 백업</td>
+                    <td data-label="대상">FILE-SRV01</td>
+                    <td data-label="주기">매일</td>
+                    <td class="amount" data-label="성공">29</td>
+                    <td class="amount" data-label="실패">1</td>
+                    <td data-label="최근 성공">06.30 23:40</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-watch">관찰</span></td>
+                </tr><tr>
+                    <td class="td-main" data-label="백업 작업">VM 전체백업</td>
+                    <td data-label="대상">VM 5대</td>
+                    <td data-label="주기">주간</td>
+                    <td class="amount" data-label="성공">4</td>
+                    <td class="amount" data-label="실패">0</td>
+                    <td data-label="최근 성공">06.28 02:00</td>
+                    <td class="ctr" data-label="상태"><span class="badge b-ok">정상</span></td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="5.2"><h3 class="doc-article">5.2 실패 작업 상세</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:10%">일시</th><th scope="col" style="width:17%">작업</th><th scope="col" style="width:17%">원인</th><th scope="col" style="width:17%">재처리</th><th scope="col" style="width:10%">결과</th><th scope="col">재발 방지</th></tr></thead>
+                <tbody><tr>
+                        <td data-label="일시">06.12</td>
+                        <td class="td-main" data-label="작업">파일서버 백업</td>
+                        <td data-label="원인">NAS 연결 지연</td>
+                        <td data-label="재처리">06.12 08:30</td>
+                        <td data-label="결과">성공</td>
+                        <td data-label="재발 방지">네트워크 시간초과 조정</td>
+                    </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="5.3"><h3 class="doc-article">5.3 복구 테스트</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:14%">테스트 일자</th><th scope="col" style="width:16%">대상</th><th scope="col" style="width:20%">복구 유형</th><th scope="col" style="width:18%">목표</th><th scope="col" style="width:14%" class="amount">실제 시간</th><th scope="col">검증 결과</th></tr></thead>
+                <tbody><tr>
+                    <td data-label="테스트 일자">06.21</td>
+                    <td class="td-main" data-label="대상">파일 3건</td>
+                    <td data-label="복구 유형">파일 복구</td>
+                    <td data-label="목표">30분 이내</td>
+                    <td class="amount" data-label="실제 시간">8분</td>
+                    <td data-label="검증 결과">정상</td>
+                </tr><tr>
+                    <td data-label="테스트 일자">06.21</td>
+                    <td class="td-main" data-label="대상">ERP DB</td>
+                    <td data-label="복구 유형">샘플 DB 복구</td>
+                    <td data-label="목표">무결성 확인</td>
+                    <td class="amount" data-label="실제 시간">22분</td>
+                    <td data-label="검증 결과">정상</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="5.4"><h3 class="doc-article">5.4 복구 판단</h3>
+            <div class="doc-closing"><div class="doc-item"><span>-</span><span>파일 단위 복구는 정상 확인.</span></div><div class="doc-item"><span>-</span><span>전체 서버 재해복구는 이번 달 미실시.</span></div><div class="doc-item"><span>-</span><span>분기 복구훈련 예정일: 2026.09.20.</span></div></div>
+        </div></section>
+
+        <!-- 6. 수명·만료·예산 계획 (웹: 기본 접힘) -->
+        <section class="doc-chap detail-sec">
+            <h2 class="doc-section">6. 수명·만료·예산 계획</h2>
+            <p class="doc-para">예산 등급: 즉시 · 3개월 이내 · 6개월 이내 · 차년도 계획 (가격 미확정 항목은 "견적 필요")</p>
+            <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
+            <div class="sec-body" id="sec-body-lifecycle">
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:14%">항목</th><th scope="col" style="width:11%">대상</th><th scope="col" style="width:15%">예정일</th><th scope="col" style="width:17%">영향</th><th scope="col" style="width:13%">권고 시점</th><th scope="col">예상 조치</th></tr></thead>
+                <tbody><tr>
+                    <td class="td-main" data-label="항목">인증서</td>
+                    <td data-label="대상">VPN</td>
+                    <td data-label="예정일">2026.08.15</td>
+                    <td data-label="영향">외부접속 중단</td>
+                    <td data-label="권고 시점">07.15 이전</td>
+                    <td data-label="예상 조치">갱신 (즉시)</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">보증기간</td>
+                    <td data-label="대상">SW-03</td>
+                    <td data-label="예정일">2026.07.31</td>
+                    <td data-label="영향">장애 복구 지연</td>
+                    <td data-label="권고 시점">07월</td>
+                    <td data-label="예상 조치">교체 검토 (3개월 이내 · 견적 필요)</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">라이선스</td>
+                    <td data-label="대상">백업 SW</td>
+                    <td data-label="예정일">2026.10.30</td>
+                    <td data-label="영향">백업 중단</td>
+                    <td data-label="권고 시점">09월</td>
+                    <td data-label="예상 조치">갱신 (6개월 이내)</td>
+                </tr><tr>
+                    <td class="td-main" data-label="항목">OS 지원 종료</td>
+                    <td data-label="대상">SRV-02</td>
+                    <td data-label="예정일">2027.01</td>
+                    <td data-label="영향">보안·지원 제한</td>
+                    <td data-label="권고 시점">2026 Q4</td>
+                    <td data-label="예상 조치">업그레이드 (차년도 계획)</td>
+                </tr></tbody>
+            </table>
+            </div>
+        </section>
+
+        <!-- 7. 미결 과제와 개선계획 -->
+        <section class="doc-chap">
+            <h2 class="doc-section">7. 미결 과제·다음 계획</h2>
+            <p class="doc-para">미결 과제는 담당·기한·차단 요인까지 추적합니다.</p>
+
+            <div class="doc-block" data-no="7.1"><h3 class="doc-article">7.1 미결 과제</h3>
+            <table class="doc-table doc-ledger resp">
+                <thead><tr class="head"><th scope="col" style="width:9%">번호</th><th scope="col" style="width:21%">항목</th><th scope="col" style="width:11%" class="ctr">위험도</th><th scope="col" style="width:15%">담당</th><th scope="col" style="width:11%">목표일</th><th scope="col" style="width:13%">상태</th><th scope="col">차단 요인</th></tr></thead>
+                <tbody><tr>
+                    <td data-label="번호">A-01</td>
+                    <td class="td-main" data-label="항목">ERP 디스크 정리</td>
+                    <td class="ctr" data-label="위험도"><span class="sev sev-high">높음</span></td>
+                    <td data-label="담당">SYSCARE</td>
+                    <td data-label="목표일">07.10</td>
+                    <td data-label="상태">진행</td>
+                    <td data-label="차단 요인">없음</td>
+                </tr><tr>
+                    <td data-label="번호">A-02</td>
+                    <td class="td-main" data-label="항목">디스크 증설 승인</td>
+                    <td class="ctr" data-label="위험도"><span class="sev sev-high">높음</span></td>
+                    <td data-label="담당">고객사</td>
+                    <td data-label="목표일">07.15</td>
+                    <td data-label="상태">결정 대기</td>
+                    <td data-label="차단 요인">예산 승인</td>
+                </tr><tr>
+                    <td data-label="번호">A-03</td>
+                    <td class="td-main" data-label="항목">MFA 적용</td>
+                    <td class="ctr" data-label="위험도"><span class="sev sev-mid">중간</span></td>
+                    <td data-label="담당">공동</td>
+                    <td data-label="목표일">07.31</td>
+                    <td data-label="상태">계획</td>
+                    <td data-label="차단 요인">사용자 공지</td>
+                </tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="7.2"><h3 class="doc-article">7.2 다음 달 계획 (최대 5개)</h3>
+            <div class="doc-item"><span>1.</span><span>VPN 인증서 갱신</span></div><div class="doc-item"><span>2.</span><span>서버 디스크 정리</span></div><div class="doc-item"><span>3.</span><span>관리자 MFA 적용</span></div><div class="doc-item"><span>4.</span><span>노후 스위치 견적</span></div><div class="doc-item"><span>5.</span><span>분기 복구훈련 준비</span></div>
+        </div></section>
+
+        <!-- 8. 고객 확인·승인 -->
+        <section class="doc-chap">
+            <h2 class="doc-section">8. 고객 확인·승인</h2>
+            <p class="doc-para">아래 항목은 고객사의 회신이 필요한 내용입니다. 이 문서의 확인란은 서면 기록용이며 전자 승인 기능이 아닙니다.</p>
+
+            <div class="duo"><div class="doc-block" data-no="8.1"><h3 class="doc-article">8.1 고객 확인사항</h3>
+            <table class="doc-table doc-ledger">
+                <thead><tr class="head"><th scope="col" style="width:34%">항목</th><th scope="col">고객 답변 (해당 항목에 표시)</th></tr></thead>
+                <tbody><tr><th scope="row"><strong>백업 보존기간</strong></th><td>30일 / 90일 / 별도</td></tr><tr><th scope="row"><strong>서버 디스크 증설</strong></th><td>승인 / 보류</td></tr><tr><th scope="row"><strong>스위치 교체</strong></th><td>견적 요청 / 유지</td></tr><tr><th scope="row"><strong>MFA 적용 일정</strong></th><td>즉시 / 다음 달</td></tr></tbody>
+            </table>
+
+            </div><div class="doc-block" data-no="8.2"><h3 class="doc-article">8.2 확인 영역</h3>
+            <div class="doc-closing">
+            <table class="doc-table doc-sign">
+                <tbody>
+                    <tr><th scope="row">고객 담당자</th><td></td><td class="doc-seal">(인)</td></tr>
+                    <tr><th scope="row">확인일</th><td colspan="2"></td></tr>
+                    <tr class="tall"><th scope="row">의견</th><td colspan="2"></td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div></div></section>
+        </div><!-- REPORT_HTML:END --></main>
 
     <noscript>
         <p class="noscript-note">
-            보고서 샘플을 표시하려면 JavaScript가 필요합니다.
+            JavaScript가 꺼져 있어 "PDF로 저장" 버튼과 인쇄용 쪽 나눔은 쓸 수 없습니다.
             <a href="files/syscare-monthly-report-sample.pdf">PDF 샘플 내려받기</a>
         </p>
     </noscript>
@@ -85,11 +512,11 @@
         </ul>
         <p class="contact"><span class="nb">010-3861-8079 (평일 09:00~18:00)</span> <span class="nb">jhw@mlkit.co.kr</span></p>
         <p>세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
-        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
+        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓<span class="sr-only"> (새 창)</span></a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
         <div class="legal">
             <p><span class="nb">상호: (주)마이로켓</span> | <span class="nb">대표자: 제현우</span> | <span class="nb">사업자등록번호: 216-88-00409</span> | <span class="nb">통신판매업신고: 2018-세종아름-0019</span></p>
             <p>주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | <span class="nb">전화: 010-3861-8079</span> | <span class="nb">개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)</span></p>
-            <p>&copy; 2025 SYSCARE. All rights reserved.</p>
+            <p>&copy; 2026 SYSCARE. All rights reserved.</p>
         </div>
     </footer>
 </div>
@@ -599,8 +1026,8 @@
 
             <h3 class="doc-article">1.1 종합 상태</h3>
             <table class="doc-table doc-ledger">
-                <thead><tr class="head"><th style="width:22%">영역</th><th style="width:22%">상태</th><th>핵심 판단</th></tr></thead>
-                <tbody>${d.overall.map(r => `<tr><td><strong>${r.area}</strong></td><td class="ctr">${badge(r.status)}</td><td>${r.note}</td></tr>`).join('')}</tbody>
+                <thead><tr class="head"><th scope="col" style="width:22%">영역</th><th scope="col" style="width:22%">상태</th><th scope="col">핵심 판단</th></tr></thead>
+                <tbody>${d.overall.map(r => `<tr><th scope="row"><strong>${r.area}</strong></th><td class="ctr">${badge(r.status)}</td><td>${r.note}</td></tr>`).join('')}</tbody>
             </table>
 
             <h3 class="doc-article">1.2 이번 달 핵심 요약</h3>
@@ -608,7 +1035,7 @@
 
             <h3 class="doc-article">1.3 주요 위험 (최대 3건)</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:14%">우선순위</th><th style="width:28%">위험</th><th style="width:26%">업무 영향</th><th>권고</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:14%">우선순위</th><th scope="col" style="width:28%">위험</th><th scope="col" style="width:26%">업무 영향</th><th scope="col">권고</th></tr></thead>
                 <tbody>${d.risks.map(r => `<tr>
                     <td class="ctr" data-label="우선순위">${sev(r.severity)}</td>
                     <td class="td-main" data-label="위험">${r.subject}</td>
@@ -619,7 +1046,7 @@
 
             <h3 class="doc-article">1.4 고객 결정사항</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:30%">결정 요청</th><th style="width:20%">권장 기한</th><th>선택안</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:30%">결정 요청</th><th scope="col" style="width:20%">권장 기한</th><th scope="col">선택안</th></tr></thead>
                 <tbody>${d.decisions.map(r => `<tr>
                     <td class="td-main" data-label="결정 요청">${r.subject}</td>
                     <td data-label="권장 기한">${r.due_date}</td>
@@ -635,15 +1062,15 @@
 
             <h3 class="doc-article">2.1 월간 활동 요약</h3>
             <table class="doc-table doc-ledger">
-                <thead><tr class="head"><th>구분</th><th>건수</th><th>완료</th><th>진행</th><th>비고</th></tr></thead>
+                <thead><tr class="head"><th scope="col">구분</th><th scope="col">건수</th><th scope="col">완료</th><th scope="col">진행</th><th scope="col">비고</th></tr></thead>
                 <tbody>${d.activity_summary.map(r => `<tr>
-                    <td><strong>${r.category}</strong></td><td class="amount">${r.count}</td><td class="amount">${r.done}</td><td class="amount">${r.open}</td><td>${r.note}</td>
+                    <th scope="row"><strong>${r.category}</strong></th><td class="amount">${r.count}</td><td class="amount">${r.done}</td><td class="amount">${r.open}</td><td>${r.note}</td>
                 </tr>`).join('')}</tbody>
             </table>
 
             <h3 class="doc-article">2.2 주요 처리 내역</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:10%">일자</th><th style="width:14%">대상</th><th style="width:20%">요청·증상</th><th style="width:18%">원인</th><th style="width:22%">조치</th><th style="width:10%">상태</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:10%">일자</th><th scope="col" style="width:14%">대상</th><th scope="col" style="width:20%">요청·증상</th><th scope="col" style="width:18%">원인</th><th scope="col" style="width:22%">조치</th><th scope="col" style="width:10%">상태</th></tr></thead>
                 <tbody>${d.tickets.map(r => `<tr>
                     <td data-label="일자">${r.date}</td>
                     <td class="td-main" data-label="대상">${r.target}</td>
@@ -663,15 +1090,15 @@
             <div class="sec-body" id="sec-body-assets">
             <h3 class="doc-article">3.1 관리 대상 요약</h3>
             <table class="doc-table doc-ledger">
-                <thead><tr class="head"><th>자산 유형</th><th>수량</th><th>점검 대상</th><th>비고</th></tr></thead>
-                <tbody>${d.assets.map(r => `<tr><td><strong>${r.type}</strong></td><td class="amount">${r.count}</td><td class="amount">${r.inspected}</td><td>${r.note}</td></tr>`).join('')}</tbody>
+                <thead><tr class="head"><th scope="col">자산 유형</th><th scope="col">수량</th><th scope="col">점검 대상</th><th scope="col">비고</th></tr></thead>
+                <tbody>${d.assets.map(r => `<tr><th scope="row"><strong>${r.type}</strong></th><td class="amount">${r.count}</td><td class="amount">${r.inspected}</td><td>${r.note}</td></tr>`).join('')}</tbody>
             </table>
 
             <h3 class="doc-article">3.2 전월 대비 변동 내역</h3>
             <table class="doc-table doc-ledger">
-                <thead><tr class="head"><th>구분</th><th>변경 전</th><th>변경 후</th><th>사유</th></tr></thead>
+                <thead><tr class="head"><th scope="col">구분</th><th scope="col">변경 전</th><th scope="col">변경 후</th><th scope="col">사유</th></tr></thead>
                 <tbody>${d.asset_changes.length
-                    ? d.asset_changes.map(r => `<tr><td><strong>${r.item}</strong></td><td class="amount">${r.before}</td><td class="amount">${r.after}</td><td>${r.reason}</td></tr>`).join('')
+                    ? d.asset_changes.map(r => `<tr><th scope="row"><strong>${r.item}</strong></th><td class="amount">${r.before}</td><td class="amount">${r.after}</td><td>${r.reason}</td></tr>`).join('')
                     : '<tr><td colspan="4">변동 없음</td></tr>'}</tbody>
             </table>
             </div>
@@ -685,7 +1112,7 @@
             <div class="sec-body" id="sec-body-infra">
             <h3 class="doc-article">4.1 서버·가상화</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:20%">대상</th><th style="width:16%">상태</th><th style="width:10%">CPU</th><th style="width:12%">메모리</th><th style="width:14%">디스크</th><th>핵심 내용</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:20%">대상</th><th scope="col" style="width:16%">상태</th><th scope="col" style="width:10%">CPU</th><th scope="col" style="width:12%">메모리</th><th scope="col" style="width:14%">디스크</th><th scope="col">핵심 내용</th></tr></thead>
                 <tbody>${d.servers.map(r => `<tr>
                     <td class="td-main" data-label="대상">${r.host}</td>
                     <td class="ctr" data-label="상태">${badge(r.status)}</td>
@@ -698,7 +1125,7 @@
 
             <h3 class="doc-article">4.2 네트워크·방화벽</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:26%">항목</th><th style="width:18%">상태</th><th>결과</th><th style="width:20%">조치</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:26%">항목</th><th scope="col" style="width:18%">상태</th><th scope="col">결과</th><th scope="col" style="width:20%">조치</th></tr></thead>
                 <tbody>${d.network.map(r => `<tr>
                     <td class="td-main" data-label="항목">${r.item}</td>
                     <td class="ctr" data-label="상태">${badge(r.status)}</td>
@@ -709,7 +1136,7 @@
 
             <h3 class="doc-article">4.3 계정·권한·보안</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:26%">항목</th><th style="width:18%">상태</th><th>결과</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:26%">항목</th><th scope="col" style="width:18%">상태</th><th scope="col">결과</th></tr></thead>
                 <tbody>${d.security.map(r => `<tr>
                     <td class="td-main" data-label="항목">${r.item}</td>
                     <td class="ctr" data-label="상태">${badge(r.status)}</td>
@@ -726,7 +1153,7 @@
 
             <h3 class="doc-article">5.1 백업 작업 현황</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:18%">백업 작업</th><th style="width:15%">대상</th><th style="width:9%">주기</th><th style="width:9%">성공</th><th style="width:9%">실패</th><th style="width:16%">최근 성공</th><th style="width:14%">상태</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:18%">백업 작업</th><th scope="col" style="width:15%">대상</th><th scope="col" style="width:9%">주기</th><th scope="col" style="width:9%">성공</th><th scope="col" style="width:9%">실패</th><th scope="col" style="width:16%">최근 성공</th><th scope="col" style="width:14%">상태</th></tr></thead>
                 <tbody>${d.backup_jobs.map(r => `<tr>
                     <td class="td-main" data-label="백업 작업">${r.job}</td>
                     <td data-label="대상">${r.target}</td>
@@ -740,7 +1167,7 @@
 
             <h3 class="doc-article">5.2 실패 작업 상세</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:10%">일시</th><th style="width:17%">작업</th><th style="width:17%">원인</th><th style="width:17%">재처리</th><th style="width:10%">결과</th><th>재발 방지</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:10%">일시</th><th scope="col" style="width:17%">작업</th><th scope="col" style="width:17%">원인</th><th scope="col" style="width:17%">재처리</th><th scope="col" style="width:10%">결과</th><th scope="col">재발 방지</th></tr></thead>
                 <tbody>${d.backup_failures.length
                     ? d.backup_failures.map(r => `<tr>
                         <td data-label="일시">${r.when}</td>
@@ -755,7 +1182,7 @@
 
             <h3 class="doc-article">5.3 복구 테스트</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:14%">테스트 일자</th><th style="width:16%">대상</th><th style="width:20%">복구 유형</th><th style="width:18%">목표</th><th style="width:14%">실제 시간</th><th>검증 결과</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:14%">테스트 일자</th><th scope="col" style="width:16%">대상</th><th scope="col" style="width:20%">복구 유형</th><th scope="col" style="width:18%">목표</th><th scope="col" style="width:14%">실제 시간</th><th scope="col">검증 결과</th></tr></thead>
                 <tbody>${d.restore_tests.map(r => `<tr>
                     <td data-label="테스트 일자">${r.date}</td>
                     <td class="td-main" data-label="대상">${r.target}</td>
@@ -777,7 +1204,7 @@
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
             <div class="sec-body" id="sec-body-lifecycle">
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:14%">항목</th><th style="width:11%">대상</th><th style="width:15%">예정일</th><th style="width:17%">영향</th><th style="width:13%">권고 시점</th><th>예상 조치</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:14%">항목</th><th scope="col" style="width:11%">대상</th><th scope="col" style="width:15%">예정일</th><th scope="col" style="width:17%">영향</th><th scope="col" style="width:13%">권고 시점</th><th scope="col">예상 조치</th></tr></thead>
                 <tbody>${d.lifecycle.map(r => `<tr>
                     <td class="td-main" data-label="항목">${r.item}</td>
                     <td data-label="대상">${r.target}</td>
@@ -797,7 +1224,7 @@
 
             <h3 class="doc-article">7.1 미결 과제</h3>
             <table class="doc-table doc-ledger resp">
-                <thead><tr class="head"><th style="width:9%">번호</th><th style="width:21%">항목</th><th style="width:11%">위험도</th><th style="width:15%">담당</th><th style="width:11%">목표일</th><th style="width:13%">상태</th><th>차단 요인</th></tr></thead>
+                <thead><tr class="head"><th scope="col" style="width:9%">번호</th><th scope="col" style="width:21%">항목</th><th scope="col" style="width:11%">위험도</th><th scope="col" style="width:15%">담당</th><th scope="col" style="width:11%">목표일</th><th scope="col" style="width:13%">상태</th><th scope="col">차단 요인</th></tr></thead>
                 <tbody>${d.open_items.map(r => `<tr>
                     <td data-label="번호">${r.id}</td>
                     <td class="td-main" data-label="항목">${r.subject}</td>
@@ -820,8 +1247,8 @@
 
             <h3 class="doc-article">8.1 고객 확인사항</h3>
             <table class="doc-table doc-ledger">
-                <thead><tr class="head"><th style="width:34%">항목</th><th>고객 답변 (해당 항목에 표시)</th></tr></thead>
-                <tbody>${d.confirmations.map(r => `<tr><td><strong>${r.item}</strong></td><td>${r.options}</td></tr>`).join('')}</tbody>
+                <thead><tr class="head"><th scope="col" style="width:34%">항목</th><th scope="col">고객 답변 (해당 항목에 표시)</th></tr></thead>
+                <tbody>${d.confirmations.map(r => `<tr><th scope="row"><strong>${r.item}</strong></th><td>${r.options}</td></tr>`).join('')}</tbody>
             </table>
 
             <h3 class="doc-article">8.2 확인 영역</h3>
@@ -1014,8 +1441,11 @@
         root.addEventListener('click', e => {
             const btn = e.target.closest('.sec-toggle');
             if (btn) {
-                btn.closest('.detail-sec').classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
+                // 누를 때마다 펼침과 접힘을 오가고, 초점은 버튼에 남는다
+                if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+                const open = btn.closest('.detail-sec').classList.toggle('open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.textContent = open ? btn.dataset.label.replace('펼치기', '접기') : btn.dataset.label;
             }
         });
     }

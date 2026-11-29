@@ -18,6 +18,11 @@
 .group > legend .hint { font-weight: 400; }
 .option input[aria-invalid="true"], .consent input[aria-invalid="true"] { border-color: var(--seal); }
 .group .error { margin-top: 10px; }
+/* 오류 표시: 붉은 테두리와 오류 문구(색과 낱말을 함께 쓴다) */
+.field > .error { margin-top: 0; }
+.options.is-invalid { border: 2px solid var(--seal); }
+.option input[aria-invalid="true"], .consent input[aria-invalid="true"] { border-color: var(--seal); border-width: 2px; }
+.consent.is-invalid { border-color: var(--seal); border-width: 2px; }
 
 /* 자가진단 결과 선택 칸: 전송 내용 한 줄 요약 */
 .attach-part[hidden] { display: none; }
@@ -49,6 +54,7 @@
 
 /* 접수 완료 */
 .done-head { display: flex; align-items: flex-start; gap: 16px; }
+.done-head h1 { min-width: 0; }
 .done-head .box { flex: none; width: 44px; height: 44px; margin-top: 2px; }
 .actions-stack { display: grid; gap: 10px; }
 .actions-stack + .note { margin-top: 18px; }
@@ -98,3 +104,6 @@
 @media (min-width: 768px) {
     .pagehead { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; }
 }
+
+/* 접수 완료 제목: 체크 칸 옆의 좁은 자리에서 낱말 중간이 끊기지 않게 글자를 조금 줄인다 */
+.done-head h1 { font-size: clamp(1.375rem, 6.2vw, 2.625rem); }

@@ -151,3 +151,10 @@ dialog { margin: auto; }
     .chips li:nth-last-child(-n+4) { border-bottom: 0; }
     .result > * { padding: 24px 24px; }
 }
+
+/* 글자를 키워 칸이 좁아진 경우(글자 100%에서는 걸리지 않는다): 산정 항목을 한 줄씩 쌓는다 */
+@container (max-width: 14rem) {
+    .chips { grid-template-columns: minmax(0, 1fr); }
+    .chips li { border-right: 0; border-bottom: var(--rule-thin) solid var(--line); }
+    .chips li:last-child { border-bottom: 0; }
+}

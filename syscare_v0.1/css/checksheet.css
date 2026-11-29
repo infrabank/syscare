@@ -23,7 +23,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+/* 키보드 이동으로 초점을 받은 요소가 고정 헤더와 모바일 하단 바에 가려지지 않게 한다 */
+@media (max-width: 767.98px) {
+    html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
 
 body {
     background-color: var(--paper);
@@ -39,11 +43,24 @@ body {
 
 ::selection { background-color: var(--ink); color: var(--paper); }
 
+h1, h2, h3 { overflow-wrap: anywhere; }
+/* 컨테이너 쿼리의 기준(폭만 잰다): 글자 크기에 따라 움직이는 rem으로 칸이 좁아졌는지 판단한다 */
+.site-header, .block, .pages { container-type: inline-size; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 0.09em; }
 ul, ol { list-style: none; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .signoff :focus-visible, .site-footer :focus-visible { outline-color: var(--paper); }
+
+.skip-link {
+    position: fixed; left: 12px; top: 12px; z-index: 1000;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    background-color: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -64,7 +81,7 @@ section, h2[id] { scroll-margin-top: 84px; }
     padding-top: env(safe-area-inset-top);
 }
 .site-header .bar {
-    height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 0 var(--pad);
 }
 /* 로고: 체크된 점검 칸과 직접 그린 글자를 한 그림으로 그린다(tools/logo.py가 만든다).
@@ -75,7 +92,7 @@ section, h2[id] { scroll-margin-top: 84px; }
 .logo-check { stroke: var(--ok); stroke-width: 3.4; }
 .site-footer .logo-check { stroke: #6FCF9A; }
 .site-nav { display: none; }
-.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
 .header-phone {
     width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--ink); font-size: 1.0625rem;
@@ -136,7 +153,7 @@ section, h2[id] { scroll-margin-top: 84px; }
 .headbox > div { display: grid; grid-template-columns: 5.25em 1fr; border-bottom: var(--rule-thin) solid var(--line); }
 .headbox > div:last-child { border-bottom: 0; }
 .headbox dt { padding: 12px 12px; font-weight: 500; font-size: 0.9375rem; background-color: var(--paper-shade); border-right: var(--rule-thin) solid var(--line); }
-.headbox dd { padding: 11px 14px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; line-height: 1.35; }
+.headbox dd { overflow-wrap: anywhere; padding: 11px 14px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; line-height: 1.35; }
 .hero-cta { margin-top: 22px; display: grid; gap: 10px; }
 .hero .note { margin-top: 14px; }
 /* 상담 버튼 아래의 보고서 샘플 링크: 버튼보다 한 단계 낮은 글자 링크 */
@@ -199,22 +216,22 @@ a.seal:hover { background-color: rgba(200, 16, 46, 0.06); }
 .ledger dd { padding: 2px 14px 13px; font-size: 0.9375rem; color: var(--ink-soft); font-weight: 400; }
 
 /* 보고서 미리보기: 작은 종이 한 장 */
-.report { margin-top: 36px; display: grid; gap: 22px; }
+.report { margin-top: 36px; display: grid; gap: 22px; min-width: 0; }
 /* 샘플 보고서: 뒤에는 실제 쪽 그림 두 장, 앞에는 경영 요약을 읽을 수 있는 크기로 옮겨 적은 발췌 한 장 */
-.pages { position: relative; padding: 34px 0 0 44px; max-width: 520px; }
+.pages { position: relative; padding: 34px 0 0 44px; max-width: 520px; min-width: 0; }
 .pg { background-color: #fff; border: 1px solid var(--line); }
 img.pg { position: absolute; display: block; width: 58%; height: auto; }
 .pg-back { left: 0; top: 0; transform: rotate(-4deg); }
 .pg-mid { left: 12%; top: 4px; transform: rotate(2deg); }
-.excerpt { position: relative; border-color: var(--ink); padding: 16px 16px 14px; color: #111417; }
-.excerpt .x-top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-soft); }
+.excerpt { position: relative; min-width: 0; border-color: var(--ink); padding: 16px 16px 14px; color: #111417; }
+.excerpt .x-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-soft); }
 .excerpt .x-top span:first-child { font-weight: 600; color: #111417; }
 .excerpt h3 { margin-top: 14px; padding: 8px 0 9px; border-top: 1.5px solid #1d2126; border-bottom: 1px solid #1d2126; text-align: center; font-weight: 600; font-size: 1.0625rem; }
 .excerpt table { width: 100%; margin-top: 12px; border-collapse: collapse; border-top: 1.5px solid #1d2126; border-bottom: 1.5px solid #1d2126; font-size: 0.9375rem; }
 .excerpt th, .excerpt td { padding: 8px 8px; text-align: left; vertical-align: middle; border-top: 1px solid var(--line); }
 .excerpt thead th { border-top: 0; border-bottom: 1px solid #1d2126; background-color: #f1f2f4; font-size: 0.8125rem; font-weight: 600; }
-.excerpt tbody th { font-weight: 600; white-space: nowrap; }
-.excerpt td:nth-child(2), .excerpt thead th:nth-child(2) { text-align: center; white-space: nowrap; }
+.excerpt tbody th { font-weight: 600; }
+.excerpt td:nth-child(2), .excerpt thead th:nth-child(2) { text-align: center; }
 .excerpt .xnote { display: none; }
 .excerpt .x-foot { margin-top: 10px; font-size: 0.8125rem; color: var(--ink-soft); }
 /* 보고서 용지와 같은 문법의 상태 표시(먹과 회색, 테두리와 채움으로 단계) */
@@ -295,6 +312,9 @@ img.pg { position: absolute; display: block; width: 58%; height: auto; }
 .site-footer ul a:hover, .site-footer p a:hover { text-decoration: underline; }
 .site-footer p { margin-top: 6px; }
 .nb { white-space: nowrap; }
+/* 푸터와 제목의 끊김 방지 조각: 줄에 들어가면 통째로 옮기고, 한 줄보다 길 때만 조각 안에서 줄을 바꾼다 */
+.site-footer .nb, h1 .nb { display: inline-block; max-width: 100%; white-space: normal; }
+.site-footer .legal { overflow-wrap: anywhere; }
 .site-footer .contact .nb:first-child { margin-right: 0.9em; }
 .site-footer .legal { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(251, 250, 246, 0.25); font-size: 0.8125rem; line-height: 1.7; }
 .site-footer p a { color: var(--paper); }
@@ -344,9 +364,9 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
     .mobile-cta-bar { display: none; }
     body.has-cta-bar .site-footer { padding-bottom: 44px; }
 
-    .site-header .bar { height: 68px; }
+    .site-header .bar { min-height: 68px; }
     .header-logo { font-size: 1.1875rem; }
-    /* 메뉴는 860px부터 보인다(그보다 좁으면 다섯 항목이 한 줄에 들어가지 않는다). FAQ는 1024px부터 */
+    /* 메뉴는 53.75em(글자 100%에서 860px)부터, FAQ는 64em(1024px)부터 보인다. em은 글자 확대에 따라 커지므로 확대한 화면에서는 메뉴가 숨는다 */
     .site-nav { gap: 2px; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
     .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; }
     .site-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -418,14 +438,25 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
     .site-footer { padding-top: 44px; }
 }
 
-@media (min-width: 860px) {
+/* 메뉴는 헤더 폭이 53.75rem(글자 100%에서 860px) 이상일 때, FAQ 항목은 64rem(1024px) 이상일 때 보인다.
+   컨테이너 쿼리의 rem은 글자 크기에 따라 커지므로, 글자를 키운 화면에서는 메뉴가 숨고 로고와 버튼만 남는다 */
+@container (min-width: 53.75rem) {
     .site-nav { display: flex; }
 }
-
-@media (min-width: 1024px) {
+@container (min-width: 64rem) {
     .site-nav { gap: 4px; font-size: 1.0625rem; }
     .site-nav a { padding: 0 12px; }
     .site-nav .nav-wide { display: inline-flex; }
+}
+/* 좁은 헤더(320px 안팎, 글자를 키운 경우 포함)는 여백과 버튼 안쪽 여백을 줄여 로고, 전화, 상담 버튼이 한 줄에 들어가게 한다 */
+@container (max-width: 22.5rem) {
+    .site-header .bar { padding: 0 12px; gap: 6px; }
+    .header-actions { gap: 6px; }
+    .header-logo { font-size: min(1.125rem, 18px); }
+    .header-cta { padding: 0 10px; }
+}
+
+@media (min-width: 1024px) {
     .quote { display: grid; grid-template-columns: 17em 1fr auto; }
     .q-label { padding: 22px 20px; border-bottom: 0; border-right: var(--rule-thin) solid var(--line); }
     .q-label h3 { font-size: 1.1875rem; }
@@ -433,6 +464,19 @@ body.has-cta-bar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-
     .q-action { padding: 20px 24px; display: flex; align-items: center; }
     .q-action .btn { width: auto; }
     .q-value .price { font-size: 1.75rem; }
+}
+
+/* 글자를 키워 칸이 좁아진 경우: 컨테이너 폭을 rem으로 재므로 글자 100%에서는 걸리지 않는다 */
+@container (max-width: 41.5rem) {
+    .trust-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+@container (max-width: 16rem) {
+    .excerpt .xnote { display: none; }
+}
+@container (max-width: 10rem) {
+    .excerpt { padding: 12px 10px; }
+    .excerpt th, .excerpt td { padding: 8px 4px; }
+    .xb { min-width: 3.6em; padding: 0 0.3em; }
 }
 
 @media (min-width: 1160px) {

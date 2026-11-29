@@ -22,13 +22,14 @@ describe('site content integrity', () => {
     }
   });
 
-  test('required region collection is disclosed consistently', () => {
+  test('required fields (including region and concerns) are disclosed consistently', () => {
     const diagnosis = read('diagnosis.html');
     const privacy = read('privacy.html');
 
     expect(diagnosis).toMatch(/name=["']region["'][^>]*required/);
-    expect(diagnosis).toContain('필수 항목: 회사명, 담당자명, 연락처, 사업장 지역');
-    expect(privacy).toContain('회사명, 담당자명, 연락처, 사업장 지역');
+    expect(diagnosis).toMatch(/name=["']concerns["']/);
+    expect(diagnosis).toContain('필수 항목: 회사명, 담당자명, 연락처, 사업장 지역, 불편한 문제');
+    expect(privacy).toContain('회사명, 담당자명, 연락처, 사업장 지역, 불편한 문제');
   });
 
   test('analytics and verification placeholders are not loaded in production pages', () => {

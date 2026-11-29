@@ -23,14 +23,15 @@ body.overflow-hidden { overflow: hidden; }
 .tally h2 { font: inherit; letter-spacing: inherit; }
 .tally-count { font-weight: 600; font-size: 1.0625rem; color: var(--ok); white-space: nowrap; }
 
-.part-body .notice a { font-weight: 600; }
-
 /* 선택지 아이콘 */
 .option .os-ico { flex: none; font-size: 1.3em; }
 .options.cols-2 { grid-template-columns: 1fr; }
 
 /* 제출 칸 */
 .check-body .form-actions .note { align-self: center; }
+.submit-notes { display: grid; gap: 4px; align-self: center; }
+#submitStatus { font-weight: 600; color: var(--ink); }
+#submitStatus:empty { display: none; }
 
 /* ── 결과 창 ────────────────────────────────────────────── */
 #resultsModal {
@@ -52,6 +53,13 @@ body.overflow-hidden { overflow: hidden; }
 
 .dial-row { display: flex; justify-content: center; }
 .dial { position: relative; width: 192px; height: 192px; }
+.dial-svg { display: block; width: 100%; height: 100%; }
+.dial-track, .dial-arc { fill: none; stroke-width: 12; }
+.dial-track { stroke: #E4E0D4; }
+.dial-arc { stroke: var(--ink); transition: stroke-dasharray 0.7s ease-out; }
+.dial-arc.is-low { stroke: var(--ok); }
+.dial-arc.is-medium { stroke: var(--ink); }
+.dial-arc.is-high { stroke: var(--seal); }
 .dial-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .dial-label .score { font-size: 2.75rem; }
 .dial-unit { font-weight: 600; font-size: 0.9375rem; color: var(--ink-soft); }
@@ -102,4 +110,5 @@ body.overflow-hidden { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
     .btn { transition: none; }
+    .dial-arc { transition: none; }
 }

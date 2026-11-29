@@ -195,9 +195,12 @@
     border-bottom: 1px solid var(--doc-rule);
 }
 .doc-ledger tbody tr:first-child > * { border-top: 0; }
+/* 행의 이름 칸은 접근성을 위해 th[scope=row]로 마크업하되, 모양은 내용 칸(td)과 같게 둔다 */
+.doc-ledger tbody th[scope="row"] { background: none; font-weight: inherit; white-space: normal; }
 .doc-ledger .amount { text-align: right; white-space: nowrap; }
 .doc-ledger .ctr { text-align: center; }
 .doc-ledger th { overflow-wrap: normal; }
+.doc-ledger tbody th[scope="row"] { overflow-wrap: anywhere; }
 .doc-ledger thead { display: table-header-group; }
 .doc-ledger tr { break-inside: avoid; }
 
@@ -312,7 +315,10 @@
 .sec-toggle:hover { background-color: var(--doc-shade); border-color: var(--doc-rule); }
 .sec-toggle:focus-visible { outline: 2px solid var(--doc-rule); outline-offset: 2px; }
 .detail-sec:not(.open) .sec-body { display: none; }
-.detail-sec.open .sec-toggle { display: none; }
+.detail-sec.open .sec-toggle::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 8h12'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 8h12'/%3E%3C/svg%3E");
+}
 
 /* 모바일: 용지 안에서 읽히도록 넓은 표는 항목별 묶음으로 바꾼다 */
 @media screen and (max-width: 760px) {

@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 const { SITE_ROOT, REPO_ROOT, findChrome, serveDir, countPdfPages, tmpDir } = require('./lib/common');
-const { injectData, validateData, TEMPLATE } = require('./build_report');
+const { injectData, injectBody, captureBody, validateData, TEMPLATE } = require('./build_report');
 
 const OUT_PDF = path.join(SITE_ROOT, 'files', 'syscare-monthly-report-sample.pdf');
 
@@ -29,6 +29,14 @@ async function main() {
   const dir = tmpDir('syscare-pdf-');
   const tmpPdf = path.join(dir, 'sample.pdf');
   const server = await serveDir(SITE_ROOT);
+  // 화면용으로 그려진 본문을 <main id="report"> 안에 미리 써넣는다(스크립트가 꺼진 환경과 검색엔진용).
+  // 스크립트는 열릴 때 같은 본문을 다시 그리므로, 미리 쓴 본문이 낡았어도 화면은 맞지만 정적 본문은 매번 이 단계에서 새로 쓴다.
+  const rendered = await captureBody(server.origin + '/security-report-sample.html');
+  const withBody = injectBody(fs.readFileSync(TEMPLATE, 'utf8'), rendered);
+  if (withBody !== fs.readFileSync(TEMPLATE, 'utf8')) {
+    fs.writeFileSync(TEMPLATE, withBody);
+    console.log('security-report-sample.html의 미리 그린 본문을 갱신했습니다.');
+  }
   let expected = 0;
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {

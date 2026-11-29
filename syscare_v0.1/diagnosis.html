@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/page-diagnosis.css">
 </head>
 <body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <div class="sheet">
     <!-- Header -->
     <header class="site-header">
@@ -41,7 +42,7 @@
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main id="main" tabindex="-1">
         <section class="pagehead wrap">
             <h1>무료 상담 문의</h1>
             <figure class="pagehead-art" aria-hidden="true"><svg viewBox="0 0 360 236" focusable="false"><rect class="a-paper" x="40" y="34" width="150" height="186"/><rect class="a-shade" x="88" y="22" width="54" height="22"/><path class="a-rule" d="M60 60h110"/><rect class="a-line" x="60" y="74" width="16" height="16"/><path class="a-rule" d="M88 82h78"/><path class="a-check" d="M63 82l4.5 4.5 9-11"/><rect class="a-line" x="60" y="108" width="16" height="16"/><path class="a-rule" d="M88 116h78"/><path class="a-check" d="M63 116l4.5 4.5 9-11"/><rect class="a-line" x="60" y="142" width="16" height="16"/><path class="a-rule" d="M88 150h78"/><path class="a-check" d="M63 150l4.5 4.5 9-11"/><rect class="a-line" x="60" y="176" width="16" height="16"/><path class="a-rule" d="M88 184h78"/><circle class="a-paper" cx="272" cy="86" r="54"/><path class="a-shade" d="M272 86V32A54 54 0 0 1 326 86Z"/><path class="a-line" d="M272 38v8M320 86h-8M272 134v-8M224 86h8"/><path class="a-hand" d="M272 86V48M272 86h30"/><circle class="a-dot" cx="272" cy="86" r="3"/><path class="a-paper" d="M214 166h74v34h-46l-12 12v-12h-16z"/><path class="a-rule" d="M226 178h50M226 188h34"/><path class="a-shade" d="M276 190h62v30h-12v11l-11-11h-39z"/><path class="a-check" d="M297 205l5.5 5.5 11-13"/></svg></figure>
@@ -57,33 +58,39 @@
 
                     <div class="field">
                         <label for="f-company">회사명 <span class="req">*</span></label>
-                        <input id="f-company" class="input" type="text" name="company_name" required autocomplete="organization">
+                        <input id="f-company" class="input" type="text" name="company_name" required autocomplete="organization" aria-describedby="err-company">
+                        <p id="err-company" class="error" data-msg="회사명을 입력해 주세요." hidden></p>
                     </div>
                     <div class="field">
                         <label for="f-name">담당자명 <span class="req">*</span></label>
-                        <input id="f-name" class="input" type="text" name="contact_name" required autocomplete="name">
+                        <input id="f-name" class="input" type="text" name="contact_name" required autocomplete="name" aria-describedby="err-name">
+                        <p id="err-name" class="error" data-msg="담당자명을 입력해 주세요." hidden></p>
                     </div>
                     <div class="field">
                         <label for="f-phone">연락처 <span class="req">*</span></label>
-                        <input id="f-phone" class="input" type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+                        <input id="f-phone" class="input" type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="err-phone">
+                        <p id="err-phone" class="error" data-msg="연락처를 입력해 주세요." data-msg-format="연락처를 다시 확인해 주세요. 숫자 9~11자리로 입력합니다." hidden></p>
                     </div>
                     <div class="field">
                         <label for="f-region">사업장 지역 <span class="req">*</span></label>
-                        <select id="f-region" class="select" name="region" required>
+                        <select id="f-region" class="select" name="region" required aria-describedby="err-region">
                             <option value="">선택하세요</option>
                             <option value="세종">세종</option>
                             <option value="대전">대전</option>
                             <option value="청주">청주</option>
                             <option value="천안">천안</option>
+                            <option value="아산">아산</option>
                             <option value="충청권 기타">충청권 기타</option>
                             <option value="그 외 지역">그 외 지역</option>
                         </select>
+                        <p id="err-region" class="error" data-msg="사업장 지역을 선택해 주세요." hidden></p>
                     </div>
                     <div class="field">
                         <label for="f-email">이메일 <span class="hint">(선택)</span></label>
-                        <input id="f-email" class="input" type="email" name="email" inputmode="email" autocomplete="email">
+                        <input id="f-email" class="input" type="email" name="email" inputmode="email" autocomplete="email" aria-describedby="err-email">
+                        <p id="err-email" class="error" data-msg="이메일 형식을 확인해 주세요. 예: name@company.co.kr" hidden></p>
                     </div>
-                    <fieldset class="group" aria-describedby="concernError">
+                    <fieldset class="group">
                         <legend>가장 불편한 문제 <span class="req">*</span> <span class="hint">(복수 선택)</span></legend>
                         <div class="options" id="concernGroup">
                             <label class="option">
@@ -111,7 +118,7 @@
                                 <span>기타</span>
                             </label>
                         </div>
-                        <p id="concernError" class="error hidden" role="alert">하나 이상 선택해주세요.</p>
+                        <p id="concernError" class="error" role="alert" data-msg="가장 불편한 문제를 하나 이상 선택해 주세요." hidden></p>
                     </fieldset>
 
                     <!-- 선택 정보 (Accordion) -->
@@ -187,7 +194,7 @@
                         <label class="consent">
                             <input type="checkbox" id="privacyConsent" name="privacy_consent" aria-required="true" aria-describedby="consentError">
                             <span>개인정보 수집·이용 동의 <span class="req">*</span><span class="sr-only">(필수)</span>
-                                <span class="hint">목적: 상담·일정 조율 | 필수 항목: 회사명, 담당자명, 연락처, 사업장 지역 | 보유: 상담 종료 후 3개월</span>
+                                <span class="hint">목적: 상담·일정 조율 | 필수 항목: 회사명, 담당자명, 연락처, 사업장 지역, 불편한 문제 | 보유: 상담 종료 후 3개월</span>
                             </span>
                         </label>
                         <details class="consent-more">
@@ -200,7 +207,7 @@
                                 <p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전문 보기</a></p>
                             </div>
                         </details>
-                        <p id="consentError" class="error hidden" role="alert">동의가 필요합니다.</p>
+                        <p id="consentError" class="error" role="alert" data-msg="개인정보 수집·이용 동의가 필요합니다." hidden></p>
                     </div>
 
                     <div id="submitError" class="notice error hidden" role="alert">
@@ -261,11 +268,11 @@
         </ul>
         <p class="contact"><span class="nb">010-3861-8079 (평일 09:00~18:00)</span> <span class="nb">jhw@mlkit.co.kr</span></p>
         <p>세종특별자치시 집현중앙7로 6, B동 609호(지식산업센터)</p>
-        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓</a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
+        <p>SYSCARE는 <a href="https://myloket.co.kr" target="_blank" rel="noopener">(주)마이로켓<span class="sr-only"> (새 창)</span></a>이 운영하는 중소기업 전산 유지보수 서비스입니다.</p>
         <div class="legal">
             <p><span class="nb">상호: (주)마이로켓</span> | <span class="nb">대표자: 제현우</span> | <span class="nb">사업자등록번호: 216-88-00409</span> | <span class="nb">통신판매업신고: 2018-세종아름-0019</span></p>
             <p>주소: 세종특별자치시 집현중앙7로 6, 지식산업센터 B동 609호 (집현동) | <span class="nb">전화: 010-3861-8079</span> | <span class="nb">개인정보 보호책임자: 제현우 (jhw@mlkit.co.kr)</span></p>
-            <p>&copy; 2025 SYSCARE. All rights reserved.</p>
+            <p>&copy; 2026 SYSCARE. All rights reserved.</p>
         </div>
     </footer>
 </div>
@@ -324,39 +331,102 @@
             e.target.value = formatted;
         });
 
+        // ── 입력 검사: 칸마다 오류 문구를 칸 아래에 보이고, 값을 고치면 바로 지운다 ──
+        const submitError = document.getElementById('submitError');
+        const privacyConsent = document.getElementById('privacyConsent');
+        const concernBoxes = Array.from(form.querySelectorAll('.concern-checkbox'));
+        const concernGroup = document.getElementById('concernGroup');
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // 검사 목록은 화면의 위에서 아래 순서다(첫 오류 칸으로 초점을 옮기기 위해)
+        const checks = [
+            { id: 'f-company', err: 'err-company', test: v => v.trim() ? '' : 'msg' },
+            { id: 'f-name', err: 'err-name', test: v => v.trim() ? '' : 'msg' },
+            { id: 'f-phone', err: 'err-phone', test: v => {
+                if (!v.trim()) return 'msg';
+                return /^0\d{8,10}$/.test(v.replace(/\D/g, '')) ? '' : 'msgFormat';
+            } },
+            { id: 'f-region', err: 'err-region', test: v => v ? '' : 'msg' },
+            { id: 'f-email', err: 'err-email', test: v => (!v.trim() || EMAIL_RE.test(v.trim())) ? '' : 'msg' }
+        ];
+
+        function showError(errEl, on, key) {
+            if (on) {
+                errEl.textContent = errEl.dataset[key || 'msg'] || errEl.dataset.msg;
+                errEl.hidden = false;
+            } else {
+                errEl.textContent = '';
+                errEl.hidden = true;
+            }
+        }
+
+        function checkField(c) {
+            const el = document.getElementById(c.id);
+            const result = c.test(el.value);
+            el.setAttribute('aria-invalid', result ? 'true' : 'false');
+            showError(document.getElementById(c.err), !!result, result);
+            return result ? el : null;
+        }
+
+        function checkConcerns() {
+            const bad = !concernBoxes.some(b => b.checked);
+            concernBoxes.forEach(b => {
+                b.setAttribute('aria-invalid', bad ? 'true' : 'false');
+                if (bad) b.setAttribute('aria-describedby', 'concernError'); else b.removeAttribute('aria-describedby');
+            });
+            concernGroup.classList.toggle('is-invalid', bad);
+            showError(document.getElementById('concernError'), bad);
+            return bad ? concernBoxes[0] : null;
+        }
+
+        function checkConsent() {
+            const bad = !privacyConsent.checked;
+            privacyConsent.setAttribute('aria-invalid', bad ? 'true' : 'false');
+            privacyConsent.closest('.consent').classList.toggle('is-invalid', bad);
+            showError(document.getElementById('consentError'), bad);
+            return bad ? privacyConsent : null;
+        }
+
+        // 한 번 오류가 난 뒤에는 값을 고치는 즉시 그 칸만 다시 검사해 오류를 지운다
+        let attempted = false;
+        checks.forEach(c => {
+            const el = document.getElementById(c.id);
+            const again = () => { if (attempted) checkField(c); };
+            el.addEventListener('input', again);
+            el.addEventListener('change', again);
+        });
+        concernBoxes.forEach(b => b.addEventListener('change', () => { if (attempted) checkConcerns(); }));
+        privacyConsent.addEventListener('change', () => { if (attempted) checkConsent(); });
+
+        // 전송: 시간 제한을 두고, 서버가 준 실패 응답이나 시간 초과 뒤에는 다시 보내지 않는다
+        const ENDPOINT = 'https://formspree.io/f/xldprrkd';
+        const TIMEOUT_MS = 15000;
+        async function post(init) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            try {
+                return await fetch(ENDPOINT, Object.assign({ method: 'POST', signal: controller.signal }, init));
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
-
-            // 브라우저 기본 검증 (novalidate이므로 직접 확인)
-            const concernError = document.getElementById('concernError');
-            const consentError = document.getElementById('consentError');
-            const submitError = document.getElementById('submitError');
-            const firstConcernCheckbox = form.querySelector('.concern-checkbox');
-            const privacyConsent = document.getElementById('privacyConsent');
-            concernError.classList.add('hidden');
-            consentError.classList.add('hidden');
+            attempted = true;
             submitError.classList.add('hidden');
-            if (firstConcernCheckbox) firstConcernCheckbox.setAttribute('aria-invalid', 'false');
-            privacyConsent.setAttribute('aria-invalid', 'false');
 
-            if (!form.reportValidity()) return;
-
-            const checkedConcerns = form.querySelectorAll('.concern-checkbox:checked');
-            if (checkedConcerns.length === 0) {
-                concernError.classList.remove('hidden');
-                if (firstConcernCheckbox) {
-                    firstConcernCheckbox.setAttribute('aria-invalid', 'true');
-                    firstConcernCheckbox.focus();
-                }
-                document.getElementById('concernGroup').scrollIntoView({ block: 'center' });
-                return;
-            }
-
-            if (!privacyConsent.checked) {
-                consentError.classList.remove('hidden');
-                privacyConsent.setAttribute('aria-invalid', 'true');
-                privacyConsent.focus();
-                consentError.scrollIntoView({ block: 'center' });
+            const invalid = [];
+            checks.forEach(c => { const el = checkField(c); if (el) invalid.push(el); });
+            const concernBad = checkConcerns();
+            if (concernBad) invalid.push(concernBad);
+            const consentBad = checkConsent();
+            if (consentBad) invalid.push(consentBad);
+            if (invalid.length) {
+                const first = invalid[0];
+                first.focus({ preventScroll: true });
+                const target = first.classList.contains('concern-checkbox') ? concernGroup : (first.closest('.field, .consent-part') || first);
+                target.scrollIntoView({ block: 'center' });
                 return;
             }
 
@@ -401,20 +471,19 @@
                     payload.assessment_summary = assessment.text;
                 }
 
-                let response = await fetch('https://formspree.io/f/xldprrkd', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
+                let response;
+                try {
+                    response = await post({
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (networkError) {
+                    // 응답을 받지 못한 네트워크 오류(연결 실패, 사전 요청 거부)일 때만 단순 요청 형식으로 한 번 더 보낸다.
+                    // 시간 초과와 서버가 준 실패 응답(4xx, 5xx) 뒤에는 중복 접수를 막기 위해 다시 보내지 않는다.
+                    if (networkError && networkError.name === 'AbortError') throw networkError;
                     const formEncodedData = new FormData();
                     Object.keys(payload).forEach(key => formEncodedData.append(key, payload[key]));
-                    response = await fetch('https://formspree.io/f/xldprrkd', {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: formEncodedData
-                    });
+                    response = await post({ headers: { 'Accept': 'application/json' }, body: formEncodedData });
                 }
 
                 if (response.ok) {

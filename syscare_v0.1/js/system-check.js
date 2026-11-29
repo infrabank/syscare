@@ -6,56 +6,69 @@ if (typeof document !== 'undefined') {
     });
 }
 
+// 점검표의 실제 문항 10개. 결과 버튼은 이 가운데 일부만 답해도 열린다.
+const QUESTION_NAMES = ['employees', 'industry', 'os', 'server', 'network', 'backup', 'security', 'updates', 'issues', 'manager'];
+const COMPLETION_RATIO = 0.75;
+
+// 답이 들어온 문항 수와 버튼 열림 여부를 계산한다. data는 이름별 값(문자열 또는 배열)이다.
+function assessmentProgress(data, questionNames) {
+    const names = questionNames || QUESTION_NAMES;
+    const total = names.length;
+    const threshold = Math.max(1, Math.ceil(total * COMPLETION_RATIO));
+    const answered = names.filter((name) => {
+        const v = data ? data[name] : undefined;
+        if (Array.isArray(v)) return v.some((x) => x !== undefined && x !== '');
+        return v !== undefined && v !== null && v !== '';
+    }).length;
+    const remaining = Math.max(0, threshold - answered);
+    return { total, answered, threshold, remaining, canSubmit: remaining === 0 };
+}
+
+function readFormValues(form) {
+    const data = {};
+    for (const [key, value] of new FormData(form).entries()) {
+        if (data[key] === undefined) data[key] = value;
+        else if (Array.isArray(data[key])) data[key].push(value);
+        else data[key] = [data[key], value];
+    }
+    return data;
+}
+
 function initializeAssessment() {
     const form = document.getElementById('systemAssessment');
     const inputs = document.querySelectorAll('.assessment-input, input[type="checkbox"]');
     const progressBar = document.getElementById('progressBar');
     const progressText = document.getElementById('progressText');
     const submitBtn = document.getElementById('submitBtn');
+    const submitStatus = document.getElementById('submitStatus');
     const resultsModal = document.getElementById('resultsModal');
 
-    const questionNames = Array.from(new Set(Array.from(inputs)
-        .map(input => input.name)
-        .filter(Boolean)));
-    const totalQuestions = questionNames.length;
-    const completionThreshold = Math.max(1, Math.ceil(totalQuestions * 0.75));
-
-    if (progressText) {
-        progressText.textContent = `0 / ${totalQuestions} 완료`;
-    }
     if (progressBar && progressBar.parentElement) {
-        progressBar.parentElement.setAttribute('aria-valuemax', String(totalQuestions));
+        progressBar.parentElement.setAttribute('aria-valuemax', String(QUESTION_NAMES.length));
     }
-    
-    // Track progress
+
     function updateProgress() {
-        const filledInputs = Array.from(inputs).filter(input => {
-            if (input.type === 'checkbox') {
-                return document.querySelectorAll(`input[name="${input.name}"]:checked`).length > 0;
-            }
-            return input.value !== '';
-        });
-        
-        // Remove duplicates for checkbox groups
-        const uniqueNames = [...new Set(filledInputs.map(input => input.name))];
-        const progress = totalQuestions === 0 ? 0 : (uniqueNames.length / totalQuestions) * 100;
+        const p = assessmentProgress(readFormValues(form));
 
         if (progressBar) {
-            progressBar.style.width = progress + '%';
+            progressBar.style.width = (p.total === 0 ? 0 : (p.answered / p.total) * 100) + '%';
             if (progressBar.parentElement) {
-                progressBar.parentElement.setAttribute('aria-valuenow', String(uniqueNames.length));
+                progressBar.parentElement.setAttribute('aria-valuenow', String(p.answered));
             }
         }
         if (progressText) {
-            progressText.textContent = `${uniqueNames.length} / ${totalQuestions} 완료`;
+            progressText.textContent = `${p.answered} / ${p.total} 완료`;
         }
-
-        // Enable submit button when all required fields are filled
         if (submitBtn) {
-            submitBtn.disabled = uniqueNames.length < completionThreshold; // At least 75% questions answered
+            submitBtn.disabled = !p.canSubmit;
+        }
+        if (submitStatus) {
+            submitStatus.textContent = p.canSubmit
+                ? '결과를 볼 수 있습니다.'
+                : `${p.remaining}개 더 답하면 결과를 볼 수 있습니다.`;
         }
     }
-    
+
     // Add event listeners
     inputs.forEach(input => {
         input.addEventListener('change', updateProgress);
@@ -110,34 +123,10 @@ function initializeAssessment() {
             modalCloseBtnBottom.addEventListener('click', closeModal);
         }
     }
-
-    // Phone number formatting
-    const phoneInput = document.querySelector('input[type="tel"]');
-    if (phoneInput) {
-        phoneInput.addEventListener('input', function(e) {
-            let value = e.target.value.replace(/[^0-9]/g, '');
-            let formatted = value.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
-            e.target.value = formatted;
-        });
-    }
 }
 
 function processAssessment() {
-    const formData = new FormData(document.getElementById('systemAssessment'));
-    const data = {};
-
-    // Process form data
-    for (let [key, value] of formData.entries()) {
-        if (data[key]) {
-            if (Array.isArray(data[key])) {
-                data[key].push(value);
-            } else {
-                data[key] = [data[key], value];
-            }
-        } else {
-            data[key] = value;
-        }
-    }
+    const data = readFormValues(document.getElementById('systemAssessment'));
 
     // Calculate score and generate results
     const results = calculateScore(data);
@@ -148,8 +137,7 @@ function processAssessment() {
             'event_category': 'engagement',
             'event_label': 'system_check',
             'risk_level': results.riskLevel,
-            'score': results.score,
-            'has_contact_info': !!(data.phone && data.email)
+            'score': results.score
         });
     }
 
@@ -159,7 +147,7 @@ function processAssessment() {
 }
 
 // 상담 신청(diagnosis.html)에 함께 보낼 수 있도록 결과 요약을 이 탭의 sessionStorage에만 둔다.
-// 연락처 칸(회사명, 담당자명, 연락처, 이메일)은 요약에 넣지 않는다.
+// 이 페이지에는 연락처 칸이 없고, 요약에는 ANSWER_LABELS에 있는 문항의 답만 넣는다.
 const ASSESSMENT_STORAGE_KEY = 'syscare.assessment.v1';
 
 const RISK_LABELS = { low: '양호', medium: '주의', high: '위험' };
@@ -410,9 +398,6 @@ function displayResults(results, data) {
     // Update score
     scoreElement.textContent = results.score;
     
-    // Create score chart
-    createScoreChart(results.score);
-    
     // Generate content
     let gradeClass, riskText, riskDescription;
     switch(results.riskLevel) {
@@ -501,11 +486,8 @@ function displayResults(results, data) {
 
     // Show modal
     openModal(modal);
+    createScoreChart(results.score);
 
-    // 창이 닫혀 있을 때 만든 차트는 크기가 0이므로, 열린 뒤 다시 맞춘다
-    if (scoreChartInstance) {
-        scoreChartInstance.resize();
-    }
 }
 
 function openModal(modal) {
@@ -541,47 +523,31 @@ function closeModal() {
 if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
     module.exports = {
         calculateScore,
-        buildAssessmentSummary
+        buildAssessmentSummary,
+        assessmentProgress,
+        QUESTION_NAMES
     };
 }
 
-let scoreChartInstance = null;
+function scoreColorClass(score) {
+    return score >= 80 ? 'is-low' : score >= 60 ? 'is-medium' : 'is-high';
+}
 
+// 점수 도넛: 인라인 SVG의 고리 하나를 stroke-dasharray로 채운다(pathLength=100).
 function createScoreChart(score) {
-    const canvas = document.getElementById('scoreChart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    if (scoreChartInstance) {
-        scoreChartInstance.destroy();
+    const svg = document.getElementById('scoreDial');
+    const arc = document.getElementById('scoreArc');
+    if (!svg || !arc) return;
+    svg.setAttribute('aria-label', `점수 ${score}점`);
+    arc.setAttribute('class', 'dial-arc ' + scoreColorClass(score));
+    // 처음에는 비운 채로 두고 다음 프레임에 채워, 고리가 한 번 차오르게 한다
+    arc.setAttribute('stroke-dasharray', '0 100');
+    const fill = () => arc.setAttribute('stroke-dasharray', `${score} ${100 - score}`);
+    if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => requestAnimationFrame(fill));
+    } else {
+        fill();
     }
-
-    scoreChartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            datasets: [{
-                data: [score, 100 - score],
-                backgroundColor: [
-                    score >= 80 ? '#1F6F4A' : score >= 60 ? '#14213D' : '#C8102E',
-                    '#E4E0D4'
-                ],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '70%',
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    enabled: false
-                }
-            }
-        }
-    });
 }
 
 function generateCustomRecommendations(data, results) {

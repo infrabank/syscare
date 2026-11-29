@@ -10,6 +10,9 @@ const { REPO_ROOT, SITE_ROOT, findChrome, countPdfPages } = require('./lib/commo
 const TEMPLATE = path.join(SITE_ROOT, 'security-report-sample.html');
 // 줄바꿈이 CRLF인 작업 사본에서도 표시 주석을 찾도록 캐리지 리턴을 허용한다
 const MARK_BEGIN = /^([ \t]*)\/\/ REPORT_DATA:BEGIN.*\r?\n[\s\S]*?^[ \t]*\/\/ REPORT_DATA:END/m;
+// <main id="report"> 안에 미리 그려 넣는 화면용 본문의 표시 구간(스크립트가 꺼진 환경과 검색엔진용)
+const BODY_RE = /<!-- REPORT_HTML:BEGIN[^>]*-->[\s\S]*?<!-- REPORT_HTML:END -->/;
+const BODY_BEGIN = '<!-- REPORT_HTML:BEGIN (화면용으로 그려진 본문입니다. 스크립트가 꺼진 환경과 검색엔진을 위한 것이며 npm run build:report가 다시 씁니다. 직접 고치지 않습니다) -->';
 // status가 배지(ok/watch/warn/action/crit)로 그려지는 목록
 const BADGE_ROWS = ['overall', 'servers', 'network', 'security', 'backup_jobs'];
 const STATUS_KEYS = ['ok', 'watch', 'warn', 'action', 'crit'];
@@ -83,6 +86,32 @@ function injectData(html, data) {
   });
 }
 
+// 화면용으로 그려진 본문(main#report의 innerHTML)을 표시 구간에 써넣는다.
+function injectBody(html, body) {
+  if (!BODY_RE.test(html)) throw new Error('템플릿에서 REPORT_HTML:BEGIN/END 표시 주석을 찾지 못했습니다.');
+  return html.replace(BODY_RE, () => `${BODY_BEGIN}${body}<!-- REPORT_HTML:END -->`);
+}
+
+// 표시 구간에 들어 있는 본문을 꺼낸다(없으면 null).
+function extractBody(html) {
+  const m = html.match(/<!-- REPORT_HTML:BEGIN[^>]*-->([\s\S]*?)<!-- REPORT_HTML:END -->/);
+  return m ? m[1] : null;
+}
+
+// Chrome으로 url을 열어 스크립트가 그린 화면용 본문(main#report의 innerHTML)을 가져온다.
+async function captureBody(url) {
+  const puppeteer = require('puppeteer-core');
+  const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.goto(url, { waitUntil: 'networkidle0' });
+    await page.evaluate(() => document.fonts.ready);
+    return await page.evaluate(() => document.getElementById('report').innerHTML);
+  } finally {
+    await browser.close();
+  }
+}
+
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function stripOnce(html, re, label) {
@@ -95,9 +124,12 @@ function buildStandaloneHtml(data) {
   // 작업 사본의 줄바꿈이 CRLF여도 아래 가공이 같게 동작하도록 LF로 맞춘다
   let html = fs.readFileSync(TEMPLATE, 'utf8').split('\r\n').join('\n');
   html = injectData(html, data);
+  // 샘플의 미리 그려 둔 본문은 비운다(고객용은 스크립트가 데이터로 그린다)
+  html = injectBody(html, '').replace(BODY_RE, '');
   // 웹 전용 영역 제거: 헤더, 샘플 고지, noscript, 상담 칸, 푸터
   html = stripOnce(html, /[ \t]*<!-- 웹 전용 헤더 -->[\s\S]*?(?=[ \t]*<main )/, '웹 전용 헤더와 샘플 고지');
   html = stripOnce(html, /[ \t]*<noscript>[\s\S]*?<\/noscript>\n/, 'noscript');
+  html = html.replace(/[ \t]*<noscript>[\s\S]*?<\/noscript>\n/g, ''); // head의 스타일용과 본문 안내 두 곳
   html = stripOnce(html, /[ \t]*<!-- 웹 전용 마지막 칸 -->[\s\S]*?<\/footer>\n/, '상담 칸과 푸터');
   // CSS 인라인
   html = html.replace(/[ \t]*<link rel="stylesheet" href="(css\/[^"]+)">\n?/g, (m, href) => {
@@ -204,4 +236,4 @@ if (require.main === module) {
   main().catch((e) => { console.error('오류: ' + e.message); process.exit(1); });
 }
 
-module.exports = { validateData, injectData, buildStandaloneHtml, renderPdf, isInsideRepo, TEMPLATE };
+module.exports = { validateData, injectData, injectBody, extractBody, captureBody, BODY_RE, buildStandaloneHtml, renderPdf, isInsideRepo, TEMPLATE };
