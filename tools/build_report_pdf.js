@@ -35,7 +35,7 @@ async function main() {
     const page = await browser.newPage();
     await page.goto(server.origin + '/security-report-sample.html', { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready);
-    expected = await page.evaluate(() => document.querySelectorAll('.doc-leaf').length);
+    expected = await page.evaluate(() => window.preparePrint());
     await page.pdf({ path: tmpPdf, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
   } finally {
     await browser.close();
@@ -44,7 +44,7 @@ async function main() {
 
   const pages = countPdfPages(tmpPdf);
   if (pages !== expected) {
-    throw new Error(`PDF가 ${pages}쪽입니다(쪽 묶음은 ${expected}개). 한 묶음이 한 쪽을 넘쳤으면 security-report-sample.html의 PAGE_GROUPS를 나누십시오. 기존 PDF는 바꾸지 않았습니다.`);
+    throw new Error(`PDF가 ${pages}쪽입니다(스크립트가 나눈 쪽은 ${expected}개). 쪽을 채우는 계산과 실제 인쇄 결과가 어긋났습니다. 기존 PDF는 바꾸지 않았습니다.`);
   }
   fs.copyFileSync(tmpPdf, OUT_PDF);
   fs.rmSync(dir, { recursive: true, force: true });

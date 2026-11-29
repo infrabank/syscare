@@ -593,7 +593,7 @@
         </header>
 
         <!-- 1. 경영 요약 -->
-        <section class="doc-leaf">
+        <section class="doc-chap">
             <h2 class="doc-section">1. 경영 요약</h2>
             <p class="doc-para">이 페이지만으로 현재 상태와 필요한 결정을 파악할 수 있습니다.</p>
 
@@ -629,7 +629,7 @@
         </section>
 
         <!-- 2. 서비스 수행 현황 -->
-        <section class="doc-leaf">
+        <section class="doc-chap">
             <h2 class="doc-section">2. 서비스 수행 현황</h2>
             ${m.is_sample ? '<p class="doc-para">아래 수치는 가상 데이터입니다.</p>' : ''}
 
@@ -656,7 +656,7 @@
         </section>
 
         <!-- 3. 점검 대상과 자산 현황 (웹: 기본 접힘) -->
-        <section class="doc-leaf detail-sec">
+        <section class="doc-chap detail-sec">
             <h2 class="doc-section">3. 점검 대상과 자산 현황</h2>
             <p class="doc-para">SYSCARE가 이번 달 점검·관리한 범위입니다.</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-assets">자산 현황 상세 펼치기</button>
@@ -678,7 +678,7 @@
         </section>
 
         <!-- 4. 인프라 상태 상세 (웹: 기본 접힘) -->
-        <section class="doc-leaf detail-sec">
+        <section class="doc-chap detail-sec">
             <h2 class="doc-section">4. 인프라 상태 상세</h2>
             <p class="doc-para">${m.inspection_basis}</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-infra">인프라 상태 상세 펼치기</button>
@@ -720,7 +720,7 @@
         </section>
 
         <!-- 5. 백업·복구검증 -->
-        <section class="doc-leaf">
+        <section class="doc-chap">
             <h2 class="doc-section">5. 백업·복구검증</h2>
             <p class="doc-para">백업 성공과 복구 가능성은 별도로 검증합니다.</p>
 
@@ -771,7 +771,7 @@
         </section>
 
         <!-- 6. 수명·만료·예산 계획 (웹: 기본 접힘) -->
-        <section class="doc-leaf detail-sec">
+        <section class="doc-chap detail-sec">
             <h2 class="doc-section">6. 수명·만료·예산 계획</h2>
             <p class="doc-para">예산 등급: 즉시 · 3개월 이내 · 6개월 이내 · 차년도 계획 (가격 미확정 항목은 "견적 필요")</p>
             <button type="button" class="sec-toggle web-only" aria-expanded="false" aria-controls="sec-body-lifecycle">수명·만료 상세 펼치기</button>
@@ -791,7 +791,7 @@
         </section>
 
         <!-- 7. 미결 과제와 개선계획 -->
-        <section class="doc-leaf">
+        <section class="doc-chap">
             <h2 class="doc-section">7. 미결 과제·다음 계획</h2>
             <p class="doc-para">미결 과제는 담당·기한·차단 요인까지 추적합니다.</p>
 
@@ -814,7 +814,7 @@
         </section>
 
         <!-- 8. 고객 확인·승인 -->
-        <section class="doc-leaf">
+        <section class="doc-chap">
             <h2 class="doc-section">8. 고객 확인·승인</h2>
             <p class="doc-para">아래 항목은 고객사의 회신이 필요한 내용입니다. 이 문서의 확인란은 서면 기록용이며 전자 승인 기능이 아닙니다.</p>
 
@@ -851,27 +851,7 @@
             });
         });
 
-        // 쪽 번호의 전체 쪽 수와 견본 표시는 CSS 변수로 넘긴다(인쇄 CSS가 쪽마다 용지 안쪽에 찍는다)
         const sheet = root.querySelector('.doc-sheet');
-
-        // 인쇄 쪽 묶음: 표지는 한 쪽을 쓰고, 나머지 장은 아래 묶음대로 한 쪽에 함께 놓는다(화면에서는 차이가 없다).
-        // 데이터가 늘어 한 묶음이 한 쪽을 넘치면 쪽 번호가 어긋나므로, 그때는 묶음을 나눈다(빌드 도구가 쪽 수를 검사한다).
-        const PAGE_GROUPS = [[1, 2], [3, 4, 5], [6, 7, 8]];
-        const chapters = [...sheet.querySelectorAll(':scope > section.doc-leaf')];
-        PAGE_GROUPS.forEach(group => {
-            const leaf = document.createElement('div');
-            leaf.className = 'doc-leaf';
-            chapters[group[0] - 1].before(leaf);
-            group.forEach(n => {
-                const chapter = chapters[n - 1];
-                chapter.classList.replace('doc-leaf', 'doc-chap');
-                leaf.appendChild(chapter);
-            });
-        });
-        const firstLeaf = sheet.querySelector('.doc-leaf');
-        firstLeaf.prepend(sheet.querySelector('.doc-head'));
-        const mark = sheet.querySelector('.watermark');
-        if (mark) firstLeaf.prepend(mark);
 
         // 소제목과 그 아래 내용을 한 묶음으로 만든 뒤, 폭이 좁아도 되는 두 묶음은 나란히 놓는다(화면이 좁으면 다시 위아래로 쌓인다)
         const DUOS = [['1.1', '1.2', 'duo-wide'], ['3.1', '3.2', ''], ['4.2', '4.3', ''], ['8.1', '8.2', '']];
@@ -896,25 +876,136 @@
             a.before(duo);
             duo.append(a, b);
         });
-        sheet.style.setProperty('--leaf-total', '"' + sheet.querySelectorAll('.doc-leaf').length + '"');
-        // 고객사 로고가 있으면 표지의 상호 글자를 로고 그림으로 바꾼다(상호는 대체 문구로 남는다)
+
+        // 고객사 로고가 있으면 머리 묶음의 상호 글자를 로고 그림으로 바꾼다(상호는 대체 문구로 남는다)
         if (m.customer_logo) {
             const logo = new Image();
             logo.src = m.customer_logo;
             logo.alt = m.customer;
             sheet.querySelector('.doc-client').replaceChildren(logo);
         }
-
-        // 첫 쪽을 뺀 각 쪽의 머리 왼쪽에 고객사 이름을 찍는다(인쇄 전용). 첫 쪽에는 머리 묶음이 있다
-        [...sheet.querySelectorAll('.doc-leaf')].slice(1).forEach(leaf => {
-            const head = document.createElement('p');
-            head.className = 'leaf-client';
-            head.textContent = m.customer;
-            leaf.prepend(head);
-        });
-
         // 실고객 문서(is_sample=false)에서는 견본 표시를 찍지 않는다
         if (m.is_sample) sheet.style.setProperty('--leaf-mark', '"SAMPLE · 가상 데이터"');
+
+        // ── 인쇄 준비: 인쇄용 치수(.pm)로 바꾼 뒤 묶음의 높이를 재서 A4 쪽을 위에서부터 채운다 ──
+        // 장을 통째로 다음 쪽으로 넘기지 않고 소제목 묶음 단위로 나누므로 쪽 아래에 큰 빈칸이 남지 않는다.
+        // 장 제목은 첫 묶음과 함께 움직여 쪽 맨 아래에 혼자 남지 않는다. 인쇄가 끝나면 화면용 구조로 되돌린다.
+        let screenHtml = null;
+        function preparePrint() {
+            if (screenHtml !== null) return sheet.querySelectorAll('.doc-leaf').length;
+            screenHtml = sheet.innerHTML;
+            sheet.classList.add('pm');
+
+            const units = [];
+            const push = (nodes, start) => {
+                const unit = document.createElement('div');
+                unit.className = start ? 'pg-unit chap-start' : 'pg-unit';
+                nodes.forEach(node => unit.appendChild(node));
+                units.push(unit);
+            };
+            const head = sheet.querySelector('.doc-head');
+            const mark = sheet.querySelector('.watermark');
+            sheet.querySelectorAll(':scope > section.doc-chap').forEach(chapter => {
+                const parts = [];
+                [...chapter.children].forEach(child => {
+                    if (child.classList.contains('sec-toggle')) return;
+                    if (child.classList.contains('sec-body')) parts.push(...child.children);
+                    else parts.push(child);
+                });
+                // 장 제목, 한 줄 설명, 첫 묶음은 한 단위
+                const lead = [];
+                while (parts.length && (parts[0].matches('h2.doc-section') || parts[0].matches('p.doc-para'))) lead.push(parts.shift());
+                if (parts.length) lead.push(parts.shift());
+                push(lead, true);
+                parts.forEach(part => push([part], false));
+            });
+
+            // 한 쪽짜리 틀에 모두 넣고 단위별 높이를 잰 뒤(다음 단위의 위쪽 위치와의 차이로 재서 바깥 여백까지 포함한다) 쪽을 채운다
+            const pack = (cap) => {
+                const measure = document.createElement('div');
+                measure.className = 'doc-leaf';
+                sheet.replaceChildren(measure);
+                if (head) measure.appendChild(head);
+                units.forEach(unit => measure.appendChild(unit));
+                const probe = document.createElement('div');
+                probe.style.cssText = 'height:100mm;width:1px;position:absolute;visibility:hidden';
+                measure.appendChild(probe);
+                const mm = probe.getBoundingClientRect().height / 100;
+                probe.remove();
+                const style = getComputedStyle(measure);
+                const box = measure.getBoundingClientRect();
+                const full = 296 * mm - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 0.5 * mm;
+                const tops = units.map(unit => unit.getBoundingClientRect().top);
+                const end = box.bottom - parseFloat(style.paddingBottom);
+                const heights = units.map((unit, i) => (i + 1 < units.length ? tops[i + 1] : end) - tops[i]);
+                const headHeight = units.length ? tops[0] - (box.top + parseFloat(style.paddingTop)) : 0;
+                const total = headHeight + heights.reduce((sum, x) => sum + x, 0);
+                // cap이 있으면 한 쪽에 담는 양을 그만큼으로 낮춰 쪽마다 고르게 채운다
+                const usable = cap ? Math.min(full, cap(total, full)) : full;
+
+                const pages = [];
+                let leaf = null;
+                let used = 0;
+                const open = () => {
+                    leaf = document.createElement('div');
+                    leaf.className = 'doc-leaf';
+                    pages.push(leaf);
+                    used = 0;
+                };
+                open();
+                if (head) { leaf.appendChild(head); used = headHeight; }
+                units.forEach((unit, i) => {
+                    if (used > 0 && used + heights[i] > usable && leaf.querySelector('.pg-unit')) open();
+                    leaf.appendChild(unit);
+                    used += heights[i];
+                });
+                return { pages, lastFill: used / full, total, full };
+            };
+
+            // 마지막 쪽이 3분의 1도 차지 않으면 먼저 간격을, 그다음 글자를 조금 줄여 쪽 수를 하나 줄여 본다(글자는 7%까지만 줄인다).
+            // 그래도 줄지 않으면 같은 쪽 수 안에서 쪽마다 고르게 나눠 담아 마지막 쪽만 텅 비는 일을 막는다.
+            let result = pack();
+            if (result.pages.length > 1 && result.lastFill < 0.34) {
+                const before = result.pages.length;
+                let reduced = false;
+                for (const [sp, fs] of [['0.88', '1'], ['0.76', '1'], ['0.76', '0.96'], ['0.64', '0.96'], ['0.64', '0.93']]) {
+                    sheet.style.setProperty('--sp', sp);
+                    sheet.style.setProperty('--fs', fs);
+                    const tighter = pack();
+                    if (tighter.pages.length < before) { result = tighter; reduced = true; break; }
+                }
+                if (!reduced) {
+                    sheet.style.removeProperty('--sp');
+                    sheet.style.removeProperty('--fs');
+                    result = pack();
+                    const even = pack((total, full) => (total / before) * 1.07);
+                    result = even.pages.length === before ? even : pack();
+                }
+            }
+            const leaves = result.pages;
+            if (mark) leaves[0].prepend(mark);
+            sheet.replaceChildren(...leaves);
+            // 첫 쪽을 뺀 각 쪽의 머리 왼쪽에 고객사 이름을 찍는다. 첫 쪽에는 머리 묶음이 있다
+            leaves.slice(1).forEach(page => {
+                const client = document.createElement('p');
+                client.className = 'leaf-client';
+                client.textContent = m.customer;
+                page.prepend(client);
+            });
+            sheet.style.setProperty('--leaf-total', '"' + leaves.length + '"');
+            return leaves.length;
+        }
+        function restoreScreen() {
+            if (screenHtml === null) return;
+            sheet.classList.remove('pm');
+            sheet.style.removeProperty('--sp');
+            sheet.style.removeProperty('--fs');
+            sheet.innerHTML = screenHtml;
+            screenHtml = null;
+        }
+        window.preparePrint = preparePrint;
+        window.addEventListener('beforeprint', preparePrint);
+        window.addEventListener('afterprint', restoreScreen);
 
         const printBtn = document.getElementById('print-btn');
         if (printBtn) printBtn.addEventListener('click', () => window.print());

@@ -133,7 +133,7 @@ async function renderPdf(htmlFile, pdfFile) {
     const page = await browser.newPage();
     await page.goto('file:///' + path.resolve(htmlFile).replace(/\\/g, '/').replace(/^\//, ''), { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready);
-    const leaves = await page.evaluate(() => document.querySelectorAll('.doc-leaf').length);
+    const leaves = await page.evaluate(() => window.preparePrint());
     await page.pdf({ path: pdfFile, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
     return leaves;
   } finally {

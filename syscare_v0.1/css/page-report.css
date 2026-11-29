@@ -93,8 +93,7 @@
 .doc-sheet strong { font-weight: 600; }
 
 /* 한 장으로 이어진 용지 안의 장 경계: 화면에서는 넉넉한 간격과 장 제목의 띠, 인쇄에서는 새 쪽 */
-.doc-leaf { position: relative; }
-.doc-leaf + .doc-leaf, .doc-chap + .doc-chap { margin-top: 72px; }
+.doc-chap + .doc-chap { margin-top: 72px; }
 
 .doc-title {
     margin: 0 0 22px;
@@ -236,9 +235,9 @@
     color: var(--doc-soft);
 }
 /* 머리 묶음: 표지 한 쪽 대신 첫 쪽 맨 위에 놓인다(고객사, 제목, 문서 정보 여섯 칸, 고지 한 줄) */
-.doc-head { margin-bottom: 44px; }
+.doc-head { position: relative; margin-bottom: 44px; }
 /* 비스듬히 놓인 SAMPLE 글자가 화면 폭을 넘겨 가로 스크롤을 만들지 않게 한다(인쇄에서는 쪽이 잘리지 않도록 적용하지 않는다) */
-@media screen { .doc-sheet { overflow: clip; } }
+
 .doc-head .doc-title { margin: 26px 0 0; }
 .doc-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 18px; border-top: 1.5px solid var(--doc-rule); border-bottom: 1.5px solid var(--doc-rule); }
 .doc-facts > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); border-top: 1px solid var(--doc-hair); }
@@ -257,10 +256,15 @@
     .duo .doc-sign { width: 100%; }
 }
 
+/* SAMPLE 표시: 바깥 상자는 쪽 안에서 넘치는 부분을 잘라 내고, 비스듬한 글자는 그 안의 ::before로 그린다.
+   상자 자체를 돌리면 쪽 폭을 넘어서 인쇄할 때 브라우저가 문서 전체를 축소한다(2026-11-29에 확인). */
 .watermark {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 112px; font-weight: 700; color: rgb(17 20 23 / 0.05);
-    transform: rotate(-24deg); pointer-events: none; user-select: none; letter-spacing: 0.12em;
+    overflow: hidden; font-size: 0; color: transparent; pointer-events: none; user-select: none;
+}
+.watermark::before {
+    content: "SAMPLE"; font-size: 112px; font-weight: 700; color: rgb(17 20 23 / 0.05);
+    transform: rotate(-24deg); letter-spacing: 0.12em;
 }
 
 /* 상태 배지: 색이 아니라 기호, 글자, 테두리, 채움으로 구분한다. 크기는 모두 같고 심각할수록 무겁다
@@ -310,42 +314,110 @@
 
 /* 모바일: 용지 안에서 읽히도록 넓은 표는 항목별 묶음으로 바꾼다 */
 @media screen and (max-width: 760px) {
-    .doc-sheet { padding: 36px 20px 40px; font-size: 0.9375rem; }
-    .doc-leaf + .doc-leaf, .doc-chap + .doc-chap { margin-top: 52px; }
-    .doc-title { font-size: 1.5rem; letter-spacing: 0.02em; text-indent: 0.02em; }
-        .doc-section { font-size: 1.125rem; letter-spacing: 0; }
-    .doc-article { margin-top: 28px; }
-    .doc-sign { width: 100%; }
-    .doc-table th, .doc-table td { padding: 8px 8px; }
-    .doc-table th { white-space: normal; }
-    .doc-ledger { font-size: 0.875rem; }
-    .doc-ledger tr.head th { font-size: 0.8125rem; }
-    .badge { min-width: 0; }
-    .watermark { font-size: 60px; }
+    :root:not(:has(.doc-sheet.pm)) {
+        .doc-sheet { padding: 36px 20px 40px; font-size: 0.9375rem; }
+        .doc-chap + .doc-chap { margin-top: 52px; }
+        .doc-title { font-size: 1.5rem; letter-spacing: 0.02em; text-indent: 0.02em; }
+            .doc-section { font-size: 1.125rem; letter-spacing: 0; }
+        .doc-article { margin-top: 28px; }
+        .doc-sign { width: 100%; }
+        .doc-table th, .doc-table td { padding: 8px 8px; }
+        .doc-table th { white-space: normal; }
+        .doc-ledger { font-size: 0.875rem; }
+        .doc-ledger tr.head th { font-size: 0.8125rem; }
+        .badge { min-width: 0; }
+        .watermark::before { font-size: 60px; }
+    }
 }
 @media screen and (max-width: 639px) {
-    .doc-table.resp thead { display: none; }
-    .doc-table.resp tr { display: block; padding: 8px 0 9px; border-top: 1px solid var(--doc-hair); break-inside: avoid; }
-    .doc-table.resp tr:first-child { border-top: 0; }
-    .doc-table.resp td {
-        display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; gap: 10px;
-        border: 0; padding: 3px 2px; text-align: left; white-space: normal;
+    :root:not(:has(.doc-sheet.pm)) {
+        .doc-table.resp thead { display: none; }
+        .doc-table.resp tr { display: block; padding: 8px 0 9px; border-top: 1px solid var(--doc-hair); break-inside: avoid; }
+        .doc-table.resp tr:first-child { border-top: 0; }
+        .doc-table.resp td {
+            display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; gap: 10px;
+            border: 0; padding: 3px 2px; text-align: left; white-space: normal;
+        }
+        .doc-table.resp td::before { content: attr(data-label); color: var(--doc-soft); font-size: 0.8125rem; }
+        .doc-table.resp td.td-main { display: block; padding-bottom: 5px; font-size: 1rem; font-weight: 600; }
+        .doc-table.resp td.td-main::before { display: none; }
+        .doc-table.resp td .badge, .doc-table.resp td .sev { justify-self: start; }
+        .doc-meta th { min-width: 5.5em; }
     }
-    .doc-table.resp td::before { content: attr(data-label); color: var(--doc-soft); font-size: 0.8125rem; }
-    .doc-table.resp td.td-main { display: block; padding-bottom: 5px; font-size: 1rem; font-weight: 600; }
-    .doc-table.resp td.td-main::before { display: none; }
-    .doc-table.resp td .badge, .doc-table.resp td .sev { justify-self: start; }
-    .doc-meta th { min-width: 5.5em; }
 }
 
 /* ── 인쇄 / PDF ─────────────────────────────────────────────
-   쪽 여백을 0으로 두고 여백(위 14mm, 좌우 15mm, 아래 17mm)은 용지 안에서 만든다. 이렇게 하면 인쇄 창의 여백 설정이
+   쪽 여백을 0으로 두고 여백(위 16mm, 좌우 16mm, 아래 19mm)은 용지 안에서 만든다. 이렇게 하면 인쇄 창의 여백 설정이
    "기본"이든 "없음"이든 같은 결과가 나오고, 브라우저가 넣는 머리글과 바닥글(날짜, 제목, 주소)도 찍힐 자리가 없어 빠진다.
-   장 묶음(.doc-leaf, 렌더 스크립트의 PAGE_GROUPS가 장을 묶는다) 하나가 A4 한 쪽이며(첫 쪽 위에는 머리 묶음이 놓인다), 쪽 번호 "- n / N -"와 견본 표시는 쪽마다 용지 안쪽에 찍는다.
-   한 묶음의 내용이 한 쪽을 넘기면 넘친 쪽에는 위쪽 여백과 쪽 번호가 없으므로, 그때는 묶음을 나눈다. */
+   인쇄 직전에 렌더 스크립트(preparePrint)가 용지에 .pm 클래스를 붙이고, 묶음의 높이를 재서 A4 쪽(.doc-leaf)을 위에서부터 채운다.
+   글자는 읽기 편한 크기(본문 11pt, 표 10pt)로 두고, 쪽 수는 내용 길이에 따라 정해진다.
+   쪽 번호 "- n / N -"와 견본 표시, 고객사 이름은 쪽마다 용지 안쪽에 찍는다. */
 @page doc {
     size: A4;
     margin: 0;
+}
+
+.doc-sheet.pm {
+    width: 210mm; max-width: none; margin: 0 auto;
+    padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+    /* --fs: 쪽 수를 하나 줄일 수 있을 때만 스크립트가 낮추는 글자 배율(0.93까지) */
+    font-size: calc(11pt * var(--fs, 1)); line-height: 1.6;
+    counter-reset: leaf;
+
+    .doc-leaf {
+        position: relative; box-sizing: border-box; min-height: 296mm; padding: 16mm 16mm 19mm;
+        counter-increment: leaf; break-after: page;
+    }
+    .doc-leaf:last-child { break-after: auto; }
+    .doc-leaf::before, .doc-leaf::after { position: absolute; font-size: 9pt; line-height: 1; color: #4a5059; }
+    .doc-leaf::before { content: var(--leaf-mark, ""); top: 8mm; right: 16mm; }
+    .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 8.5mm; text-align: center; }
+    .leaf-client { display: block; position: absolute; top: 8mm; left: 16mm; font-size: 9pt; line-height: 1; color: #4a5059; }
+
+    /* 쪽을 채우는 단위. 장이 시작하는 단위는 앞 장과 간격을 두되, 쪽 맨 위에서는 붙인다 */
+    .pg-unit { break-inside: avoid; }
+    /* --sp: 마지막 쪽이 거의 빌 때 스크립트가 낮추는 간격 배율(글자 크기에는 쓰지 않는다) */
+    .pg-unit.chap-start { margin-top: calc(20pt * var(--sp, 1)); }
+    .doc-leaf > .pg-unit:first-child, .doc-leaf > .leaf-client + .pg-unit, .doc-head + .pg-unit, .watermark + .pg-unit { margin-top: 0; }
+    .pg-unit > .doc-block > .doc-article, .pg-unit > .duo > .doc-block > .doc-article { margin-top: calc(14pt * var(--sp, 1)); }
+    .doc-leaf > .leaf-client + .pg-unit:not(.chap-start) > .doc-block > .doc-article,
+    .doc-leaf > .leaf-client + .pg-unit:not(.chap-start) > .duo > .doc-block > .doc-article { margin-top: 0; }
+
+    .doc-client { font-size: 13pt; }
+    .doc-client img { height: 12mm; max-width: 60mm; }
+    .doc-title { margin: calc(14pt * var(--sp, 1)) 0 0; padding-bottom: calc(10pt * var(--sp, 1)); font-size: calc(20pt * var(--fs, 1)); }
+    .doc-head { margin-bottom: calc(16pt * var(--sp, 1)); }
+    .doc-facts { grid-template-columns: repeat(3, 1fr); margin-top: 10pt; }
+    .doc-facts > div { grid-template-columns: 5.6em minmax(0, 1fr); border-top: 1px solid var(--doc-hair); }
+    .doc-facts > div:nth-child(-n+3) { border-top: 0; }
+    .doc-facts dt, .doc-facts dd { padding: calc(4pt * var(--sp, 1)) 7pt; font-size: calc(9.5pt * var(--fs, 1)); }
+    .doc-head .doc-cover-note { margin-top: 6pt; font-size: 8.5pt; line-height: 1.5; }
+    .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 7mm; align-items: start; }
+    .duo.duo-wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .duo .doc-sign { width: 100%; margin-top: 5pt; }
+    .doc-item { margin-top: 1pt; }
+    .watermark::before { font-size: 96pt; }
+
+    .doc-section { font-size: calc(13.5pt * var(--fs, 1)); padding: calc(5pt * var(--sp, 1)) 0 calc(6pt * var(--sp, 1)); }
+    .doc-section + .doc-para { margin-top: 6pt; font-size: calc(9.5pt * var(--fs, 1)); }
+    .doc-article { margin-top: calc(14pt * var(--sp, 1)); font-size: calc(11.5pt * var(--fs, 1)); }
+    .doc-table { margin-top: 5pt; }
+    .doc-table th, .doc-table td { padding: calc(4pt * var(--sp, 1)) 7pt; }
+    .doc-ledger { font-size: calc(10pt * var(--fs, 1)); line-height: 1.45; }
+    .doc-ledger tr.head th { font-size: calc(9.5pt * var(--fs, 1)); }
+    .doc-ledger th, .doc-ledger td { padding: calc(4pt * var(--sp, 1)) 6pt; }
+    .doc-sign td { height: 26pt; }
+    .doc-sign tr.tall td { height: 52pt; }
+    .badge, .sev { font-size: calc(9pt * var(--fs, 1)); height: 1.7em; min-width: 5.6em; }
+    .sev { min-width: 3.8em; }
+
+    .detail-sec .sec-body { display: block !important; }
+    .sec-toggle { display: none !important; }
+
+    .doc-table th, .doc-facts dt, .doc-title, .badge, .sev, .watermark::before {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
 }
 
 @media print {
@@ -353,83 +425,10 @@
     body { background-color: #fff; color: #111; }
     .sheet { max-width: none; margin: 0; background-color: #fff; }
     .report-wrap { background: none; padding: 0; }
-
     .doc-page { page: doc; }
-
-    .doc-sheet {
-        max-width: none;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        font-size: 9.5pt;
-        line-height: 1.55;
-    }
-
-    .doc-sheet { counter-reset: leaf; }
-    .doc-leaf {
-        box-sizing: border-box; min-height: 296mm; padding: 14mm 15mm 17mm;
-        counter-increment: leaf; break-after: page;
-    }
-    .doc-leaf:last-child { break-after: auto; }
-    .doc-leaf + .doc-leaf { margin-top: 0; }
-    .doc-chap + .doc-chap { margin-top: 13pt; }
-    .doc-leaf::before, .doc-leaf::after {
-        position: absolute; font-size: 8.5pt; line-height: 1; color: #4a5059;
-    }
-    .doc-leaf::before { content: var(--leaf-mark, ""); top: 7mm; right: 15mm; }
-    .doc-sheet .leaf-client { display: block; position: absolute; top: 7mm; left: 15mm; font-size: 8.5pt; line-height: 1; color: #4a5059; }
-    .doc-sheet .doc-client { font-size: 13pt; }
-    .doc-client img { height: 12mm; max-width: 60mm; }
-    .doc-leaf::after { content: "- " counter(leaf) " / " var(--leaf-total, "") " -"; left: 0; right: 0; bottom: 7.5mm; text-align: center; }
-
-    .doc-title { margin: 12pt 0 0; padding-bottom: 8pt; font-size: 17pt; }
-    .doc-head { margin-bottom: 12pt; }
-    .doc-facts { grid-template-columns: repeat(3, 1fr); margin-top: 8pt; }
-    .doc-facts > div { grid-template-columns: 5.4em minmax(0, 1fr); }
-    .doc-facts > div:nth-child(-n+3) { border-top: 0; }
-    .doc-facts dt, .doc-facts dd { padding: 2.6pt 6pt; font-size: 8.5pt; }
-    .doc-head .doc-cover-note { margin-top: 5pt; font-size: 7.5pt; line-height: 1.5; }
-    .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 7mm; align-items: start; }
-    .duo.duo-wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    .duo .doc-sign { width: 100%; margin-top: 3.5pt; }
-    .doc-item { margin-top: 0; }
-    .watermark { font-size: 96pt; }
-    
-    .doc-section { font-size: 11.5pt; padding: 3.5pt 0 4pt; }
-    .doc-section + .doc-para { margin-top: 4pt; font-size: 8.5pt; }
-    .doc-article { margin-top: 9pt; font-size: 10pt; }
-    .doc-section + .doc-para + .doc-article,
-    .sec-body > .doc-article:first-child, .doc-block:first-child > .doc-article { margin-top: 8pt; }
-
-    .doc-table { margin-top: 3.5pt; }
-    .doc-table th,
-    .doc-table td { padding: 2.6pt 6pt; }
-    .doc-ledger { font-size: 8.5pt; line-height: 1.4; }
-    .doc-ledger tr.head th { font-size: 8pt; }
-    .doc-ledger th, .doc-ledger td { padding: 2.6pt 5pt; }
-    .doc-sign td { height: 20pt; }
-    .doc-sign tr.tall td { height: 40pt; }
-    .badge, .sev { font-size: 7.5pt; height: 1.6em; min-width: 5.4em; }
-    .sev { min-width: 3.8em; }
-
-    .doc-item,
-    .doc-para {
-        orphans: 2;
-        widows: 2;
-    }
-
-    .detail-sec .sec-body { display: block !important; }
-    .sec-toggle { display: none !important; }
-
-    .doc-table th,
-    .doc-facts dt,
-    .doc-title,
-    .badge,
-    .sev,
-    .watermark {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-    }
     a { color: inherit; text-decoration: none; }
+    /* 스크립트가 인쇄 준비를 하지 못한 경우의 대비: 용지 안에 여백을 두고 접힌 장을 펼친다 */
+    .doc-sheet:not(.pm) { max-width: none; padding: 16mm; border: 0; box-shadow: none; }
+    .doc-sheet:not(.pm) .detail-sec .sec-body { display: block !important; }
+    .doc-sheet:not(.pm) .sec-toggle { display: none !important; }
 }
