@@ -22,13 +22,17 @@ describe('site content integrity', () => {
     }
   });
 
-  test('required region collection is disclosed consistently', () => {
+  test('required fields are disclosed consistently', () => {
     const diagnosis = read('diagnosis.html');
     const privacy = read('privacy.html');
 
-    expect(diagnosis).toMatch(/name=["']region["'][^>]*required/);
-    expect(diagnosis).toContain('필수 항목: 회사명, 담당자명, 연락처, 사업장 지역');
-    expect(privacy).toContain('회사명, 담당자명, 연락처, 사업장 지역');
+    // 필수는 연락처와 불편한 문제 두 가지다. 회사명, 담당자명, 지역은 선택 항목이어야 한다
+    expect(diagnosis).toMatch(/name=["']phone["'][^>]*required/);
+    for (const field of ['company_name', 'contact_name', 'region']) {
+      expect(diagnosis).not.toMatch(new RegExp(`name=["']${field}["'][^>]*required`));
+    }
+    expect(diagnosis).toContain('필수 항목: 연락처, 불편한 문제');
+    expect(privacy).toContain('<td>연락처, 불편한 문제(선택한 항목)</td>');
   });
 
   test('analytics and verification placeholders are not loaded in production pages', () => {
