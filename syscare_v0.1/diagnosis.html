@@ -471,20 +471,11 @@
                     payload.assessment_summary = assessment.text;
                 }
 
-                let response;
-                try {
-                    response = await post({
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                } catch (networkError) {
-                    // 응답을 받지 못한 네트워크 오류(연결 실패, 사전 요청 거부)일 때만 단순 요청 형식으로 한 번 더 보낸다.
-                    // 시간 초과와 서버가 준 실패 응답(4xx, 5xx) 뒤에는 중복 접수를 막기 위해 다시 보내지 않는다.
-                    if (networkError && networkError.name === 'AbortError') throw networkError;
-                    const formEncodedData = new FormData();
-                    Object.keys(payload).forEach(key => formEncodedData.append(key, payload[key]));
-                    response = await post({ headers: { 'Accept': 'application/json' }, body: formEncodedData });
-                }
+                // 한 번만 보낸다. 실패하면(연결 실패, 시간 초과, 서버의 실패 응답) 중복 접수를 막기 위해 다시 보내지 않고 오류 안내를 보인다.
+                const response = await post({
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
 
                 if (response.ok) {
                     try { sessionStorage.removeItem(ASSESSMENT_KEY); } catch (e) { /* 무시 */ }

@@ -48,13 +48,13 @@ describe('consultation form: required fields match the notices', () => {
     expect(diagnosis).toMatch(/<p id="consentError" class="error" role="alert"/);
   });
 
-  test('a failed response is never resent and requests have a time limit', () => {
+  test('the form is sent once, never resent, and requests have a time limit', () => {
     const script = diagnosis.slice(diagnosis.lastIndexOf('<script>'));
     expect(script).toContain('AbortController');
     expect(script).not.toMatch(/if\s*\(\s*!response\.ok\s*\)\s*\{[^}]*fetch\(/);
-    // 재전송은 네트워크 오류(예외)를 잡은 catch 안에만 있다
-    expect(script.match(/await post\(/g)).toHaveLength(2);
-    expect(script).toMatch(/catch \(networkError\)[\s\S]*await post\(/);
+    // 전송은 한 번뿐이고 어떤 실패 뒤에도 다시 보내지 않는다
+    expect(script.match(/await post\(/g)).toHaveLength(1);
+    expect(script).not.toContain('networkError');
   });
 });
 

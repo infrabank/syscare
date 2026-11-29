@@ -28,7 +28,7 @@ npx serve .
 ```
 
 ### Testing Checklist
-- Form submissions: Test that the Formspree submission completes; after a server error or a timeout there is no resend, only a network failure triggers one multipart retry
+- Form submissions: Test that the Formspree submission completes; the form is sent once and never resent after any failure (network error, timeout, or a server error)
 - Responsive design: Validate at 768px (tablet) and 1024px (desktop) breakpoints
 - Admin dashboard: Test all CRUD operations (GET, POST, PATCH, DELETE) against RESTful Table API
 - Self-check score ring: Verify the inline SVG ring fills and changes colour at 80 and 60 points (no external chart library)
@@ -73,8 +73,7 @@ npx serve .
 ### Form Submission Pattern
 - 전송은 `post()` 한 곳을 거치며 15초(`TIMEOUT_MS = 15000`) 뒤 `AbortController`로 끊는다.
 - 첫 전송은 JSON(`Content-Type: application/json`)이다.
-- 서버가 준 실패 응답(4xx, 5xx)과 시간 초과 뒤에는 중복 접수를 막으려고 다시 보내지 않고, 신청서 아래의 오류 안내(`#submitError`)를 보인다.
-- 응답을 받지 못한 네트워크 오류(연결 실패, 사전 요청 거부)일 때만 `FormData`(multipart)로 한 번 더 보낸다.
+- 전송은 한 번뿐이다. 연결 실패, 시간 초과, 서버가 준 실패 응답(4xx, 5xx) 어느 경우에도 중복 접수를 막으려고 다시 보내지 않고, 신청서 아래의 오류 안내(`#submitError`)를 보인다.
 - 필수 항목은 회사명, 담당자명, 연락처, 사업장 지역, 불편한 문제이고, 개인정보 동의 칸과 `privacy.html`의 표에 같은 목록이 적혀 있다. 이 목록을 바꾸면 세 곳을 함께 고친다.
 - 칸별 오류 문구는 `aria-invalid`, `aria-describedby`로 연결하고 값을 고치면 바로 지운다. 묶음(불편한 문제, 동의)의 오류는 묶음 전체에 표시한다.
 - 사업장 지역 선택지에 아산이 있다.

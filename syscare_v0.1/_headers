@@ -11,7 +11,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-58ZQrb0E78j7b4OcSfb7tSaBmefDG9xO0VNhy1jWhE4=' 'sha256-snafE8k7PlnjayM/ivYaTBisRHYUSiZbB42i/TLiGfI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-KXIa6vuPZjFMpT/vaRP/30GLCDcnNwa6xpdn8HI7WX8=' 'sha256-snafE8k7PlnjayM/ivYaTBisRHYUSiZbB42i/TLiGfI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # 정적 자원: 파일 이름에 해시가 없으므로 짧게 캐시하고 매번 갱신 여부를 확인한다
 /css/*
