@@ -108,26 +108,28 @@
     text-wrap: balance;
 }
 
-/* 장 제목: 위 굵은 선과 아래 가는 선 사이의 띠 */
+/* 장 제목: 먹으로 채운 띠에 흰 글자. 쪽을 훑어볼 때 장이 바뀌는 곳이 한눈에 보이게 한다 */
 .doc-section {
     margin: 0;
-    padding: 11px 0 12px;
-    border-top: 1.5px solid var(--doc-rule);
-    border-bottom: 1px solid var(--doc-rule);
-    text-align: center;
+    padding: 10px 16px 11px;
+    background-color: var(--doc-rule);
+    color: #fff;
+    text-align: left;
     font-size: 1.1875rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     line-height: 1.4;
     break-after: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
 }
-/* 장 제목 바로 아래의 한 줄 설명 */
+/* 장 제목 바로 아래의 한 줄 설명: 띠의 글자와 같은 선에서 시작한다 */
 .doc-section + .doc-para {
-    margin-top: 12px;
-    text-align: center;
+    margin-top: 10px;
+    padding-left: 16px;
+    text-align: left;
     font-size: 0.9375rem;
     color: var(--doc-soft);
-    text-wrap: balance;
 }
 
 .doc-article {
@@ -398,8 +400,8 @@
     .doc-item { margin-top: 1pt; }
     .watermark::before { font-size: 96pt; }
 
-    .doc-section { font-size: calc(13.5pt * var(--fs, 1)); padding: calc(5pt * var(--sp, 1)) 0 calc(6pt * var(--sp, 1)); }
-    .doc-section + .doc-para { margin-top: 6pt; font-size: calc(9.5pt * var(--fs, 1)); }
+    .doc-section { font-size: calc(13pt * var(--fs, 1)); padding: calc(5pt * var(--sp, 1)) 9pt calc(6pt * var(--sp, 1)); }
+    .doc-section + .doc-para { margin-top: 5pt; padding-left: 9pt; font-size: calc(9.5pt * var(--fs, 1)); }
     .doc-article { margin-top: calc(14pt * var(--sp, 1)); font-size: calc(11.5pt * var(--fs, 1)); }
     .doc-table { margin-top: 5pt; }
     .doc-table th, .doc-table td { padding: calc(4pt * var(--sp, 1)) 7pt; }
