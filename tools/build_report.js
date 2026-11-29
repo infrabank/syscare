@@ -93,9 +93,7 @@ function stripOnce(html, re, label) {
 // 용지만 있는 단일 HTML(CSS 인라인, 글꼴은 CDN 링크)을 만든다.
 function buildStandaloneHtml(data) {
   // 작업 사본의 줄바꿈이 CRLF여도 아래 가공이 같게 동작하도록 LF로 맞춘다
-  let html = fs.readFileSync(TEMPLATE, 'utf8').replace(/
-/g, '
-');
+  let html = fs.readFileSync(TEMPLATE, 'utf8').split('\r\n').join('\n');
   html = injectData(html, data);
   // 웹 전용 영역 제거: 헤더, 샘플 고지, noscript, 상담 칸, 푸터
   html = stripOnce(html, /[ \t]*<!-- 웹 전용 헤더 -->[\s\S]*?(?=[ \t]*<main )/, '웹 전용 헤더와 샘플 고지');
