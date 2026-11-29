@@ -8,7 +8,8 @@ const path = require('path');
 const { REPO_ROOT, SITE_ROOT, findChrome, countPdfPages } = require('./lib/common');
 
 const TEMPLATE = path.join(SITE_ROOT, 'security-report-sample.html');
-const MARK_BEGIN = /^([ \t]*)\/\/ REPORT_DATA:BEGIN.*\n[\s\S]*?^[ \t]*\/\/ REPORT_DATA:END/m;
+// 줄바꿈이 CRLF인 작업 사본에서도 표시 주석을 찾도록 캐리지 리턴을 허용한다
+const MARK_BEGIN = /^([ \t]*)\/\/ REPORT_DATA:BEGIN.*\r?\n[\s\S]*?^[ \t]*\/\/ REPORT_DATA:END/m;
 // status가 배지(ok/watch/warn/action/crit)로 그려지는 목록
 const BADGE_ROWS = ['overall', 'servers', 'network', 'security', 'backup_jobs'];
 const STATUS_KEYS = ['ok', 'watch', 'warn', 'action', 'crit'];

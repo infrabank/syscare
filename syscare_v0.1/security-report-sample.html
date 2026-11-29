@@ -574,30 +574,23 @@
         <div class="doc-sheet doc-page" aria-label="월간 전산 유지보수 보고서 용지">
 
         <!-- 0. 표지 -->
-        <section class="doc-leaf cover">
+        <header class="doc-head">
             ${m.is_sample ? '<div class="watermark" aria-hidden="true">SAMPLE</div>' : ''}
             <div class="doc-top">
                 <p class="doc-client">${m.customer}</p>
                 <p class="doc-brand">SYSCARE</p>
             </div>
             <h1 class="doc-title">월간 전산 유지보수 보고서</h1>
-            <p class="doc-para doc-subtitle">인프라 상태 · 수행 내역 · 위험 · 다음 조치</p>
-            <table class="doc-table doc-meta">
-                <tbody>
-                    <tr><th scope="row">고객사</th><td>${m.customer}</td></tr>
-                    <tr><th scope="row">보고 기간</th><td>${m.report_period}</td></tr>
-                    <tr><th scope="row">보고서 번호</th><td>${m.report_number}</td></tr>
-                    <tr><th scope="row">작성일</th><td>${m.issue_date}</td></tr>
-                    <tr><th scope="row">작성자</th><td>${m.author}</td></tr>
-                    <tr><th scope="row">문서 등급</th><td>${m.document_class}</td></tr>
-                    <tr><th scope="row">버전</th><td>${m.document_version}</td></tr>
-                </tbody>
-            </table>
-            <p class="doc-cover-note">
-                ${m.is_sample ? '본 문서는 SYSCARE 월간 유지보수 보고서의 형식을 설명하기 위한 가상 샘플입니다. 회사명·장비명·수치·장애 내역은 실제 고객 데이터가 아닙니다.<br>' : ''}
-                문의: SYSCARE · 010-3861-8079 · jhw@mlkit.co.kr
-            </p>
-        </section>
+            <dl class="doc-facts">
+                <div><dt>보고 기간</dt><dd>${m.report_period}</dd></div>
+                <div><dt>보고서 번호</dt><dd>${m.report_number}</dd></div>
+                <div><dt>작성일</dt><dd>${m.issue_date}</dd></div>
+                <div><dt>작성자</dt><dd>${m.author}</dd></div>
+                <div><dt>문서 등급</dt><dd>${m.document_class}</dd></div>
+                <div><dt>버전</dt><dd>${m.document_version}</dd></div>
+            </dl>
+            <p class="doc-cover-note">${m.is_sample ? '본 문서는 SYSCARE 월간 유지보수 보고서의 형식을 설명하기 위한 가상 샘플입니다. 회사명·장비명·수치·장애 내역은 실제 고객 데이터가 아닙니다.<br> ' : ''}문의: SYSCARE · 010-3861-8079 · jhw@mlkit.co.kr</p>
+        </header>
 
         <!-- 1. 경영 요약 -->
         <section class="doc-leaf">
@@ -863,8 +856,8 @@
 
         // 인쇄 쪽 묶음: 표지는 한 쪽을 쓰고, 나머지 장은 아래 묶음대로 한 쪽에 함께 놓는다(화면에서는 차이가 없다).
         // 데이터가 늘어 한 묶음이 한 쪽을 넘치면 쪽 번호가 어긋나므로, 그때는 묶음을 나눈다(빌드 도구가 쪽 수를 검사한다).
-        const PAGE_GROUPS = [[1], [2, 3], [4], [5, 6], [7, 8]];
-        const chapters = [...sheet.querySelectorAll(':scope > section.doc-leaf:not(.cover)')];
+        const PAGE_GROUPS = [[1, 2], [3, 4, 5], [6, 7, 8]];
+        const chapters = [...sheet.querySelectorAll(':scope > section.doc-leaf')];
         PAGE_GROUPS.forEach(group => {
             const leaf = document.createElement('div');
             leaf.className = 'doc-leaf';
@@ -875,6 +868,34 @@
                 leaf.appendChild(chapter);
             });
         });
+        const firstLeaf = sheet.querySelector('.doc-leaf');
+        firstLeaf.prepend(sheet.querySelector('.doc-head'));
+        const mark = sheet.querySelector('.watermark');
+        if (mark) firstLeaf.prepend(mark);
+
+        // 소제목과 그 아래 내용을 한 묶음으로 만든 뒤, 폭이 좁아도 되는 두 묶음은 나란히 놓는다(화면이 좁으면 다시 위아래로 쌓인다)
+        const DUOS = [['1.1', '1.2', 'duo-wide'], ['3.1', '3.2', ''], ['4.2', '4.3', ''], ['8.1', '8.2', '']];
+        sheet.querySelectorAll('h3.doc-article').forEach(h3 => {
+            const block = document.createElement('div');
+            block.className = 'doc-block';
+            block.dataset.no = h3.textContent.trim().split(' ')[0];
+            h3.before(block);
+            let node = h3;
+            while (node && !(node !== h3 && node.matches && node.matches('h3.doc-article'))) {
+                const next = node.nextSibling;
+                block.appendChild(node);
+                node = next;
+            }
+        });
+        DUOS.forEach(([left, right, extra]) => {
+            const a = sheet.querySelector(`.doc-block[data-no="${left}"]`);
+            const b = sheet.querySelector(`.doc-block[data-no="${right}"]`);
+            if (!a || !b || a.nextElementSibling !== b) return;
+            const duo = document.createElement('div');
+            duo.className = ('duo ' + extra).trim();
+            a.before(duo);
+            duo.append(a, b);
+        });
         sheet.style.setProperty('--leaf-total', '"' + sheet.querySelectorAll('.doc-leaf').length + '"');
         // 고객사 로고가 있으면 표지의 상호 글자를 로고 그림으로 바꾼다(상호는 대체 문구로 남는다)
         if (m.customer_logo) {
@@ -884,8 +905,8 @@
             sheet.querySelector('.doc-client').replaceChildren(logo);
         }
 
-        // 표지를 뺀 각 쪽의 머리 왼쪽에 고객사 이름을 찍는다(인쇄 전용)
-        sheet.querySelectorAll('.doc-leaf:not(.cover)').forEach(leaf => {
+        // 첫 쪽을 뺀 각 쪽의 머리 왼쪽에 고객사 이름을 찍는다(인쇄 전용). 첫 쪽에는 머리 묶음이 있다
+        [...sheet.querySelectorAll('.doc-leaf')].slice(1).forEach(leaf => {
             const head = document.createElement('p');
             head.className = 'leaf-client';
             head.textContent = m.customer;

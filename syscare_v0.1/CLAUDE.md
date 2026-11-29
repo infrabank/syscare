@@ -292,15 +292,15 @@ Files to update when contact details change:
 
 ### Monthly Report Template (security-report-sample.html, 2026-07 재설계, 2026-11 계약서식 용지)
 - 데이터 기반 템플릿: 데이터는 `tools/report_data/sample.json`(항목 설명은 같은 폴더의 README.md)이고, 페이지 안의 `REPORT_DATA`는 `REPORT_DATA:BEGIN/END` 주석 사이를 `npm run build:report`가 다시 쓴다(직접 고치지 않는다). 실고객 보고서는 `npm run report -- --data <json> --out <폴더>`로 용지만 있는 `report.html`과 `report.pdf`를 만든다. 공개 저장소 보호를 위해 `is_sample=false`이고 경로가 저장소 안이면 거부한다
-- 구성(고정): 표지 → 1.경영 요약 → 2.수행 현황 → 3.자산 → 4.인프라 상세 → 5.백업·복구검증 → 6.수명·만료 → 7.미결 과제 → 8.고객 확인 (A4 6쪽: 표지, 1장, 2·3장, 4장, 5·6장, 7·8장)
+- 구성(고정): 표지 → 1.경영 요약 → 2.수행 현황 → 3.자산 → 4.인프라 상세 → 5.백업·복구검증 → 6.수명·만료 → 7.미결 과제 → 8.고객 확인 (A4 3쪽: 머리 묶음과 1·2장, 3·4·5장, 6·7·8장. 표지 한 쪽은 없다)
 - 웹에서는 3·4·6장이 기본 접힘(.detail-sec), 인쇄 시 자동 펼침 — 이 동작을 제거하지 말 것
 - 용지: my-auction의 채워서 PDF로 저장하는 서류(계약서식 `.doc-sheet`)와 같은 모양. 마크업은 `.doc-title`, `.doc-section`, `.doc-article`, `.doc-para`, `.doc-item`, `.doc-table`(`.doc-meta`, `.doc-ledger`, `.doc-sign`)이고 규칙은 `css/page-report.css`에 있다. 용지 안에서는 먹과 회색만 쓴다
 - 웹 전용 "PDF로 저장" 버튼(`#print-btn`, 공용 `.btn`)이 `window.print()`를 연다. 정적 PDF 내려받기 링크는 그대로 둔다
 - 쪽 번호: `@page doc`의 `@bottom-center`가 "- n / N -"을 찍고, 렌더 스크립트가 `is_sample`일 때 `@top-right`에 "SAMPLE · 가상 데이터"를 덧붙인다. puppeteer 머리말·꼬리말 템플릿은 쓰지 않는다(`displayHeaderFooter: false`, `preferCSSPageSize: true`, `printBackground: true`)
-- PDF 생성: 인쇄 CSS + puppeteer-core page.pdf(tools/build_report_pdf.js) → files/syscare-monthly-report-sample.pdf (A4 6쪽)
+- PDF 생성: 인쇄 CSS + puppeteer-core page.pdf(tools/build_report_pdf.js) → files/syscare-monthly-report-sample.pdf (A4 3쪽)
 - 보고서 표지 왼쪽 위와 각 쪽 머리에 고객사가 들어간다. 데이터의 `meta.customer_logo`(선택, 로고 파일 경로)가 있으면 표지에 로고, 없으면 상호(`meta.customer`)가 찍힌다. 고객용 생성기는 로고 파일을 결과 HTML 안에 넣는다
 - 로고(표식과 직접 그린 SYSCARE 글자)는 `python tools/logo.py`가 모든 페이지의 헤더·푸터와 `images/logo.svg`에 써넣는다. HTML의 로고 SVG를 손으로 고치지 않는다
-- 샘플 PDF는 `npm run build:report`로 다시 만든다(PDF 쪽 수가 쪽 묶음 수(샘플은 6)와 다르면 오류로 끝나고 기존 파일을 바꾸지 않는다). 이 명령이 `python tools/report_pages.py`까지 실행해 랜딩의 보고서 쪽 그림(images/report-*.webp)도 다시 만든다. 랜딩 머리칸의 구성도 SVG는 `python tools/hero_map.py syscare_v0.1/index.html`로 다시 만든다
+- 샘플 PDF는 `npm run build:report`로 다시 만든다(PDF 쪽 수가 쪽 묶음 수(샘플은 3)와 다르면 오류로 끝나고 기존 파일을 바꾸지 않는다). 이 명령이 `python tools/report_pages.py`까지 실행해 랜딩의 보고서 쪽 그림(images/report-*.webp)도 다시 만든다. 랜딩 머리칸의 구성도 SVG는 `python tools/hero_map.py syscare_v0.1/index.html`로 다시 만든다
 - 인쇄 여백: `@page` 여백은 0이고 여백은 `.doc-leaf` 안쪽 여백으로 만든다(인쇄 창의 여백 설정이 "기본"이든 "없음"이든 같은 결과). 쪽 번호와 견본 표시는 CSS 카운터와 변수로 쪽마다 용지 안에 찍는다. 장 하나가 한 쪽을 넘기지 않게 한다
 - 샘플에는 SAMPLE 워터마크·가상 데이터 고지 필수. 실고객 데이터로 쓸 때 meta.is_sample=false
 - 상태 표기는 기호+텍스트 배지(정상/관찰/주의/조치 필요/긴급)이며 색이 아니라 테두리와 먹 채움으로 단계를 나눈다(크기는 모두 같음, 기호는 CSS 마스크 SVG). 색상만으로 구분 금지
